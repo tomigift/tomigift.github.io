@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tomigift.github.io/sitemap.xml
