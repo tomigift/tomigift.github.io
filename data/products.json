@@ -3,7 +3,7 @@
   "id": "2701D",
   "code": "2701Đ",
   "colors": "d",
-  "price": 430000,
+  "price": 360000,
   "items": [
    "Trà Hanela Tea",
    "Bánh Butter Cookies",
@@ -30,7 +30,7 @@
   "id": "2701T",
   "code": "2701T",
   "colors": "t",
-  "price": 400000,
+  "price": 335000,
   "items": [
    "Trà Hanela Tea",
    "Bánh Butter Cookies",
@@ -57,7 +57,7 @@
   "id": "2702D",
   "code": "2702Đ",
   "colors": "d",
-  "price": 440000,
+  "price": 370000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -84,7 +84,7 @@
   "id": "2702V",
   "code": "2702V",
   "colors": "v",
-  "price": 440000,
+  "price": 370000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -111,7 +111,7 @@
   "id": "2702XD",
   "code": "2702XD",
   "colors": "xd",
-  "price": 440000,
+  "price": 370000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -142,7 +142,7 @@
   "id": "2702XL",
   "code": "2702XL",
   "colors": "xl",
-  "price": 440000,
+  "price": 370000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -169,7 +169,7 @@
   "id": "2703D",
   "code": "2703Đ",
   "colors": "d",
-  "price": 330000,
+  "price": 280000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -195,7 +195,7 @@
   "id": "2703V",
   "code": "2703V",
   "colors": "v",
-  "price": 330000,
+  "price": 280000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -221,7 +221,7 @@
   "id": "2703X",
   "code": "2703X",
   "colors": "xd",
-  "price": 330000,
+  "price": 280000,
   "items": [
    "Vang Belona",
    "Trà Hanela Tea",
@@ -247,7 +247,7 @@
   "id": "2704D",
   "code": "2704Đ",
   "colors": "d",
-  "price": 580000,
+  "price": 490000,
   "items": [
    "Vang Belona",
    "Trà Hanela",
@@ -276,7 +276,7 @@
   "id": "2704V",
   "code": "2704V",
   "colors": "v",
-  "price": 580000,
+  "price": 490000,
   "items": [
    "Vang Belona",
    "Trà Hanela",
@@ -309,7 +309,7 @@
   "id": "2705",
   "code": "2705",
   "colors": "d v xd xl",
-  "price": 400000,
+  "price": 340000,
   "items": [
    "Vang Belona",
    "Trà Hanela",
@@ -342,7 +342,7 @@
   "id": "2706D",
   "code": "2706Đ",
   "colors": "d",
-  "price": 275000,
+  "price": 235000,
   "items": [
    "Trà Hanela",
    "Kẹo Nougat",
@@ -367,7 +367,7 @@
   "id": "2710XD",
   "code": "2710XD",
   "colors": "xd",
-  "price": 320000,
+  "price": 270000,
   "items": [
    "Bánh Goody (Bibica)",
    "Ô mai",
@@ -397,7 +397,7 @@
   "id": "2711V",
   "code": "2711V",
   "colors": "v",
-  "price": 575000,
+  "price": 480000,
   "items": [
    "Trà Hanela",
    "Kẹo Nougat",
@@ -427,7 +427,7 @@
   "id": "2712D",
   "code": "2712Đ",
   "colors": "d",
-  "price": 655000,
+  "price": 555000,
   "items": [
    "Vang Auremiel",
    "Mận cơm xào gừng Plumora",
@@ -459,7 +459,7 @@
   "id": "2712V",
   "code": "2712V",
   "colors": "v",
-  "price": 655000,
+  "price": 555000,
   "items": [
    "Vang Auremiel",
    "Mận cơm xào gừng Plumora",
@@ -491,7 +491,7 @@
   "id": "2712XD",
   "code": "2712XD",
   "colors": "xd",
-  "price": 655000,
+  "price": 555000,
   "items": [
    "Vang Auremiel",
    "Mận cơm xào gừng Plumora",
@@ -523,7 +523,7 @@
   "id": "2713D",
   "code": "2713Đ",
   "colors": "d",
-  "price": null,
+  "price": 565000,
   "items": [
    "Vang mật ong Auremiel White",
    "Bánh quy King Piere",
@@ -550,7 +550,7 @@
   "id": "2713XD",
   "code": "2713XD",
   "colors": "xd",
-  "price": null,
+  "price": 565000,
   "items": [
    "Vang mật ong Auremiel White",
    "Bánh quy King Piere",
@@ -577,7 +577,7 @@
   "id": "2713XL",
   "code": "2713XL",
   "colors": "xl",
-  "price": null,
+  "price": 565000,
   "items": [
    "Vang mật ong Auremiel White",
    "Bánh quy Merry (Richy)",
@@ -604,7 +604,7 @@
   "id": "2714D",
   "code": "2714Đ",
   "colors": "d",
-  "price": null,
+  "price": 460000,
   "items": [
    "Vang Belona",
    "Socola Melina",
@@ -631,7 +631,7 @@
   "id": "2714XD",
   "code": "2714XD",
   "colors": "xd",
-  "price": null,
+  "price": 460000,
   "items": [
    "Vang Belona",
    "Socola Melina",
@@ -658,7 +658,7 @@
   "id": "2714XL",
   "code": "2714XL",
   "colors": "xl",
-  "price": null,
+  "price": 460000,
   "items": [
    "Vang Belona",
    "Socola Melina",
@@ -685,7 +685,7 @@
   "id": "2715D",
   "code": "2715Đ",
   "colors": "d",
-  "price": null,
+  "price": 630000,
   "items": [
    "Bánh ống Merry (Richy)",
    "Faris Chocolate",
@@ -716,7 +716,7 @@
   "id": "2715V",
   "code": "2715V",
   "colors": "v",
-  "price": null,
+  "price": 630000,
   "items": [
    "Bánh ống Merry (Richy)",
    "Faris Chocolate",
@@ -747,7 +747,7 @@
   "id": "2716D",
   "code": "2716Đ",
   "colors": "d",
-  "price": null,
+  "price": 580000,
   "items": [
    "Vang mật ong Auremiel White",
    "Bánh ống Waffle",
@@ -776,7 +776,7 @@
   "id": "2716XD",
   "code": "2716XD",
   "colors": "xd",
-  "price": null,
+  "price": 580000,
   "items": [
    "Vang mật ong Auremiel White",
    "Bánh ống Waffle",
@@ -805,7 +805,7 @@
   "id": "2716V",
   "code": "2716V",
   "colors": "v",
-  "price": null,
+  "price": 580000,
   "items": [
    "Vang mật ong Auremiel White",
    "Bánh ống Waffle",
