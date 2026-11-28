@@ -1,0 +1,833 @@
+[
+ {
+  "id": "2701D",
+  "code": "2701Đ",
+  "colors": "d",
+  "price": 430000,
+  "items": [
+   "Trà Hanela Tea",
+   "Bánh Butter Cookies",
+   "Socola Faris",
+   "Táo đỏ Ruby Royale",
+   "Bánh Ống Waffe",
+   "Ô mai"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2701D-1.jpg",
+    "alt": "Set quà Tết 2701Đ khung gỗ đen phối đỏ và vàng đồng"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2701T",
+  "code": "2701T",
+  "colors": "t",
+  "price": 400000,
+  "items": [
+   "Trà Hanela Tea",
+   "Bánh Butter Cookies",
+   "Socola Faris",
+   "Táo đỏ Ruby Royale",
+   "Cà phê Aurena",
+   "Ô mai"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2701T-1.jpg",
+    "alt": "Set quà Tết 2701T khung gỗ đen phối trắng kem và vàng đồng"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2702D",
+  "code": "2702Đ",
+  "colors": "d",
+  "price": 440000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Goody (Bibica)",
+   "Socola Belmont",
+   "Bánh Butter Cookie",
+   "Táo đỏ Ruby Royale"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2702D-1.jpg",
+    "alt": "Set quà Tết 2702Đ giỏ đỏ phối rượu vang, bánh kẹo và hoa"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2702V",
+  "code": "2702V",
+  "colors": "v",
+  "price": 440000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Goody (Bibica)",
+   "Socola KK Golden",
+   "Bánh Butter Cookie",
+   "Táo đỏ Ruby Royale"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2702V-1.jpg",
+    "alt": "Set quà Tết 2702V giỏ vàng phối rượu vang, bánh kẹo và hoa"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2702XD",
+  "code": "2702XD",
+  "colors": "xd",
+  "price": 440000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Cookie Morra’s",
+   "Socola KK Golden",
+   "Bánh Butter Cookie",
+   "Táo đỏ Ruby Royale"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2702XD-1.jpg",
+    "alt": "Set quà Tết 2702XD giỏ xanh dương phối rượu vang, bánh kẹo và hoa"
+   },
+   {
+    "src": "assets/sp/2702XD-2.jpg",
+    "alt": "Set quà Tết 2702XL và 2702XD chụp chung"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2702XL",
+  "code": "2702XL",
+  "colors": "xl",
+  "price": 440000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Cookie Morra’s",
+   "Socola KK Golden",
+   "Bánh Butter Cookie",
+   "Táo đỏ Ruby Royale"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2702XD-2.jpg",
+    "alt": "Set quà Tết 2702XL và 2702XD chụp chung"
+   }
+  ],
+  "note": "Ảnh chụp chung với mẫu 2702XD.",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2703D",
+  "code": "2703Đ",
+  "colors": "d",
+  "price": 330000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Waffle",
+   "Omaijun",
+   "Kẹo Nougat"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2703D-1.jpg",
+    "alt": "Set quà Tết 2703Đ hộp đỏ mở nắp cùng sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2703V",
+  "code": "2703V",
+  "colors": "v",
+  "price": 330000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Waffle",
+   "Omaijun",
+   "Kẹo Nougat"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2703V-1.jpg",
+    "alt": "Set quà Tết 2703V hộp vàng mở nắp cùng sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2703X",
+  "code": "2703X",
+  "colors": "xd",
+  "price": 330000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela Tea",
+   "Bánh Waffle",
+   "Omaijun",
+   "Kẹo Nougat"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2703X-1.jpg",
+    "alt": "Set quà Tết 2703X hộp xanh dương mở nắp cùng sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2704D",
+  "code": "2704Đ",
+  "colors": "d",
+  "price": 580000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela",
+   "Cà phê Aurena",
+   "Bánh Goody (Bibica)",
+   "Socola Faris",
+   "Bánh Ritaz Gold",
+   "Bánh Butter Cookie",
+   "Bánh Waffle"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2704D-1.jpg",
+    "alt": "Set quà Tết 2704Đ và 2704V chụp chung"
+   }
+  ],
+  "note": "Ảnh chụp chung với mẫu 2704V.",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2704V",
+  "code": "2704V",
+  "colors": "v",
+  "price": 580000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela",
+   "Cà phê Maison",
+   "Bánh Goody (Bibica)",
+   "Socola Faris",
+   "Bánh Melisha",
+   "Bánh Butter Cookie",
+   "Bánh Waffle"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2704V-1.jpg",
+    "alt": "Set quà Tết 2704V giỏ vàng nhiều sản phẩm"
+   },
+   {
+    "src": "assets/sp/2704D-1.jpg",
+    "alt": "Set quà Tết 2704Đ và 2704V chụp chung"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2705",
+  "code": "2705",
+  "colors": "d v xd xl",
+  "price": 400000,
+  "items": [
+   "Vang Belona",
+   "Trà Hanela",
+   "Kẹo Nougat",
+   "Bánh Goody (Bibica)",
+   "Socola Faris",
+   "Bánh Waffle",
+   "Bánh Butter Cookie"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2705-1.jpg",
+    "alt": "Set quà Tết 2705 với bốn màu giỏ đỏ, vàng, xanh dương và xanh lá"
+   }
+  ],
+  "note": "Có 4 màu: 2705Đ, 2705V, 2705XD, 2705XL, cùng thành phần và giá.",
+  "aliases": [
+   "2705Đ",
+   "2705V",
+   "2705XD",
+   "2705XL"
+  ],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2706D",
+  "code": "2706Đ",
+  "colors": "d",
+  "price": 275000,
+  "items": [
+   "Trà Hanela",
+   "Kẹo Nougat",
+   "Bánh Goody (Bibica)",
+   "Omaijun"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2706D-1.jpg",
+    "alt": "Set quà Tết 2706Đ hộp đỏ mở nắp cùng túi và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2710XD",
+  "code": "2710XD",
+  "colors": "xd",
+  "price": 320000,
+  "items": [
+   "Bánh Goody (Bibica)",
+   "Ô mai",
+   "Bánh Zuccheri (Nhập khẩu Ý)",
+   "Kẹo Nougat Nho Khô",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2710XD-1.jpg",
+    "alt": "Set quà Tết 2710XD hộp kem phối bánh Goody, Zuccheri và trà"
+   },
+   {
+    "src": "assets/sp/2710XD-2.jpg",
+    "alt": "Bộ quà Tết 2710XD gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2711V",
+  "code": "2711V",
+  "colors": "v",
+  "price": 575000,
+  "items": [
+   "Trà Hanela",
+   "Kẹo Nougat",
+   "Bánh Katherine",
+   "Kẹo Socola Lukas (Nhập khẩu Ukraine)",
+   "Xoài sấy Mangolina"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2711V-1.jpg",
+    "alt": "Set quà Tết 2711V hộp vàng mở nắp"
+   },
+   {
+    "src": "assets/sp/2711V-2.jpg",
+    "alt": "Bộ quà Tết 2711V gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2712D",
+  "code": "2712Đ",
+  "colors": "d",
+  "price": 655000,
+  "items": [
+   "Vang Auremiel",
+   "Mận cơm xào gừng Plumora",
+   "Trà Hanela",
+   "Bánh quy bơ Valenska",
+   "Bánh Goute (Orion)",
+   "Socola Faris",
+   "Xoài sấy Mangolina"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2712D-1.jpg",
+    "alt": "Set quà Tết 2712Đ hộp đỏ mở nắp phối rượu vang và bánh kẹo"
+   },
+   {
+    "src": "assets/sp/2712D-2.jpg",
+    "alt": "Bộ quà Tết 2712Đ gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2712V",
+  "code": "2712V",
+  "colors": "v",
+  "price": 655000,
+  "items": [
+   "Vang Auremiel",
+   "Mận cơm xào gừng Plumora",
+   "Trà Hanela",
+   "Bánh quy bơ Valenska",
+   "Bánh Goute (Orion)",
+   "Socola Faris",
+   "Xoài sấy Mangolina"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2712V-1.jpg",
+    "alt": "Set quà Tết 2712V hộp vàng mở nắp phối rượu vang và bánh kẹo"
+   },
+   {
+    "src": "assets/sp/2712V-2.jpg",
+    "alt": "Bộ quà Tết 2712V gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2712XD",
+  "code": "2712XD",
+  "colors": "xd",
+  "price": 655000,
+  "items": [
+   "Vang Auremiel",
+   "Mận cơm xào gừng Plumora",
+   "Trà Hanela",
+   "Bánh quy bơ Valenska",
+   "Bánh Katherine",
+   "Socola Faris",
+   "Xoài sấy Mangolina"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2712XD-1.jpg",
+    "alt": "Set quà Tết 2712XD hộp xanh dương"
+   },
+   {
+    "src": "assets/sp/2712XD-2.jpg",
+    "alt": "Bộ quà Tết 2712XD gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Catalogue Tết 2027",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2713D",
+  "code": "2713Đ",
+  "colors": "d",
+  "price": null,
+  "items": [
+   "Vang mật ong Auremiel White",
+   "Bánh quy King Piere",
+   "Omaijun",
+   "Bánh quy Ritaz Gold",
+   "Táo đỏ",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2713D-1.jpg",
+    "alt": "Set quà Tết 2713Đ giỏ nhung đỏ"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2713XD",
+  "code": "2713XD",
+  "colors": "xd",
+  "price": null,
+  "items": [
+   "Vang mật ong Auremiel White",
+   "Bánh quy King Piere",
+   "Omaijun",
+   "Bánh Ritaz Gold",
+   "Táo đỏ",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2713XD-1.jpg",
+    "alt": "Set quà Tết 2713XD giỏ thêu xanh dương"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2713XL",
+  "code": "2713XL",
+  "colors": "xl",
+  "price": null,
+  "items": [
+   "Vang mật ong Auremiel White",
+   "Bánh quy Merry (Richy)",
+   "Omaijun",
+   "Bánh Cookies",
+   "Táo đỏ",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2713XL-1.jpg",
+    "alt": "Set quà Tết 2713XL giỏ xanh lá"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2714D",
+  "code": "2714Đ",
+  "colors": "d",
+  "price": null,
+  "items": [
+   "Vang Belona",
+   "Socola Melina",
+   "Omaijun",
+   "Kẹo Nougat",
+   "Táo đỏ Ruby Royale",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2714D-1.jpg",
+    "alt": "Set quà Tết 2714Đ hộp mica quai tre màu đỏ"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2714XD",
+  "code": "2714XD",
+  "colors": "xd",
+  "price": null,
+  "items": [
+   "Vang Belona",
+   "Socola Melina",
+   "Omaijun",
+   "Kẹo Nougat",
+   "Táo đỏ Ruby Royale",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2714XD-1.jpg",
+    "alt": "Set quà Tết 2714XD hộp mica quai tre màu xanh dương"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2714XL",
+  "code": "2714XL",
+  "colors": "xl",
+  "price": null,
+  "items": [
+   "Vang Belona",
+   "Socola Melina",
+   "Omaijun",
+   "Kẹo Nougat",
+   "Táo đỏ Ruby Royale",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2714XL-1.jpg",
+    "alt": "Set quà Tết 2714XL hộp mica quai tre màu xanh lá"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2715D",
+  "code": "2715Đ",
+  "colors": "d",
+  "price": null,
+  "items": [
+   "Bánh ống Merry (Richy)",
+   "Faris Chocolate",
+   "Mận Xào Gừng",
+   "Bánh quy Katherine",
+   "The Ceciline",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2715D-1.jpg",
+    "alt": "Set quà Tết 2715Đ hộp đỏ mở nắp"
+   },
+   {
+    "src": "assets/sp/2715D-2.jpg",
+    "alt": "Bộ quà Tết 2715Đ gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2715V",
+  "code": "2715V",
+  "colors": "v",
+  "price": null,
+  "items": [
+   "Bánh ống Merry (Richy)",
+   "Faris Chocolate",
+   "Mận Xào Gừng",
+   "Bánh quy Katherine",
+   "The Ceciline",
+   "Trà Hanela Tea"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2715V-1.jpg",
+    "alt": "Set quà Tết 2715V hộp vàng mở nắp"
+   },
+   {
+    "src": "assets/sp/2715V-2.jpg",
+    "alt": "Bộ quà Tết 2715V gồm túi, hộp quà và sản phẩm đi kèm"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2716D",
+  "code": "2716Đ",
+  "colors": "d",
+  "price": null,
+  "items": [
+   "Vang mật ong Auremiel White",
+   "Bánh ống Waffle",
+   "Kẹo Nougat",
+   "Bánh quế Waffle",
+   "Socola Faris",
+   "Táo đỏ",
+   "Trà Hanela Tea",
+   "Bánh quy Butter Cookie"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2716D-1.jpg",
+    "alt": "Set quà Tết 2716Đ giỏ nhung đỏ"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2716XD",
+  "code": "2716XD",
+  "colors": "xd",
+  "price": null,
+  "items": [
+   "Vang mật ong Auremiel White",
+   "Bánh ống Waffle",
+   "Kẹo Nougat",
+   "Bánh quế Waffle",
+   "Socola Faris",
+   "Táo đỏ",
+   "Trà Hanela Tea",
+   "Bánh quy Butter Cookie"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2716XD-1.jpg",
+    "alt": "Set quà Tết 2716XD giỏ thêu xanh dương"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ },
+ {
+  "id": "2716V",
+  "code": "2716V",
+  "colors": "v",
+  "price": null,
+  "items": [
+   "Vang mật ong Auremiel White",
+   "Bánh ống Waffle",
+   "Kẹo Nougat",
+   "Bánh quế Waffle",
+   "Socola Faris",
+   "Táo đỏ",
+   "Trà Hanela Tea",
+   "Bánh quy Butter Cookie"
+  ],
+  "images": [
+   {
+    "src": "assets/sp/2716V-1.jpg",
+    "alt": "Set quà Tết 2716V giỏ gấm vàng"
+   }
+  ],
+  "note": "",
+  "aliases": [],
+  "show": true,
+  "segment": null,
+  "type": null,
+  "source": "Nhãn trên ảnh sản phẩm",
+  "updated": "2026-11-28"
+ }
+]
