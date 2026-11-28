@@ -1057,7 +1057,7 @@ function card(p){var im=p.images[0]||{};
  return '<article class="pc"><button type="button" class="pc-img" data-detail="'+esc(p.id)+'" aria-label="Xem chi tiết mẫu '+esc(p.code)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt||('Set quà '+p.code))+'" loading="lazy" decoding="async" width="600" height="600">'+(p.images.length>1?'<span class="pc-n">'+p.images.length+' ảnh</span>':'')+'</button>'+
  '<button type="button" class="pc-sv" data-save="'+esc(p.id)+'" aria-pressed="false" aria-label="Lưu mẫu '+esc(p.code)+'">'+HEART+'</button>'+
  '<div class="pc-b"><div class="pc-top"><h3 class="pc-code">Set '+esc(p.code)+'</h3>'+dots(p)+'</div>'+price(p,'pc-price')+
- '<div class="pc-act"><button type="button" data-detail="'+esc(p.id)+'">Xem chi tiết</button><button type="button" class="q" data-quote="'+esc(p.id)+'">Nhận báo giá</button></div></div></article>'}
+ '<div class="pc-act"><button type="button" data-detail="'+esc(p.id)+'">Xem chi tiết</button><button type="button" class="q" data-quote="'+esc(p.id)+'">Nhận báo giá số lượng lớn</button></div></div></article>'}
 function render(){var arr=vis().filter(match),filtered=!!(st.q||st.b!=='all'||st.c!=='all'),show=(filtered||st.all)?arr:arr.slice(0,LIM);
  grid.innerHTML=show.map(card).join('');empty.hidden=arr.length>0;
  cnt.textContent=arr.length?('Đang hiển thị '+show.length+' / '+(filtered?arr.length+' mẫu phù hợp':vis().length+' mẫu')):'Không có mẫu phù hợp';
