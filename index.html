@@ -581,6 +581,13 @@ body.lock{overflow:hidden}
  .reels .vt{flex-basis:44vw}}
 @media (max-width:1040px){.reels{scroll-padding-inline:var(--gut,20px)}}
 
+/* v3.1: hoi dap thu gon */
+.faq-tg{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;padding:12px 26px;border:1px solid var(--burg);border-radius:999px;background:transparent;color:var(--burg);font-family:inherit;font-weight:600;font-size:.95rem;line-height:1.2;cursor:pointer;transition:background .2s,color .2s}
+.faq-tg:hover{background:var(--burg);color:#fff}
+.faq-tg:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.faq-tg[aria-expanded="true"]:after{transform:translateY(2px) rotate(-135deg)}
+.faq-tg:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -869,16 +876,19 @@ body.lock{overflow:hidden}
     <div class="faq rv">
       <details><summary>Có tư vấn theo ngân sách không?</summary><p>Có. Quý khách cho biết ngân sách mỗi set và số lượng, TOMI GIFT đề xuất các mẫu phù hợp. Quý khách cũng có thể dùng phần Tư vấn theo ngân sách ở trên để xem gợi ý trước.</p></details>
       <details><summary>Có in logo và thiết kế riêng không?</summary><p>Có. TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp. Chi tiết thiết kế và chi phí được thống nhất khi tư vấn.</p></details>
-      <details><summary>Doanh nghiệp đặt số lượng ít có được hỗ trợ không?</summary><p>Có. Khách hàng doanh nghiệp không áp dụng số lượng tối thiểu chung; TOMI GIFT tư vấn theo nhu cầu thực tế của từng đơn.</p></details>
-      <details><summary>Chính sách cộng tác viên và đại lý như thế nào?</summary><p>Cộng tác viên nhập từ 10 giỏ; khách sỉ và đại lý nhập từ 20 giỏ; tối thiểu 5 giỏ mỗi mẫu. Bảng giá sỉ được gửi riêng qua nhóm Zalo.</p></details>
-      <details><summary>Nhà phân phối nhận chính sách bằng cách nào?</summary><p>Nhà phân phối áp dụng chính sách riêng theo quy mô và doanh số hợp tác. Quý đối tác gửi nhu cầu qua form hoặc gọi hotline 0938 455 222 để trao đổi trực tiếp.</p></details>
       <details><summary>Thời gian hoàn thiện đơn hàng bao lâu?</summary><p>Thời gian phụ thuộc số lượng, mẫu và yêu cầu cá nhân hóa của từng đơn, được thống nhất cụ thể khi báo giá. Trong mùa cao điểm, quý khách nên liên hệ sớm để chủ động lịch giao.</p></details>
-      <details><summary>Có xuất hóa đơn VAT không?</summary><p>Có. TOMI GIFT hỗ trợ xuất hóa đơn VAT. Giá sỉ tham khảo trên website chưa gồm VAT.</p></details>
       <details><summary>Có giao hàng toàn quốc không?</summary><p>Có. Phương án và chi phí giao hàng được thống nhất theo từng đơn.</p></details>
-      <details><summary>Có duyệt mẫu trước khi sản xuất không?</summary><p>Có. Mẫu, thành phần và thiết kế được hai bên thống nhất trước khi sản xuất.</p></details>
-      <details><summary>Có thể đặt nhiều mã sản phẩm không?</summary><p>Có. Quý khách bấm biểu tượng lưu trên các mẫu quan tâm, sau đó chọn "Báo giá các mẫu đã lưu"; danh sách mã được tự động điền vào form.</p></details>
-      <details><summary>Nhận catalogue và báo giá như thế nào?</summary><p>Toàn bộ mẫu, thành phần và giá sỉ tham khảo có trong Bộ sưu tập trên trang này. Để nhận báo giá theo số lượng, quý khách gửi form hoặc nhắn Zalo 0938 455 222. Đại lý nhận bảng giá đại lý qua nhóm Zalo.</p></details>
-      <details><summary>Hàng lỗi hoặc thiếu số lượng được xử lý ra sao?</summary><p>Hàng được kiểm tra trước khi xuất. Nếu phát hiện lỗi hoặc thiếu số lượng, quý khách báo ngay cho TOMI GIFT để phối hợp xử lý; cách xử lý cụ thể được thống nhất theo từng đơn hàng.</p></details>
+      <div class="faq-more" id="faq-more" hidden>
+        <details><summary>Doanh nghiệp đặt số lượng ít có được hỗ trợ không?</summary><p>Có. Khách hàng doanh nghiệp không áp dụng số lượng tối thiểu chung; TOMI GIFT tư vấn theo nhu cầu thực tế của từng đơn.</p></details>
+        <details><summary>Chính sách cộng tác viên và đại lý như thế nào?</summary><p>Cộng tác viên nhập từ 10 giỏ; khách sỉ và đại lý nhập từ 20 giỏ; tối thiểu 5 giỏ mỗi mẫu. Chính sách giá cho cộng tác viên và đại lý được gửi riêng qua nhóm Zalo.</p></details>
+        <details><summary>Nhà phân phối nhận chính sách bằng cách nào?</summary><p>Nhà phân phối áp dụng chính sách riêng theo quy mô và doanh số hợp tác. Quý đối tác gửi nhu cầu qua form hoặc gọi hotline 0938 455 222 để trao đổi trực tiếp.</p></details>
+        <details><summary>Có xuất hóa đơn VAT không?</summary><p>Có. TOMI GIFT hỗ trợ xuất hóa đơn VAT. Giá sỉ tham khảo trên website chưa gồm VAT.</p></details>
+        <details><summary>Có duyệt mẫu trước khi sản xuất không?</summary><p>Có. Mẫu, thành phần và thiết kế được hai bên thống nhất trước khi sản xuất.</p></details>
+        <details><summary>Có thể đặt nhiều mã sản phẩm không?</summary><p>Có. Quý khách bấm biểu tượng lưu trên các mẫu quan tâm, sau đó chọn "Báo giá các mẫu đã lưu"; danh sách mã được tự động điền vào form.</p></details>
+        <details><summary>Nhận catalogue và báo giá như thế nào?</summary><p>Toàn bộ mẫu, thành phần và giá sỉ tham khảo có trong Bộ sưu tập trên trang này. Để nhận báo giá theo số lượng, quý khách gửi form hoặc nhắn Zalo 0938 455 222. Đại lý nhận bảng giá đại lý qua nhóm Zalo.</p></details>
+        <details><summary>Hàng lỗi hoặc thiếu số lượng được xử lý ra sao?</summary><p>Hàng được kiểm tra trước khi xuất. Nếu phát hiện lỗi hoặc thiếu số lượng, quý khách báo ngay cho TOMI GIFT để phối hợp xử lý; cách xử lý cụ thể được thống nhất theo từng đơn hàng.</p></details>
+      </div>
+      <button type="button" class="faq-tg" id="faq-tg" aria-expanded="false" aria-controls="faq-more"><span>Xem thêm 8 câu hỏi</span></button>
     </div>
   </div>
 </section>
@@ -1185,6 +1195,10 @@ vts.forEach(function(t){t.addEventListener('click',function(){vp.className=t.get
 if(!vts.length){var cv=$('.cs-video');if(cv)cv.hidden=true}
 if(mdv&&window.MutationObserver)new MutationObserver(function(){if(mdv.hidden){vp.pause();vp.removeAttribute('src');vp.load()}}).observe(mdv,{attributes:true,attributeFilter:['hidden']});
 var played={};vp.addEventListener('play',function(){var k=vp.currentSrc;if(played[k])return;played[k]=1;track('video_play',{video:k.split('/').pop()})});
+
+/* hoi dap: an bot cau hoi */
+(function(){var tg=$('#faq-tg'),mo=$('#faq-more');if(!tg||!mo)return;var n=mo.querySelectorAll('details').length;
+tg.addEventListener('click',function(){var open=mo.hidden;mo.hidden=!open;tg.setAttribute('aria-expanded',String(open));tg.firstChild.textContent=open?'Thu gọn':'Xem thêm '+n+' câu hỏi';if(open){var f=mo.querySelector('summary');if(f)f.focus()}else tg.scrollIntoView({block:'nearest'})})})();
 
 /* anh loi: an anh, giu khung */
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'){t.style.visibility='hidden';var c=t.closest('.pc-img,.pd-main');if(c&&!c.querySelector('.img-err')){var s=document.createElement('span');s.className='img-err';s.textContent='Ảnh đang tải chậm, vui lòng thử lại sau';c.appendChild(s)}}},true);
