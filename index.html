@@ -613,6 +613,18 @@ body.lock{overflow:hidden}
 .qf-more summary span{font-weight:400;font-size:.85rem;opacity:.75}
 .qf-more .qf-grid{padding-bottom:16px}
 
+/* v3.3: video dang dai truot ngang tren moi man hinh */
+.reels-wrap{position:relative}
+.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;scrollbar-width:thin;scroll-behavior:smooth}
+.reels .vt{flex:0 0 calc((100% - 70px)/6);scroll-snap-align:start}
+.rl-nav{position:absolute;top:calc(50% - 30px);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--burg);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(58,25,20,.18);display:grid;place-items:center}
+.rl-prev{left:-22px}.rl-next{right:-22px}
+.rl-nav:disabled{opacity:.35;cursor:default}
+.rl-nav:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:1040px){.rl-nav{display:none}}
+@media (max-width:1040px){.reels .vt{flex:0 0 clamp(150px,36vw,220px)}}
+@media (max-width:720px){.reels .vt{flex-basis:44vw}}
+
 </style>
 </head>
 <body>
@@ -717,14 +729,18 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="center rv"><p class="eyebrow">Video thực tế</p><h2 class="h2" id="h-vid">Set quà và hoạt động đóng gói thực tế</h2></div>
     <div class="cs-video rv">
-            <div class="reels" id="vlist">
+            <div class="reels-wrap"><button type="button" class="rl-nav rl-prev" aria-label="Video trước" hidden>‹</button><button type="button" class="rl-nav rl-next" aria-label="Video tiếp theo" hidden>›</button>
+      <div class="reels" id="vlist">
 <button type="button" class="vt" data-src="assets/v1.mp4" data-poster="assets/v1.jpg" data-o="ngang" aria-label="Phát: Đóng gói quà Tết quy mô lớn"><img src="assets/v1.jpg" alt="" width="720" height="406" loading="lazy" decoding="async"><span class="pl"></span><span class="tn">Đóng gói quà Tết quy mô lớn</span></button>
 <button type="button" class="vt" data-src="assets/v2.mp4" data-poster="assets/v2.jpg" data-o="doc" aria-label="Phát: Video thực tế 2"><img src="assets/v2.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
 <button type="button" class="vt" data-src="assets/v3.mp4" data-poster="assets/v3.jpg" data-o="doc" aria-label="Phát: Video thực tế 3"><img src="assets/v3.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
 <button type="button" class="vt" data-src="assets/v4.mp4" data-poster="assets/v4.jpg" data-o="doc" aria-label="Phát: Video thực tế 4"><img src="assets/v4.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
 <button type="button" class="vt" data-src="assets/v5.mp4" data-poster="assets/v5.jpg" data-o="doc" aria-label="Phát: Video thực tế 5"><img src="assets/v5.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
 <button type="button" class="vt" data-src="assets/v6.mp4" data-poster="assets/v6.jpg" data-o="doc" aria-label="Phát: Video thực tế 6"><img src="assets/v6.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
-      </div>
+<button type="button" class="vt" data-src="assets/v7.mp4" data-poster="assets/v7.jpg" data-o="doc" aria-label="Phát: Video thực tế 7"><img src="assets/v7.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
+<button type="button" class="vt" data-src="assets/v8.mp4" data-poster="assets/v8.jpg" data-o="doc" aria-label="Phát: Video thực tế 8"><img src="assets/v8.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
+<button type="button" class="vt" data-src="assets/v9.mp4" data-poster="assets/v9.jpg" data-o="doc" aria-label="Phát: Video thực tế 9"><img src="assets/v9.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="pl"></span></button>
+      </div></div>
       <p class="cs-cap">Video thực tế các set quà và hoạt động đóng gói của TOMI GIFT. Bấm vào video để xem.</p>
     </div>
   </div>
@@ -1230,6 +1246,7 @@ $('#qf-copy').addEventListener('click',function(){var t=summary(collect());copyT
 var vp=$('#vplayer'),vts=$$('.vt[data-src]'),mdv=$('#md-v');
 vts.forEach(function(t){t.addEventListener('click',function(){vp.className=t.getAttribute('data-o')||'';vp.src=t.getAttribute('data-src');var po=t.getAttribute('data-poster');if(po)vp.poster=po;openMd('v',t);var p=vp.play();if(p&&p.catch)p.catch(function(){})})});
 if(!vts.length){var cv=$('.cs-video');if(cv)cv.hidden=true}
+(function(){var rl=$('#vlist'),pv=$('.rl-prev'),nx=$('.rl-next');if(!rl||!pv||!nx)return;function st(){var over=rl.scrollWidth>rl.clientWidth+4;pv.hidden=nx.hidden=!over;pv.disabled=rl.scrollLeft<4;nx.disabled=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-4}pv.addEventListener('click',function(){rl.scrollBy({left:-rl.clientWidth*0.8,behavior:'smooth'})});nx.addEventListener('click',function(){rl.scrollBy({left:rl.clientWidth*0.8,behavior:'smooth'})});rl.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();
 if(mdv&&window.MutationObserver)new MutationObserver(function(){if(mdv.hidden){vp.pause();vp.removeAttribute('src');vp.load()}}).observe(mdv,{attributes:true,attributeFilter:['hidden']});
 var played={};vp.addEventListener('play',function(){var k=vp.currentSrc;if(played[k])return;played[k]=1;track('video_play',{video:k.split('/').pop()})});
 
