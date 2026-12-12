@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tomigift.github.io/assets/hero.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOMI GIFT","slogan":"Quà Từ Tâm – Tặng Xứng Tầm","description":"Thiết kế và cung ứng quà tặng doanh nghiệp, quà Tết, bánh Trung Thu cho doanh nghiệp, đại lý và nhà phân phối.","telephone":"+84938455222","email":"tomi.gift.hn@gmail.com","url":"https://tomigift.github.io/","sameAs":["https://www.facebook.com/tomi.gift.vn/"],"address":{"@type":"PostalAddress","streetAddress":"Số 84A, ngõ 264, đường Ngọc Thụy","addressLocality":"Phường Bồ Đề","addressRegion":"Hà Nội","addressCountry":"VN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"17:30"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TOMI GIFT","slogan":"Quà Từ Tâm – Tặng Xứng Tầm","description":"Thiết kế và cung ứng quà tặng doanh nghiệp, quà Tết, bánh Trung Thu cho doanh nghiệp, đại lý và nhà phân phối.","telephone":"+84938455222","email":"tomi.gift.hn@gmail.com","url":"https://tomigift.github.io/","sameAs":["https://www.facebook.com/tomi.gift.vn/"],"address":{"@type":"PostalAddress","streetAddress":"Số 84A, ngõ 264, đường Ngọc Thụy","addressLocality":"Phường Bồ Đề","addressRegion":"Hà Nội","addressCountry":"VN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"13:30","closes":"17:30"}]}</script>
 <script>document.documentElement.className+=' js';</script>
 <link rel="preload" as="image" href="assets/hero-820.webp" media="(max-width:1040px)" type="image/webp">
 <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width:1041px)" type="image/webp">
@@ -495,7 +495,7 @@ body.lock{overflow:hidden}
 .tt-box{border-left:4px solid var(--gold)}
 .tt-box .eyebrow{margin-bottom:8px}
 /* chinh sach */
-.pol{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.pol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
 .pol>div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--burg);border-radius:6px;padding:20px 20px 22px}
 .pol h3{font-size:1.15rem;font-weight:500;color:var(--burg2);margin-bottom:8px}.pol p{color:var(--muted);font-size:.94rem}
 .svc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -668,6 +668,96 @@ body.lock{overflow:hidden}
 .pol>details[open]>summary:after{content:"–"}
 .pol>details>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pol>details>p{padding:0 0 20px;margin:0}
+/* ===== nang cap 12/12: the thanh lich, bang gia nhanh, loc them ===== */
+.pc-b{gap:3px}
+.pc-sum{font-size:.84rem;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.pc-q{align-self:flex-start;margin-top:8px;padding:6px 0;min-height:36px;border:0;background:none;color:var(--burg);font:700 .8rem/1.2 var(--sans);letter-spacing:.02em;border-bottom:1px solid var(--gold);cursor:pointer}
+.pc-q:hover{color:var(--burg2);border-bottom-color:var(--burg)}
+.pc-n{font-size:.7rem;padding:3px 9px}
+.pc-img .pc-tags{top:40px}
+.pc-tags{position:absolute;left:10px;top:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:2}
+.pc-tags i{font:700 .68rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:5px 9px;border-radius:2px;color:#fff;background:var(--burg)}
+.pc-tags .tg-new{background:var(--gold);color:#2b1015}.pc-tags .tg-vip{background:#2b1015;color:var(--gold3)}
+.pd-i .pc-tags{position:static;margin:4px 0 8px}
+.pc{box-shadow:0 6px 18px rgba(58,25,20,.05)}
+.sr-view{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.sr-view button{border:0;background:none;padding:7px 14px;border-radius:999px;font:700 .82rem/1.2 var(--sans);color:var(--muted);min-height:36px;cursor:pointer}
+.sr-view button[aria-pressed="true"]{background:var(--burg);color:#fff}
+.sr-x{border-top:1px dashed var(--line);padding-top:8px}
+.sr-x summary{cursor:pointer;font-weight:800;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#8a5f1c;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.sr-x summary::-webkit-details-marker{display:none}
+.sr-x summary::after{content:'+';font-size:1rem;color:var(--burg)}.sr-x[open] summary::after{content:'–'}
+.sr-x #sr-xn{text-transform:none;letter-spacing:0;color:var(--burg)}
+.sr-xin{display:grid;gap:12px;padding-top:6px}
+.sr-more{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sr-pdf{color:var(--burg);font-weight:700;border-bottom:1px solid var(--gold);padding:6px 0;min-height:40px}
+.ptable{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:auto;max-height:78vh}
+.ptable table{width:100%;border-collapse:separate;border-spacing:0;font-size:.9rem}
+.ptable thead th{position:sticky;top:0;z-index:2;background:var(--burg);color:#fff;text-align:left;font:700 .74rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:11px 10px;white-space:nowrap}
+.ptable td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ptable tbody tr:nth-child(even) td{background:#fcfaf6}
+.ptable tbody tr:hover td{background:#f7efe2}
+.pt-im{width:68px}.pt-im button{border:0;padding:0;background:none;cursor:pointer;display:block}
+.pt-im img{width:56px;height:56px;object-fit:cover;border-radius:4px;display:block}
+.pt-code{border:0;background:none;padding:0;font:600 1rem/1.2 var(--serif);color:var(--burg);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.pt-c{white-space:nowrap}.pt-c .pc-tags{position:static;display:inline-flex;margin-left:6px;vertical-align:middle}.pt-c .pc-tags i{font-size:.6rem;padding:3px 6px}
+.pt-it{color:var(--muted);line-height:1.45;min-width:260px}
+.pt-n,.pt-col{white-space:nowrap;color:var(--muted)}
+.pt-p{text-align:right;white-space:nowrap;font-weight:800;color:var(--text)}
+.pt-a{width:52px;text-align:center}
+.pt-sv{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.pt-sv svg{width:18px;height:18px;fill:none;stroke:var(--burg);stroke-width:1.8}
+.pt-sv[aria-pressed="true"] svg{fill:var(--burg)}
+.qt-h{font:600 1.35rem/1.3 var(--serif);color:var(--burg);margin:48px 0 0}
+.tt-in{margin-top:40px}
+@media (max-width:760px){
+ .sr-meta{flex-wrap:wrap}.sr-view{order:-1;width:100%}.sr-view button{flex:1}
+ .ptable{max-height:none;border:0;background:none;overflow:visible}
+ .ptable thead{display:none}
+ .ptable table,.ptable tbody{display:block}
+ .ptable tr{display:grid;grid-template-columns:60px 1fr auto;grid-template-areas:"im c p" "im it it" "im n a";column-gap:10px;row-gap:2px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+ .ptable td{display:block;border:0;padding:0;background:none!important}
+ .pt-im{grid-area:im}.pt-c{grid-area:c}.pt-p{grid-area:p;text-align:right}.pt-it{grid-area:it;min-width:0;font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .pt-n{grid-area:n;font-size:.8rem;align-self:center}.pt-col{display:none!important}.pt-a{grid-area:a;width:auto;justify-self:end}
+}
+@media (max-width:760px){
+ .ptable .pt-it{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .pc-q{align-self:stretch;text-align:left;font-size:.74rem;line-height:1.3;margin-top:6px}
+ .pc-sum{font-size:.78rem}
+}
+/* ===== toi uu dien thoai 12/12 ===== */
+@media (max-width:760px){
+ #bo-suu-tap .lead{font-size:.92rem;line-height:1.55}
+ .sr-tools{padding:14px 14px 10px;gap:10px;margin-top:22px}
+ .sr-search input{min-height:44px;font-size:16px}
+ .sr-lab{font-size:.66rem;margin-bottom:-2px}
+ .sr-row .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px;-webkit-overflow-scrolling:touch}
+ .sr-row .chips::-webkit-scrollbar{display:none}
+ .sr-row .chip{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:6px 12px;font-size:.82rem}
+ .sr-x summary{min-height:32px;font-size:.66rem}
+ .sr-meta{flex-wrap:nowrap;gap:8px;align-items:center}
+ #sr-count{font-size:.78rem;margin:0;flex:1;min-width:0}
+ .sr-sort{width:auto;flex:0 0 auto}.sr-sort label{display:none}.sr-sort select{max-width:none;font-size:.8rem;min-height:38px;padding:6px 28px 6px 10px}
+ .sr-meta .lnk{font-size:.8rem;white-space:nowrap}
+ .pgrid{gap:10px;margin-top:16px}
+ .pc-sv{width:40px;height:40px;right:8px;top:8px}
+ .pc-n{left:8px;top:8px}
+ body.has-sel .mbar{display:none}
+ body.has-sel .savebar{bottom:12px}
+ body.has-sel .toast{bottom:90px}
+}
+@media (max-width:760px){
+ #pd .pd-act{position:sticky;bottom:-28px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px -18px -28px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#FBF8F2!important;border-top:1px solid var(--line);box-shadow:0 -10px 24px rgba(58,25,20,.08);isolation:isolate}
+ #pd .pd-act .btn{min-height:46px;padding:10px 8px;font-size:.84rem}
+ #pd .pd-act .btn-line-r{grid-column:1/-1;min-height:40px;border:0;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;background:none}
+}
+.pc-price small{font-weight:700;color:#4a403b;font-size:.8rem}
+.pc-code{min-width:0}.pc-mon{white-space:nowrap}
+.pc-mon{font:600 .82rem/1 var(--sans);color:var(--muted);letter-spacing:0}
+.pc-top .dots{flex:0 0 auto}
+@media (max-width:760px){.pc-code{font-size:.95rem}.pc-mon{font-size:.74rem}}
+.tl-m{display:none}
+@media (max-width:760px){.tl-d{display:none}.tl-m{display:inline}}
 
 </style>
 </head>
@@ -690,7 +780,7 @@ body.lock{overflow:hidden}
 </svg>
 <a class="skip" href="#noi-dung">Bỏ qua menu, tới nội dung</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
-<div class="topline">Hotline / Zalo 0938 455 222 · Giao hàng toàn quốc · Mở cửa cả tuần, 8:00 đến 17:30</div>
+<div class="topline">Hotline / Zalo 0938 455 222<span class="tl-d"> · Giao hàng toàn quốc · Thứ Hai – Thứ Bảy: 8:00–11:30, 13:30–17:30</span><span class="tl-m"> · T2–T7: 8:00–11:30, 13:30–17:30</span></div>
 <header class="top">
   <div class="top-in">
     <a class="logo" href="#trang-chu" aria-label="TOMI GIFT, về đầu trang"><img src="assets/logo.png" alt="Logo TOMI GIFT" width="50" height="48"><span><b>TOMI GIFT</b></span></a>
@@ -703,7 +793,7 @@ body.lock{overflow:hidden}
       <a href="#chinh-sach">Chính sách</a>
     </nav>
     <div class="top-actions">
-      <a class="btn btn-red btn-sm" href="#lien-he"><span class="dm">Liên hệ báo giá</span><span class="mo">Báo giá</span></a>
+      <a class="btn btn-red btn-sm" href="#lien-he"><span class="dm">Nhận báo giá</span><span class="mo">Báo giá</span></a>
       <a class="btn btn-line-r btn-sm" href="https://zalo.me/0938455222" target="_blank" rel="noopener">Zalo</a>
     </div>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><span></span></button>
@@ -720,7 +810,7 @@ body.lock{overflow:hidden}
       <p class="lead">Giải pháp quà tặng doanh nghiệp, từ những bộ quà được thiết kế theo yêu cầu đến các dự án cung ứng quy mô lớn. Xưởng tại Hà Nội, giao hàng toàn quốc.</p>
       <div class="cta">
         <a class="btn btn-red arrow" href="#bo-suu-tap">Khám phá bộ sưu tập</a>
-        <a class="btn btn-line-r" href="#tu-van">Tư vấn &amp; báo giá</a>
+        <a class="btn btn-line-r" href="#lien-he">Nhận báo giá</a>
       </div>
     </div>
   </div>
@@ -756,14 +846,15 @@ body.lock{overflow:hidden}
     <div class="rv center"><p class="eyebrow">Bộ sưu tập Quà Tết 2027</p><h2 class="h2" id="h-bst">Chọn bộ quà theo ngân sách và màu sắc</h2><p class="lead">Mỗi mẫu có ảnh thật, thành phần và giá sỉ tham khảo. Lưu những mẫu quan tâm để so sánh hoặc nhận báo giá cùng lúc.</p></div>
     <div class="sr-float" id="sr-float" aria-label="Lọc nhanh theo ngân sách"><div class="chips" id="f-budget2"></div></div>
     <div class="sr-tools">
-      <div class="sr-search"><label for="sr-q" class="sr-only">Tìm theo mã sản phẩm</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sr-q" type="search" inputmode="search" autocomplete="off" placeholder="Tìm theo mã, VD: 2712"></div>
+      <div class="sr-search"><label for="sr-q" class="sr-only">Tìm theo mã hoặc món trong set</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sr-q" type="search" inputmode="search" autocomplete="off" placeholder="Tìm mã hoặc món, VD: 2712, Chivas, hạt điều"></div>
       <div class="sr-row"><span class="sr-lab" id="lab-budget">Ngân sách mỗi set</span><div class="chips" role="group" aria-labelledby="lab-budget" id="f-budget"></div></div>
       <div class="sr-row"><span class="sr-lab" id="lab-color">Màu hộp</span><div class="chips" role="group" aria-labelledby="lab-color" id="f-color"></div></div>
+      <details class="sr-x" id="sr-x"><summary>Bộ lọc thêm<span id="sr-xn"></span></summary><div class="sr-xin"><div class="sr-row"><span class="sr-lab" id="lab-alc">Rượu trong set</span><div class="chips" role="group" aria-labelledby="lab-alc" id="f-alc"></div></div><div class="sr-row"><span class="sr-lab" id="lab-mon">Số món</span><div class="chips" role="group" aria-labelledby="lab-mon" id="f-mon"></div></div><div class="sr-row"><span class="sr-lab" id="lab-tag">Nổi bật</span><div class="chips" role="group" aria-labelledby="lab-tag" id="f-tag"></div></div></div></details>
       <div class="sr-meta"><p id="sr-count" aria-live="polite"></p><div class="sr-sort"><label for="sr-sort">Sắp xếp</label><select id="sr-sort"><option value="ma">Theo mã sản phẩm</option><option value="tang">Giá thấp → cao</option><option value="giam">Giá cao → thấp</option></select></div><button type="button" class="lnk" id="sr-reset" hidden>Xóa bộ lọc</button></div>
     </div>
     <div class="pgrid" id="pgrid"></div>
     <div class="sr-empty" id="sr-empty" hidden><p>Chưa có mẫu phù hợp với điều kiện đã chọn.</p><button type="button" class="btn btn-line-r btn-sm" id="sr-empty-reset">Xóa bộ lọc</button></div>
-    <div class="sr-more"><button type="button" class="btn btn-line-r" id="sr-more" hidden></button></div>
+    <div class="sr-more"><button type="button" class="btn btn-line-r" id="sr-more" hidden></button><button type="button" class="lnk sr-pdf" id="sr-pdf" hidden></button></div>
     <p class="sr-note">Giá sỉ tham khảo cho một set, chưa gồm VAT. Một số mã có thể điều chỉnh trong giai đoạn cao điểm; giá chính thức được xác nhận khi TOMI GIFT báo giá. Chữ cái cuối của mã là màu hộp: Đ đỏ, V vàng, T trắng, X và XD xanh dương, XL xanh lá.</p>
     <noscript><p class="sr-note">Trình duyệt đang tắt JavaScript nên bộ sưu tập không hiển thị. Quý khách vui lòng gọi hoặc nhắn Zalo 0938 455 222 để nhận danh sách mẫu.</p></noscript>
   </div>
@@ -803,11 +894,9 @@ body.lock{overflow:hidden}
           <ul class="ticks">
             <li>Cân đối ngân sách với giá trị trao tặng</li>
             <li>Cá nhân hóa theo nhận diện doanh nghiệp</li>
-            <li>Người nhận cảm nhận được sự trân trọng</li>
-            <li>Tiết kiệm thời gian tổ chức và triển khai</li>
             <li>An tâm về chất lượng và tiến độ</li>
           </ul>
-          <div class="acts"><a class="btn btn-red arrow" href="#tu-van" data-seg="dn">Tư vấn quà tặng doanh nghiệp</a></div>
+          <div class="acts"><a class="btn btn-red arrow" href="#lien-he" data-seg="dn">Nhận báo giá</a></div>
         </div>
       </article>
       <article class="sol-item flip rv" id="dai-ly">
@@ -820,49 +909,14 @@ body.lock{overflow:hidden}
             <li>Tối ưu chi phí nhập hàng</li>
             <li>Mẫu mã đa dạng để cạnh tranh</li>
             <li>Chủ động nguồn hàng cho mùa cao điểm</li>
-            <li>Hỗ trợ phát triển kinh doanh lâu dài</li>
           </ul>
-          <div class="acts"><a class="btn btn-red arrow" href="#tu-van" data-seg="dl">Kết nối hợp tác đại lý</a><a class="btn btn-line-r" href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener">Nhận chính sách đại lý</a></div>
+          <div class="acts"><a class="btn btn-red arrow" href="#lien-he" data-seg="dl">Nhận báo giá</a><a class="btn btn-line-r" href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener">Nhóm Zalo đại lý</a></div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-
-<section class="sec cream" id="tu-van" aria-labelledby="h-adv">
-  <div class="wrap">
-    <div class="rv"><p class="eyebrow">Tư vấn theo ngân sách</p><h2 class="h2" id="h-adv">Tìm bộ quà phù hợp <em>trong một phút.</em></h2><p class="lead">Trả lời vài câu hỏi ngắn, câu nào chưa rõ có thể bỏ qua. Kết quả là gợi ý tham khảo, chưa phải báo giá chính thức.</p></div>
-    <div class="adv rv">
-      <div class="adv-tabs" role="tablist" aria-label="Nhóm khách hàng">
-        <button type="button" role="tab" id="tab-dn" aria-controls="adv-dn" aria-selected="true">Doanh nghiệp đặt quà</button>
-        <button type="button" role="tab" id="tab-dl" aria-controls="adv-dl" aria-selected="false" tabindex="-1">Khách sỉ, đại lý, nhà phân phối</button>
-      </div>
-      <form class="adv-p" id="adv-dn" role="tabpanel" aria-labelledby="tab-dn" novalidate>
-        <fieldset><legend>Ngân sách mỗi set</legend><div class="opts" data-name="budget" data-single><button type="button" aria-pressed="false">Dưới 300.000đ</button><button type="button" aria-pressed="false">300.000đ – dưới 500.000đ</button><button type="button" aria-pressed="false">500.000đ – dưới 800.000đ</button><button type="button" aria-pressed="false">800.000đ – 1.000.000đ</button><button type="button" aria-pressed="false">Trên 1.000.000đ</button><button type="button" aria-pressed="false">Chưa xác định</button></div></fieldset>
-        <div class="adv-2">
-          <label class="fld">Số lượng dự kiến (set)<input type="number" name="qty" min="1" inputmode="numeric" placeholder="Bỏ trống nếu chưa rõ"></label>
-          <label class="fld">Thời gian cần nhận hàng<select name="time"><option>Chưa xác định</option><option>Tháng 12/2026</option><option>Tháng 1/2027</option><option>Đầu tháng 2/2027 (sát Tết)</option><option>Sau Tết</option></select></label>
-        </div>
-        <fieldset><legend>Người nhận quà <small>(chọn nhiều)</small></legend><div class="opts" data-name="recipients"><button type="button" aria-pressed="false">Nhân viên</button><button type="button" aria-pressed="false">Khách hàng</button><button type="button" aria-pressed="false">Đối tác</button><button type="button" aria-pressed="false">Lãnh đạo hoặc VIP</button><button type="button" aria-pressed="false">Nhu cầu khác</button></div></fieldset>
-        <fieldset><legend>In logo hoặc thiết kế riêng</legend><div class="opts" data-name="logo" data-single><button type="button" aria-pressed="false">Có</button><button type="button" aria-pressed="false">Không cần</button><button type="button" aria-pressed="false">Cần tư vấn thêm</button></div></fieldset>
-        <button type="submit" class="btn btn-red arrow">Xem gợi ý</button>
-      </form>
-      <form class="adv-p" id="adv-dl" role="tabpanel" aria-labelledby="tab-dl" hidden novalidate>
-        <fieldset><legend>Quý đối tác là</legend><div class="opts" data-name="group" data-single><button type="button" aria-pressed="false" data-v="ctv">Cộng tác viên</button><button type="button" aria-pressed="false" data-v="dl">Khách sỉ, đại lý</button><button type="button" aria-pressed="false" data-v="npp">Nhà phân phối</button></div></fieldset>
-        <div class="adv-2">
-          <label class="fld">Số lượng dự kiến (giỏ)<input type="number" name="qty" min="1" inputmode="numeric" placeholder="Bỏ trống nếu chưa rõ"></label>
-          <label class="fld">Ngân sách nhập hàng dự kiến<select name="budget"><option>Chưa xác định</option><option>Dưới 20 triệu đồng</option><option>Từ 20 đến dưới 50 triệu đồng</option><option>Từ 50 đến dưới 100 triệu đồng</option><option>Từ 100 triệu đồng trở lên</option></select></label>
-          <label class="fld">Thời gian cần hàng<select name="time"><option>Chưa xác định</option><option>Tháng 12/2026</option><option>Tháng 1/2027</option><option>Đầu tháng 2/2027 (sát Tết)</option><option>Sau Tết</option></select></label>
-        </div>
-        <fieldset><legend>Dòng sản phẩm quan tâm <small>(chọn nhiều)</small></legend><div class="opts" data-name="lines"><button type="button" aria-pressed="false">Giỏ quà Tết</button><button type="button" aria-pressed="false">Hộp quà Tết</button><button type="button" aria-pressed="false">Bánh Trung Thu</button><button type="button" aria-pressed="false">Quà thiết kế riêng</button></div></fieldset>
-        <fieldset><legend>Cần hỗ trợ <small>(chọn nhiều)</small></legend><div class="opts" data-name="support"><button type="button" aria-pressed="false">Bảng giá và chính sách</button><button type="button" aria-pressed="false">Tư vấn chọn mẫu</button><button type="button" aria-pressed="false">Giao hàng</button><button type="button" aria-pressed="false">Khác</button></div></fieldset>
-        <button type="submit" class="btn btn-red arrow">Xem phương án</button>
-      </form>
-      <div class="adv-res" id="adv-res" tabindex="-1" hidden aria-live="polite"></div>
-    </div>
-  </div>
-</section>
 
 <section class="sec" id="ho-so">
   <div class="wrap">
@@ -924,7 +978,7 @@ body.lock{overflow:hidden}
 
 <section class="sec" id="cam-ket">
   <div class="wrap">
-    <div class="rv"><p class="eyebrow">Cam kết</p><h2 class="h2">Trách nhiệm với từng đơn hàng</h2></div>
+    <div class="rv"><p class="eyebrow">Cam kết &amp; quy trình</p><h2 class="h2">Trách nhiệm với từng đơn hàng</h2></div>
     <ul class="cm rv">
       <li><h3>Minh bạch nguồn gốc</h3><p>Thành phần ghi rõ cho từng mẫu, hóa đơn chứng từ đầy đủ.</p></li>
       <li><h3>Đúng mẫu đã thống nhất</h3><p>Sản xuất theo mẫu, thành phần và thiết kế hai bên đã duyệt.</p></li>
@@ -933,13 +987,8 @@ body.lock{overflow:hidden}
       <li><h3>Chứng từ phù hợp</h3><p>Hỗ trợ xuất hóa đơn VAT theo yêu cầu.</p></li>
       <li><h3>Phối hợp xử lý phát sinh</h3><p>Tiếp nhận và cùng quý khách xử lý khi có phát sinh.</p></li>
     </ul><p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem tiếp →</p>
-  </div>
-</section>
-
-<section class="sec cream" id="quy-trinh">
-  <div class="wrap">
-    <div class="rv"><p class="eyebrow">Quy trình hợp tác</p><h2 class="h2">Bốn bước để bắt đầu</h2></div>
-    <ol class="cs-tl four rv" style="margin-top:40px">
+    <h3 class="qt-h rv" id="quy-trinh">Bốn bước để bắt đầu</h3>
+    <ol class="cs-tl four rv" style="margin-top:22px">
       <li><span class="n" aria-hidden="true">01</span><h3>Tiếp nhận nhu cầu</h3><p>Quý khách gửi số lượng, ngân sách, thời gian và mẫu quan tâm qua form, hotline hoặc Zalo.</p></li>
       <li><span class="n" aria-hidden="true">02</span><h3>Tư vấn và báo giá</h3><p>TOMI GIFT đề xuất mẫu phù hợp và báo giá theo số lượng, yêu cầu cá nhân hóa.</p></li>
       <li><span class="n" aria-hidden="true">03</span><h3>Thống nhất và duyệt mẫu</h3><p>Hai bên chốt mẫu, thành phần, thiết kế và lịch bàn giao.</p></li>
@@ -948,35 +997,29 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="sec tt" id="trung-thu">
-  <div class="wrap">
-    <div class="tt-box rv"><div><p class="eyebrow">Bánh Trung Thu doanh nghiệp</p><h2>Đón chờ Bộ sưu tập Trung Thu 2027</h2><p>Giải pháp quà tặng Trung Thu với đa dạng hương vị, thiết kế hộp quà và cá nhân hóa nhận diện theo yêu cầu doanh nghiệp.</p></div><a class="btn btn-line-r" href="#lien-he" data-note="Quan tâm bánh Trung Thu doanh nghiệp 2027">Đăng ký nhận thông tin</a></div>
-  </div>
-</section>
-
 <section class="sec cream" id="chinh-sach">
   <div class="wrap">
-    <div class="rv"><p class="eyebrow">Chính sách hợp tác</p><h2 class="h2">Điều kiện rõ ràng cho từng nhóm khách</h2></div>
+    <div class="rv"><p class="eyebrow">Chính sách hợp tác</p><h2 class="h2">Chính sách theo từng nhóm khách</h2></div>
     <div class="pol rv">
       <details><summary><h3>Khách hàng doanh nghiệp</h3></summary><p>Không áp dụng số lượng tối thiểu chung. Tư vấn theo nhu cầu, ngân sách và số lượng thực tế của từng đơn.</p></details>
-      <details><summary><h3>Cộng tác viên</h3></summary><p>Nhập từ 10 giỏ, tối thiểu 5 giỏ mỗi mẫu.</p></details>
-      <details><summary><h3>Khách sỉ và đại lý</h3></summary><p>Nhập từ 20 giỏ, tối thiểu 5 giỏ mỗi mẫu.</p></details>
+      <details><summary><h3>Cộng tác viên, khách sỉ và đại lý</h3></summary><p>Chính sách nhập hàng và giá đại lý được gửi riêng khi quý đối tác liên hệ hoặc tham gia nhóm Zalo đại lý.</p></details>
       <details><summary><h3>Nhà phân phối</h3></summary><p>Chính sách riêng theo quy mô và doanh số hợp tác.</p></details>
     </div>
     <ul class="svc rv"><li>Thiết kế theo yêu cầu</li><li>Cá nhân hóa nhận diện thương hiệu</li><li>Hỗ trợ xuất hóa đơn VAT</li><li>Giao hàng toàn quốc</li></ul>
+    <div class="tt-box rv tt-in"><div><p class="eyebrow">Bánh Trung Thu doanh nghiệp</p><h2>Đón chờ Bộ sưu tập Trung Thu 2027</h2><p>Giải pháp quà tặng Trung Thu với đa dạng hương vị, thiết kế hộp quà và cá nhân hóa nhận diện theo yêu cầu doanh nghiệp.</p></div><a class="btn btn-line-r" href="#lien-he" data-note="Quan tâm bánh Trung Thu doanh nghiệp 2027">Đăng ký nhận thông tin</a></div>
     <div class="rv center" id="hoi-dap" style="margin-top:64px"><p class="eyebrow">Hỏi đáp</p><h2 class="h2">Câu hỏi thường gặp</h2></div>
     <div class="faq rv">
       <div class="faq-more" id="faq-more" hidden>
-        <details><summary>Có tư vấn theo ngân sách không?</summary><p>Có. Quý khách cho biết ngân sách mỗi set và số lượng, TOMI GIFT đề xuất các mẫu phù hợp. Quý khách cũng có thể dùng phần Tư vấn theo ngân sách ở trên để xem gợi ý trước.</p></details>
+        <details><summary>Có tư vấn theo ngân sách không?</summary><p>Có. Quý khách cho biết ngân sách mỗi set và số lượng, TOMI GIFT đề xuất các mẫu phù hợp. Quý khách cũng có thể dùng bộ lọc ngân sách trong Bộ sưu tập để xem trước các mẫu phù hợp.</p></details>
         <details><summary>Có in logo và thiết kế riêng không?</summary><p>Có. TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp. Chi tiết thiết kế và chi phí được thống nhất khi tư vấn.</p></details>
         <details><summary>Thời gian hoàn thiện đơn hàng bao lâu?</summary><p>Thời gian phụ thuộc số lượng, mẫu và yêu cầu cá nhân hóa của từng đơn, được thống nhất cụ thể khi báo giá. Trong mùa cao điểm, quý khách nên liên hệ sớm để chủ động lịch giao.</p></details>
         <details><summary>Có giao hàng toàn quốc không?</summary><p>Có. Phương án và chi phí giao hàng được thống nhất theo từng đơn.</p></details>
         <details><summary>Doanh nghiệp đặt số lượng ít có được hỗ trợ không?</summary><p>Có. Khách hàng doanh nghiệp không áp dụng số lượng tối thiểu chung; TOMI GIFT tư vấn theo nhu cầu thực tế của từng đơn.</p></details>
-        <details><summary>Chính sách cộng tác viên và đại lý như thế nào?</summary><p>Cộng tác viên nhập từ 10 giỏ; khách sỉ và đại lý nhập từ 20 giỏ; tối thiểu 5 giỏ mỗi mẫu. Chính sách giá cho cộng tác viên và đại lý được gửi riêng qua nhóm Zalo.</p></details>
+        <details><summary>Chính sách cộng tác viên và đại lý như thế nào?</summary><p>Chính sách nhập hàng và giá cho cộng tác viên, đại lý được gửi riêng khi quý đối tác liên hệ hoặc qua nhóm Zalo đại lý.</p></details>
         <details><summary>Nhà phân phối nhận chính sách bằng cách nào?</summary><p>Nhà phân phối áp dụng chính sách riêng theo quy mô và doanh số hợp tác. Quý đối tác gửi nhu cầu qua form hoặc gọi hotline 0938 455 222 để trao đổi trực tiếp.</p></details>
         <details><summary>Có xuất hóa đơn VAT không?</summary><p>Có. TOMI GIFT hỗ trợ xuất hóa đơn VAT. Giá sỉ tham khảo trên website chưa gồm VAT.</p></details>
         <details><summary>Có duyệt mẫu trước khi sản xuất không?</summary><p>Có. Mẫu, thành phần và thiết kế được hai bên thống nhất trước khi sản xuất.</p></details>
-        <details><summary>Có thể đặt nhiều mã sản phẩm không?</summary><p>Có. Quý khách bấm biểu tượng trái tim trên các mẫu quan tâm, sau đó bấm "Gửi báo giá" ở thanh "Đã chọn" phía dưới màn hình; các mã sẽ được đưa vào form, mỗi mã có ô điền số lượng. Quý khách cũng có thể bấm "Zalo" để gửi cả danh sách qua Zalo.</p></details>
+        <details><summary>Có thể đặt nhiều mã sản phẩm không?</summary><p>Có. Quý khách bấm biểu tượng trái tim trên các mẫu quan tâm, sau đó bấm "Gửi báo giá" ở thanh "Đã chọn" phía dưới màn hình; các mã sẽ được đưa vào form, mỗi mã có ô điền số lượng. Quý khách cũng có thể bấm "Zalo" để gửi cả danh sách qua Zalo, hoặc tải danh sách thành file PDF.</p></details>
         <details><summary>Nhận catalogue và báo giá như thế nào?</summary><p>Toàn bộ mẫu, thành phần và giá sỉ tham khảo có trong Bộ sưu tập trên trang này. Để nhận báo giá theo số lượng, quý khách gửi form hoặc nhắn Zalo 0938 455 222. Đại lý nhận bảng giá đại lý qua nhóm Zalo.</p></details>
         <details><summary>Hàng lỗi hoặc thiếu số lượng được xử lý ra sao?</summary><p>Hàng được kiểm tra trước khi xuất. Nếu phát hiện lỗi hoặc thiếu số lượng, quý khách báo ngay cho TOMI GIFT để phối hợp xử lý; cách xử lý cụ thể được thống nhất theo từng đơn hàng.</p></details>
       </div>
@@ -991,7 +1034,7 @@ body.lock{overflow:hidden}
     <div class="wrap cta-in">
       <div class="rv"><p class="eyebrow" style="color:var(--gold2)">Liên hệ báo giá</p><h2 class="h2">Kết nối cùng <em>TOMI GIFT</em></h2><p class="lead">Chia sẻ nhu cầu về số lượng, ngân sách và thời gian bàn giao. Chúng tôi sẽ tư vấn phương án quà tặng phù hợp với quý doanh nghiệp và đối tác.</p>
         <form class="qf" id="bao-gia" novalidate aria-labelledby="qf-t">
-        <h3 id="qf-t">Nhận tư vấn &amp; báo giá</h3>
+        <h3 id="qf-t">Nhận báo giá</h3>
         <p class="qf-req">Mục có dấu * là bắt buộc.</p>
         <div class="qf-grid">
           <label>Họ tên người liên hệ *<input name="name" id="qf-name" autocomplete="name" required maxlength="80" aria-describedby="e-name"><span class="qf-e" id="e-name"></span></label>
@@ -1010,13 +1053,13 @@ body.lock{overflow:hidden}
         </div>
         <label class="qf-ok"><input type="checkbox" id="qf-ok" required aria-describedby="e-ok"><span>Tôi đồng ý để TOMI GIFT dùng thông tin trên để liên hệ tư vấn và báo giá cho yêu cầu này. <button type="button" class="lnk" data-open="pv">Xem thông báo sử dụng thông tin</button></span></label>
         <span class="qf-e" id="e-ok"></span>
-        <div class="qf-btns"><button class="btn btn-gold arrow" type="submit" id="qf-send">Gửi yêu cầu</button><button class="btn btn-line" type="button" id="qf-copy">Sao chép để gửi qua Zalo</button></div>
+        <div class="qf-btns"><button class="btn btn-gold arrow" type="submit" id="qf-send">Gửi yêu cầu báo giá</button><button class="btn btn-line" type="button" id="qf-copy">Sao chép để gửi qua Zalo</button></div>
         <p class="qf-status" id="qf-status" role="status" aria-live="polite"></p>
       </form></div>
       <div class="q-contact rv" style="--d:.1s">
         <a href="tel:0938455222"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><span>Hotline</span>0938 455 222<small>(Mr.Toàn) Giám đốc kinh doanh</small></div></a>
         <a href="https://zalo.me/0938455222" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><div><span>Tư vấn qua Zalo</span>0938 455 222<small>Zalo (Minh Toàn)</small></div></a>
-        <a href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19a6 6 0 0 1 12 0M15 14.5a5 5 0 0 1 6 4.5"/></svg><div><span>Nhóm Zalo đại lý</span>Nhận chính sách đại lý</div></a>
+        <a href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19a6 6 0 0 1 12 0M15 14.5a5 5 0 0 1 6 4.5"/></svg><div><span>Nhóm Zalo đại lý</span>Tham gia nhóm</div></a>
         <a href="mailto:tomi.gift.hn@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><span>Email</span>tomi.gift.hn@gmail.com</div></a>
       </div>
     </div>
@@ -1028,12 +1071,12 @@ body.lock{overflow:hidden}
         <li><b>Hotline, Zalo</b><a href="tel:0938455222">0938 455 222</a></li>
         <li><b>Email</b><a href="mailto:tomi.gift.hn@gmail.com">tomi.gift.hn@gmail.com</a></li>
         <li><b>Fanpage</b><a href="https://www.facebook.com/tomi.gift.vn/" target="_blank" rel="noopener">facebook.com/tomi.gift.vn</a></li>
-        <li><b>Giờ làm việc</b>Cả tuần, 8:00 đến 17:30</li></ul></div>
+        <li><b>Giờ làm việc</b>Thứ Hai đến Thứ Bảy<br>Sáng 8:00 – 11:30, chiều 13:30 – 17:30</li></ul></div>
       <div><h3>Địa chỉ</h3><ul>
         <li><b>Văn phòng</b>Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</li>
         <li><b>Xưởng</b>Số 20, ngõ 82, đường Phú Viên, phường Bồ Đề, Hà Nội</li></ul></div>
       <div class="f-navcol"><h3>Điều hướng</h3><ul class="f-nav">
-        <li><a href="#bo-suu-tap">Bộ sưu tập</a></li><li><a href="#tu-van">Tư vấn theo ngân sách</a></li><li><a href="#ho-so">Hồ sơ năng lực</a></li><li><a href="#du-an">Dự án</a></li><li><a href="#chinh-sach">Chính sách và hỏi đáp</a></li></ul></div>
+        <li><a href="#bo-suu-tap">Bộ sưu tập</a></li><li><a href="#ho-so">Hồ sơ năng lực</a></li><li><a href="#du-an">Dự án</a></li><li><a href="#chinh-sach">Chính sách và hỏi đáp</a></li></ul></div>
     </div>
     <div class="f-bottom"><span>© TOMI GIFT</span><button type="button" class="lnk" data-open="pv">Chính sách bảo mật thông tin</button></div>
   </div>
@@ -1128,6 +1171,19 @@ function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return 
 function norm(s){return String(s||'').toUpperCase().replace(/Đ/g,'D').replace(/^SET/,'').replace(/[^0-9A-Z]/g,'').replace(/^270(1\d)/,'27$1')}
 function byCode(c){var n=norm(c);for(var i=0;i<P.length;i++)if(norm(P[i].code)===n)return P[i];return null}
 function cols(p){return String(p.colors||'').split(' ').filter(function(c){return COL[c]})}
+function plain(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0111/g,'d').replace(/\u0110/g,'D').toLowerCase()}
+function clean(x){return String(x||'').replace(/^[\s\u2726\u2728\u2022\-*\u2013\u{1F37E}\u{1F377}]+/u,'').trim()}
+var NOTE=/^(set \d+ mon|vip|set khong ruou|ma san pham|set qua cao cap)/;
+function goods(p){if(p._g)return p._g;p._g=(p.items||[]).map(clean).filter(function(x){return x&&!NOTE.test(plain(x))});return p._g}
+var ALC=/vang|ruou|chivas|ballantine|balentine|label|whisky|choya|sangria|ambler|amber 999/;
+function alc(p){if(p._a==null)p._a=goods(p).some(function(x){return ALC.test(plain(x))});return p._a}
+function tagsOf(p){var t=String(p.tags||'').split(' ').filter(Boolean);if((p.items||[]).some(function(x){return /^vip$/.test(plain(clean(x)))}))t.push('vip');return t}
+var TAG={hot:'Bán chạy',new:'Mới',vip:'VIP'};
+function badges(p){var t=tagsOf(p);return t.length?'<span class="pc-tags">'+t.map(function(k){return TAG[k]?'<i class="tg-'+k+'">'+TAG[k]+'</i>':''}).join('')+'</span>':''}
+function summ(p){var g=goods(p);return g.length?g.length+' món':''}
+var MON=[{k:'m1',l:'Dưới 6 món',t:function(n){return n<6}},{k:'m2',l:'6–7 món',t:function(n){return n>=6&&n<=7}},{k:'m3',l:'Từ 8 món',t:function(n){return n>=8}}];
+var ALCF=[{k:'co',l:'Có rượu',t:function(p){return alc(p)}},{k:'khong',l:'Không rượu',t:function(p){return !alc(p)}}];
+var TAGF=[{k:'hot',l:'Bán chạy'},{k:'new',l:'Mẫu mới'}];
 function dots(p){return '<span class="dots" aria-label="Màu: '+cols(p).map(function(c){return COL[c][0]}).join(', ')+'">'+cols(p).map(function(c){return '<i class="'+COL[c][1]+'"></i>'}).join('')+'</span>'}
 function price(p,cls){return p.price?'<span class="'+cls+'">'+vnd(p.price)+'<small>giá sỉ</small></span>':'<span class="'+cls+' ask">Liên hệ báo giá</span>'}
 var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
@@ -1139,35 +1195,40 @@ function cleanSaved(){var before=saved.length;saved=saved.filter(function(id){va
 function isSaved(id){return saved.indexOf(id)>-1}
 function toggleSave(id){var p=byId(id);if(!p)return;if(isSaved(id)){saved.splice(saved.indexOf(id),1);toast('Đã bỏ '+p.code+' khỏi danh sách')}else{saved.push(id);track('save_product',{item_id:p.code});toast('Đã chọn mẫu '+p.code+' để báo giá')}LS.set('tomi_saved',saved);syncSaved()}
 var sbar=$('#savebar'),formIn=false;
-function syncSaved(){$$('[data-save]').forEach(function(b){var on=isSaved(b.getAttribute('data-save'));b.setAttribute('aria-pressed',String(on));var p=byId(b.getAttribute('data-save'));if(b.classList.contains('pc-sv'))b.setAttribute('aria-label',(on?'Bỏ chọn mẫu ':'Chọn mẫu ')+(p?p.code:''));else b.textContent=on?'Bỏ chọn mẫu này':'Chọn để báo giá'});$('#sb-n').textContent='Đã chọn '+saved.length+' mẫu';sbar.hidden=!saved.length||formIn;if(!$('#md-saved').hidden)renderSaved()}
+function syncSaved(){$$('[data-save]').forEach(function(b){var on=isSaved(b.getAttribute('data-save'));b.setAttribute('aria-pressed',String(on));var p=byId(b.getAttribute('data-save'));if(b.classList.contains('pc-sv')||b.classList.contains('pt-sv'))b.setAttribute('aria-label',(on?'Bỏ chọn mẫu ':'Chọn mẫu ')+(p?p.code:''));else b.textContent=on?'Bỏ chọn mẫu này':'Chọn để báo giá'});$('#sb-n').textContent='Đã chọn '+saved.length+' mẫu';sbar.hidden=!saved.length||formIn;document.body.classList.toggle('has-sel',!!saved.length&&!formIn);if(!$('#md-saved').hidden)renderSaved()}
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){formIn=e.isIntersecting;document.body.classList.toggle('form-in',formIn);syncSaved()})},{threshold:0}).observe($('#bao-gia'))}
 
 /* ---------- bo suu tap ---------- */
-var st={q:'',b:'all',c:'all',s:'ma',all:false},LIM=12;
+var st={q:'',b:'all',c:'all',a:'all',m:'all',t:'all',s:'ma',all:false},LIM=12;
 var grid=$('#pgrid'),cnt=$('#sr-count'),more=$('#sr-more'),empty=$('#sr-empty'),reset=$('#sr-reset');
 function vis(){return P.filter(function(p){return p.show!==false})}
-function match(p){if(st.q&&norm(p.code).indexOf(norm(st.q))<0)return false;if(st.b!=='all'){var b=BUD.filter(function(x){return x.k===st.b})[0];if(!p.price||!b.t(p.price))return false}if(st.c!=='all'&&cols(p).indexOf(st.c)<0)return false;return true}
-function card(p){var im=p.images[0]||{};
- return '<article class="pc"><button type="button" class="pc-img" data-detail="'+esc(p.id)+'" aria-label="Xem chi tiết mẫu '+esc(p.code)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt||('Set quà '+p.code))+'" loading="lazy" decoding="async" width="600" height="600">'+(p.images.length>1?'<span class="pc-n">'+p.images.length+' ảnh</span>':'')+'</button>'+
+function match(p){if(st.q){var q=plain(st.q).trim();if(norm(p.code).indexOf(norm(st.q))<0&&plain(goods(p).join(' | ')).indexOf(q)<0)return false}if(st.a!=='all'&&!ALCF.filter(function(x){return x.k===st.a})[0].t(p))return false;if(st.m!=='all'&&!MON.filter(function(x){return x.k===st.m})[0].t(goods(p).length))return false;if(st.t!=='all'&&tagsOf(p).indexOf(st.t)<0)return false;if(st.b!=='all'){var b=BUD.filter(function(x){return x.k===st.b})[0];if(!p.price||!b.t(p.price))return false}if(st.c!=='all'&&cols(p).indexOf(st.c)<0)return false;return true}
+function card(p){var im=p.images[0]||{},sm=summ(p);
+ return '<article class="pc"><button type="button" class="pc-img" data-detail="'+esc(p.id)+'" aria-label="Xem chi tiết mẫu '+esc(p.code)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt||('Set quà '+p.code))+'" loading="lazy" decoding="async" width="600" height="600">'+badges(p)+(p.images.length>1?'<span class="pc-n">'+p.images.length+' ảnh</span>':'')+'</button>'+
  '<button type="button" class="pc-sv" data-save="'+esc(p.id)+'" aria-pressed="false" aria-label="Chọn mẫu '+esc(p.code)+' để báo giá">'+HEART+'</button>'+
- '<div class="pc-b" data-detail="'+esc(p.id)+'"><div class="pc-top"><h3 class="pc-code">Set '+esc(p.code)+'</h3>'+dots(p)+'</div>'+price(p,'pc-price')+
- '<div class="pc-act"><button type="button" class="q" data-quote="'+esc(p.id)+'">Nhận báo giá số lượng lớn</button></div></div></article>'}
-function render(){var arr=vis().filter(match),sm=st.s==='ma'&&st.b!=='all'?'tang':st.s;if(sm!=='ma')arr=arr.map(function(p,i){return [p,i]}).sort(function(x,y){var a=x[0].price,c=y[0].price;if(!a!==!c)return a?-1:1;return (sm==='tang'?a-c:c-a)||x[1]-y[1]}).map(function(x){return x[0]});$$('#f-budget2 .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-b')===st.b))});var fa=$('#f-budget2 .chip[aria-pressed="true"]');if(fa)fa.parentNode.scrollLeft=fa.offsetLeft-16;var filtered=!!(st.q||st.b!=='all'||st.c!=='all'),show=(filtered||st.all)?arr:arr.slice(0,LIM);
- grid.innerHTML=show.map(card).join('');empty.hidden=arr.length>0;
+ '<div class="pc-b" data-detail="'+esc(p.id)+'"><div class="pc-top"><h3 class="pc-code">Set '+esc(p.code)+(sm?' <span class="pc-mon">· '+esc(sm)+'</span>':'')+'</h3>'+dots(p)+'</div>'+price(p,'pc-price')+
+ '<button type="button" class="pc-q" data-quote="'+esc(p.id)+'">Nhận báo giá số lượng lớn</button></div></article>'}
+var lastArr=[];
+function render(){var arr=vis().filter(match),sm=st.s==='ma'&&st.b!=='all'?'tang':st.s;if(sm!=='ma')arr=arr.map(function(p,i){return [p,i]}).sort(function(x,y){var a=x[0].price,c=y[0].price;if(!a!==!c)return a?-1:1;return (sm==='tang'?a-c:c-a)||x[1]-y[1]}).map(function(x){return x[0]});$$('#f-budget2 .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-b')===st.b))});var fa=$('#f-budget2 .chip[aria-pressed="true"]');if(fa)fa.parentNode.scrollLeft=fa.offsetLeft-16;var filtered=!!(st.q||st.b!=='all'||st.c!=='all'||st.a!=='all'||st.m!=='all'||st.t!=='all'),tb=false,show=(filtered||st.all||tb)?arr:arr.slice(0,LIM);lastArr=arr;
+ grid.innerHTML=show.map(card).join('');empty.hidden=arr.length>0;var pb=$('#sr-pdf');if(pb){pb.hidden=!arr.length;pb.textContent='Tải bảng giá PDF ('+arr.length+' mẫu)'}var mc=st.a!=='all'||st.m!=='all'||st.t!=='all';$('#sr-xn').textContent=mc?' (đang lọc)':'';if(mc)$('#sr-x').open=true;
  cnt.textContent=arr.length?('Đang hiển thị '+show.length+' / '+(filtered?arr.length+' mẫu phù hợp':vis().length+' mẫu')):'Không có mẫu phù hợp';
- more.hidden=filtered||st.all||arr.length<=LIM;more.textContent='Xem toàn bộ '+arr.length+' mẫu';reset.hidden=!filtered;syncSaved()}
+ more.hidden=filtered||st.all||tb||arr.length<=LIM;more.textContent='Xem toàn bộ '+arr.length+' mẫu';reset.hidden=!filtered;syncSaved()}
 function chipsHtml(){var V=vis();
  $('#f-budget').innerHTML='<button type="button" class="chip" data-b="all" aria-pressed="true">Tất cả</button>'+BUD.map(function(b){var n=V.filter(function(p){return p.price&&b.t(p.price)}).length;return '<button type="button" class="chip" data-b="'+b.k+'" aria-pressed="false"'+(n?'':' disabled')+'>'+b.l+' <em>'+n+'</em></button>'}).join('');
  $('#f-color').innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="true"><i class="c-all"></i>Tất cả</button>'+Object.keys(COL).map(function(k){var n=V.filter(function(p){return cols(p).indexOf(k)>-1}).length;return n?'<button type="button" class="chip" data-c="'+k+'" aria-pressed="false"><i class="'+COL[k][1]+'"></i>'+COL[k][0]+' <em>'+n+'</em></button>':''}).join('');
  $('#f-budget2').innerHTML=$('#f-budget').innerHTML;$$('#f-budget2 .chip').forEach(function(c){c.addEventListener('click',function(){var o=$('#f-budget .chip[data-b="'+c.getAttribute('data-b')+'"]');if(o)o.click();var y=grid.getBoundingClientRect().top+scrollY-($('.top')||{offsetHeight:0}).offsetHeight-70;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})})});
  $$('#f-budget .chip').forEach(function(c){c.addEventListener('click',function(){st.b=c.getAttribute('data-b');if(st.s==='ma'||st.s==='tang'){st.s=st.b==='all'?'ma':'tang';$('#sr-sort').value=st.s}$$('#f-budget .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});render();if(st.b!=='all')track('filter_product',{filter_type:'budget',filter_value:c.textContent.replace(/\s\d+$/,'')})})});
- $$('#f-color .chip').forEach(function(c){c.addEventListener('click',function(){st.c=c.getAttribute('data-c');$$('#f-color .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});render();if(st.c!=='all')track('filter_product',{filter_type:'color',filter_value:st.c})})})}
-function resetAll(){st.q='';st.b='all';st.c='all';st.s='ma';$('#sr-sort').value='ma';$('#sr-q').value='';$$('#f-budget .chip,#f-color .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-b')==='all'||x.getAttribute('data-c')==='all'))});render()}
+ $$('#f-color .chip').forEach(function(c){c.addEventListener('click',function(){st.c=c.getAttribute('data-c');$$('#f-color .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});render();if(st.c!=='all')track('filter_product',{filter_type:'color',filter_value:st.c})})})
+ function grp(id,key,defs,test){var h='<button type="button" class="chip" data-k="all" aria-pressed="true">Tất cả</button>'+defs.map(function(d){var n=V.filter(function(p){return test(d,p)}).length;return n?'<button type="button" class="chip" data-k="'+d.k+'" aria-pressed="false">'+d.l+' <em>'+n+'</em></button>':''}).join('');var el=$(id);if(!el)return;el.innerHTML=h;el.parentNode.hidden=$$('.chip',el).length<2;
+  $$('.chip',el).forEach(function(c){c.addEventListener('click',function(){st[key]=c.getAttribute('data-k');$$('.chip',el).forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});render();if(st[key]!=='all')track('filter_product',{filter_type:key,filter_value:st[key]})})})}
+ grp('#f-alc','a',ALCF,function(d,p){return d.t(p)});grp('#f-mon','m',MON,function(d,p){return d.t(goods(p).length)});grp('#f-tag','t',TAGF,function(d,p){return tagsOf(p).indexOf(d.k)>-1})}
+function resetAll(){st.q='';st.b='all';st.c='all';st.a='all';st.m='all';st.t='all';st.s='ma';$('#sr-sort').value='ma';$('#sr-q').value='';$$('#f-budget .chip,#f-color .chip,#f-alc .chip,#f-mon .chip,#f-tag .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-b')==='all'||x.getAttribute('data-c')==='all'||x.getAttribute('data-k')==='all'))});render()}
+(function(){var b=$('#sr-pdf');if(b)b.addEventListener('click',function(){pdf(lastArr,'Bảng giá sỉ tham khảo')})})();
 reset.addEventListener('click',resetAll);
 $('#sr-sort').addEventListener('change',function(){st.s=this.value;render();track('sort_product',{sort:st.s})});
 (function(){var fl=$('#sr-float'),tools=$('.sr-tools'),tk=false;if(!fl||!tools)return;function upd(){tk=false;var hh=($('.top')||{offsetHeight:0}).offsetHeight,tb=tools.getBoundingClientRect().bottom,gb=grid.getBoundingClientRect().bottom,on=innerWidth<=1040&&tb<hh&&gb>hh+160;fl.style.top=hh+'px';fl.classList.toggle('on',on)}addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();$('#sr-empty-reset').addEventListener('click',resetAll);
 more.addEventListener('click',function(){st.all=true;var n=grid.children.length;render();var f=grid.children[n]&&grid.children[n].querySelector('button');if(f)f.focus()});
-var qT;$('#sr-q').addEventListener('input',function(e){st.q=e.target.value.trim().slice(0,20);render();clearTimeout(qT);if(st.q.length>=2)qT=setTimeout(function(){track('search_product',{search_term:st.q})},800)});
+var qT;$('#sr-q').addEventListener('input',function(e){st.q=e.target.value.slice(0,40);render();clearTimeout(qT);if(st.q.length>=2)qT=setTimeout(function(){track('search_product',{search_term:st.q})},800)});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-zalo],[data-quote],[data-save],[data-detail]');if(!t)return;
  if(t.hasAttribute('data-zalo'))zaloAsk([t.getAttribute('data-zalo')]);else if(t.hasAttribute('data-detail'))openDetail(t.getAttribute('data-detail'),t);else if(t.hasAttribute('data-save'))toggleSave(t.getAttribute('data-save'));else quote([t.getAttribute('data-quote')])});
 
@@ -1175,10 +1236,10 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 function openDetail(id,op){var p=byId(id);if(!p)return;track('view_product',{item_id:p.code});
  var th=p.images.length>1?'<div class="pd-th">'+p.images.map(function(im,i){return '<button type="button" data-i="'+i+'" aria-label="Ảnh '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+esc(im.src)+'" alt=""></button>'}).join('')+'</div>':'';
  $('#pd').innerHTML='<div class="pd"><div><div class="pd-main"><img src="'+esc(p.images[0].src)+'" alt="'+esc(p.images[0].alt)+'" tabindex="0" role="button" aria-label="Phóng to ảnh"></div>'+th+'</div>'+
- '<div class="pd-i"><h2 id="pd-title">Set '+esc(p.code)+'</h2><p>'+dots(p)+' '+cols(p).map(function(c){return COL[c][0]}).join(', ')+'</p>'+
+ '<div class="pd-i"><h2 id="pd-title">Set '+esc(p.code)+'</h2>'+badges(p)+'<p>'+dots(p)+' '+cols(p).map(function(c){return COL[c][0]}).join(', ')+'</p>'+
  (p.price?'<p class="pd-price">'+vnd(p.price)+' <small style="font-size:.6em;font-weight:600;color:var(--muted)">giá sỉ / set</small></p><p class="pd-note">Giá tham khảo, chưa gồm VAT. Giá theo số lượng được xác nhận khi báo giá.</p>':'<p class="pd-price ask">Liên hệ báo giá</p>')+
  (p.note?'<p class="pd-note">'+esc(p.note)+'</p>':'')+
- '<h3>Thành phần</h3>'+(p.items&&p.items.length?'<ul class="pd-items">'+p.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>Liên hệ để nhận danh sách thành phần.</p>')+
+ '<h3>Thành phần</h3>'+(p.items&&p.items.length?'<ul class="pd-items">'+p.items.map(function(x){return '<li>'+esc(clean(x))+'</li>'}).join('')+'</ul>':'<p>Liên hệ để nhận danh sách thành phần.</p>')+
  '<div class="pd-act"><button type="button" class="btn btn-red" data-quote="'+esc(p.id)+'">Nhận báo giá mã này</button><button type="button" class="btn btn-zl" data-zalo="'+esc(p.id)+'">Hỏi nhanh qua Zalo</button><button type="button" class="btn btn-line-r" data-save="'+esc(p.id)+'" aria-pressed="false">Chọn để báo giá</button></div></div></div>';
  var main=$('#pd .pd-main img');function zoom(){var i=+(main.getAttribute('data-i')||0);openLbList(p.images,i)}
  main.addEventListener('click',zoom);main.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}});
@@ -1190,11 +1251,12 @@ var cmpSel=[],clrArm=false;
 function renderSaved(){cleanSaved();var el=$('#sv');cmpSel=cmpSel.filter(isSaved);
  if(!saved.length){el.innerHTML=(dropped?'<p class="sv-empty">Một số mẫu đã lưu trước đây không còn hiển thị nên đã được bỏ khỏi danh sách.</p>':'')+'<p class="sv-empty">Chưa có mẫu nào. Bấm biểu tượng trái tim trên thẻ sản phẩm để lưu.</p><div class="sv-act"><a class="btn btn-line-r" href="#bo-suu-tap" data-close>Xem bộ sưu tập</a></div>';$$('[data-close]',el).forEach(function(a){a.addEventListener('click',closeMd)});return}
  el.innerHTML=(dropped?'<p class="md-sub">Một số mẫu không còn hiển thị đã được bỏ khỏi danh sách.</p>':'')+'<ul class="sv-list">'+saved.map(function(id){var p=byId(id);return '<li><input type="checkbox" data-cmp="'+esc(id)+'" aria-label="Chọn '+esc(p.code)+' để so sánh"'+(cmpSel.indexOf(id)>-1?' checked':'')+'><img src="'+esc(p.images[0].src)+'" alt=""><div><b>Set '+esc(p.code)+'</b><small>'+(p.price?vnd(p.price)+' giá sỉ':'Liên hệ báo giá')+'</small></div><button type="button" class="rm" data-rm="'+esc(id)+'">Bỏ<span class="sr-only"> mẫu '+esc(p.code)+'</span></button></li>'}).join('')+'</ul>'+
- '<div class="sv-act"><button type="button" class="btn btn-line-r" id="sv-cmp">So sánh ('+cmpSel.length+')</button><button type="button" class="btn btn-red" id="sv-q">Báo giá '+saved.length+' mẫu đã lưu</button><button type="button" class="lnk" id="sv-clr">'+(clrArm?'Bấm lần nữa để xóa tất cả':'Xóa tất cả')+'</button></div><p class="md-sub" id="sv-hint">'+(cmpSel.length<2?'Chọn ít nhất 2 mẫu để so sánh.':cmpSel.length>3?'Chỉ so sánh tối đa 3 mẫu.':'')+'</p>';
+ '<div class="sv-act"><button type="button" class="btn btn-line-r" id="sv-cmp">So sánh ('+cmpSel.length+')</button><button type="button" class="btn btn-red" id="sv-q">Báo giá '+saved.length+' mẫu đã lưu</button><button type="button" class="btn btn-line-r" id="sv-pdf">Tải PDF</button><button type="button" class="lnk" id="sv-clr">'+(clrArm?'Bấm lần nữa để xóa tất cả':'Xóa tất cả')+'</button></div><p class="md-sub" id="sv-hint">'+(cmpSel.length<2?'Chọn ít nhất 2 mẫu để so sánh.':cmpSel.length>3?'Chỉ so sánh tối đa 3 mẫu.':'')+'</p>';
  $$('[data-cmp]',el).forEach(function(c){c.addEventListener('change',function(){var id=c.getAttribute('data-cmp');if(c.checked){if(cmpSel.length>=3){c.checked=false;$('#sv-hint').textContent='Chỉ so sánh tối đa 3 mẫu. Bỏ chọn một mẫu trước.';return}cmpSel.push(id)}else cmpSel.splice(cmpSel.indexOf(id),1);$('#sv-cmp').textContent='So sánh ('+cmpSel.length+')';$('#sv-hint').textContent=cmpSel.length<2?'Chọn ít nhất 2 mẫu để so sánh.':''})});
  $$('[data-rm]',el).forEach(function(b){b.addEventListener('click',function(){var i=saved.indexOf(b.getAttribute('data-rm'));if(i>-1)saved.splice(i,1);LS.set('tomi_saved',saved);syncSaved();renderSaved();var f=$('#sv button,#sv input');if(f)f.focus()})});
  $('#sv-cmp').addEventListener('click',function(){if(cmpSel.length<2||cmpSel.length>3){$('#sv-hint').textContent='Chọn 2 đến 3 mẫu để so sánh.';return}openCmp(this)});
  $('#sv-q').addEventListener('click',function(){closeMd();quote(saved.slice())});
+ $('#sv-pdf').addEventListener('click',function(){pdf(saved.map(byId).filter(Boolean),'Các mẫu đã chọn')});
  $('#sv-clr').addEventListener('click',function(){if(!clrArm){clrArm=true;this.textContent='Bấm lần nữa để xóa tất cả';return}clrArm=false;saved=[];cmpSel=[];LS.set('tomi_saved',saved);syncSaved();renderSaved();$('#sv a,#sv button').focus()})}
 function openCmp(op){var ps=cmpSel.map(byId);track('compare_product',{items:ps.map(function(p){return p.code}).join(',')});
  function row(lab,f){return '<tr><th scope="row">'+lab+'</th>'+ps.map(function(p){return '<td>'+f(p)+'</td>'}).join('')+'</tr>'}
@@ -1202,8 +1264,8 @@ function openCmp(op){var ps=cmpSel.map(byId);track('compare_product',{items:ps.m
  row('Hình ảnh',function(p){return '<img src="'+esc(p.images[0].src)+'" alt="'+esc(p.images[0].alt)+'">'})+
  row('Giá sỉ',function(p){return p.price?'<b>'+vnd(p.price)+'</b>':'Liên hệ báo giá'})+
  row('Màu hộp',function(p){return dots(p)+' '+cols(p).map(function(c){return COL[c][0]}).join(', ')})+
- row('Số thành phần',function(p){return p.items&&p.items.length?p.items.length+' món':'Liên hệ'})+
- row('Thành phần',function(p){return p.items&&p.items.length?'<ul>'+p.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'Liên hệ để nhận danh sách'})+
+ row('Số thành phần',function(p){return goods(p).length?goods(p).length+' món':'Liên hệ'})+
+ row('Thành phần',function(p){return p.items&&p.items.length?'<ul>'+p.items.map(function(x){return '<li>'+esc(clean(x))+'</li>'}).join('')+'</ul>':'Liên hệ để nhận danh sách'})+
  row('',function(p){return '<button type="button" class="btn btn-red btn-sm" data-quote="'+esc(p.id)+'">Nhận báo giá</button>'})+
  '</tbody></table></div><p class="md-sub" style="margin-top:12px">Giá sỉ tham khảo, chưa gồm VAT.</p>';openMd('cmp',op)}
 
@@ -1231,37 +1293,19 @@ function quote(ids){var n=0;ids.forEach(function(id){var p=byId(id);if(p&&addCod
  track('request_quote',{items:ids.map(function(id){var p=byId(id);return p?p.code:id}).join(','),count:ids.length});toast(ids.length>1?'Đã thêm '+ids.length+' mẫu vào yêu cầu báo giá':'Đã thêm mẫu vào yêu cầu báo giá');goForm()}
 $$('[data-note]').forEach(function(a){a.addEventListener('click',function(){var n=$('#qf-note');if(n.value.indexOf(a.getAttribute('data-note'))<0)n.value=(n.value?n.value+'\n':'')+a.getAttribute('data-note')})});
 
-/* ---------- tu van ---------- */
-var tabs=$$('.adv-tabs [role=tab]');
-function selTab(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});$('#adv-res').hidden=true;if(focus)t.focus()}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){selTab(t)});t.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(j===null)return;e.preventDefault();selTab(tabs[(j+tabs.length)%tabs.length],true)})});
-$$('[data-seg]').forEach(function(a){a.addEventListener('click',function(){var s=a.getAttribute('data-seg');SS.set('tomi_seg',s);selTab(s==='dl'?tabs[1]:tabs[0])})});
-(function(){var s=SS.get('tomi_seg');if(s&&s!=='dn')selTab(tabs[1])})();
-$$('.opts').forEach(function(g){var single=g.hasAttribute('data-single');$$('button',g).forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';if(single)$$('button',g).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(on))})})});
-var started={};$$('.adv-p').forEach(function(f){f.addEventListener('click',function(){if(!started[f.id]){started[f.id]=1;track('start_consultation',{segment:f.id==='adv-dn'?'doanh_nghiep':'dai_ly'})}},true)});
-function picked(f,n){return $$('.opts[data-name="'+n+'"] [aria-pressed=true]',f).map(function(b){return b.getAttribute('data-v')||b.textContent})}
-var advData=null;
-$('#adv-dn').addEventListener('submit',function(e){e.preventDefault();var f=this,qty=parseInt(f.qty.value,10)||0,bl=picked(f,'budget')[0]||'Chưa xác định',b=BUD.filter(function(x){return x.l===bl})[0],time=f.time.value,rec=picked(f,'recipients'),logo=picked(f,'logo')[0]||'Chưa xác định';
- var V=vis().filter(function(p){return p.price}),sug=b?V.filter(function(p){return b.t(p.price)}):[];
- var note='';if(b&&!sug.length)note='Hiện chưa có mẫu niêm yết giá trong khoảng ngân sách này. TOMI GIFT sẽ tư vấn phương án phù hợp khi nhận yêu cầu.';
- var show=sug.length?sug:(b?[]:V.slice().sort(function(a,c){return a.price-c.price}).filter(function(p,i,a){return i%Math.max(1,Math.floor(a.length/6))===0}).slice(0,6));
- var est='';if(qty&&sug.length){var mn=Math.min.apply(null,sug.map(function(p){return p.price})),mx=Math.max.apply(null,sug.map(function(p){return p.price}));est='<div class="adv-est">Giá trị tham khảo cho '+fmt(qty)+' set theo giá sỉ các mẫu gợi ý: <b>'+(mn===mx?vnd(mn*qty):vnd(mn*qty)+' – '+vnd(mx*qty))+'</b><p class="adv-warn">Chi phí dự kiến mang tính tham khảo, chưa phải báo giá chính thức. Chưa gồm VAT, chi phí in logo, vận chuyển hoặc chi phí khác (nếu có).</p></div>'}
- else est='<p class="adv-warn">Chi phí dự kiến mang tính tham khảo, chưa phải báo giá chính thức.</p>';
- advData={seg:'dn',type:SEGT.dn,qty:qty||'',budget:bl,time:time,custom:logo==='Có'?'Cần in logo, thiết kế riêng':logo==='Không cần'?'Không cần':'Chưa xác định',note:(rec.length?'Người nhận quà: '+rec.join(', '):'')};
- var r=$('#adv-res');r.hidden=false;r.innerHTML='<h3>Tóm tắt nhu cầu</h3><dl class="adv-sum"><div><dt>Ngân sách mỗi set</dt><dd>'+esc(bl)+'</dd></div><div><dt>Số lượng</dt><dd>'+(qty?fmt(qty)+' set':'Chưa xác định')+'</dd></div><div><dt>Người nhận</dt><dd>'+esc(rec.join(', ')||'Chưa xác định')+'</dd></div><div><dt>In logo, thiết kế riêng</dt><dd>'+esc(logo)+'</dd></div><div><dt>Thời gian nhận hàng</dt><dd>'+esc(time)+'</dd></div></dl>'+est+
- (note?'<p>'+note+'</p>':'')+(show.length?'<h3 style="font-size:1.15rem;margin-top:18px">'+(sug.length?'Mẫu phù hợp ngân sách ('+sug.length+')':'Một số mẫu tham khảo theo các mức giá')+'</h3><div class="adv-sug">'+show.map(function(p){return '<button type="button" data-detail="'+esc(p.id)+'"><img src="'+esc(p.images[0].src)+'" alt="" loading="lazy"><b>Set '+esc(p.code)+'</b><span>'+vnd(p.price)+'</span></button>'}).join('')+'</div>':'')+
- '<div class="adv-acts"><button type="button" class="btn btn-red arrow" id="adv-send">Gửi nhu cầu này để nhận tư vấn</button>'+(sug.length?'<button type="button" class="btn btn-line-r" id="adv-save">Lưu các mẫu gợi ý</button>':'')+'</div>';
- bindRes(sug);track('complete_consultation',{segment:'doanh_nghiep',budget:bl,quantity:qty||''});r.focus()});
-var POL={ctv:['Cộng tác viên','Nhập từ 10 giỏ, tối thiểu 5 giỏ mỗi mẫu.',10],dl:['Khách sỉ, đại lý','Nhập từ 20 giỏ, tối thiểu 5 giỏ mỗi mẫu.',20],npp:['Nhà phân phối','Chính sách riêng theo quy mô và doanh số hợp tác.',0]};
-$('#adv-dl').addEventListener('submit',function(e){e.preventDefault();var f=this,g=picked(f,'group')[0],qty=parseInt(f.qty.value,10)||0,bud=f.budget.value,time=f.time.value,ln=picked(f,'lines'),sp=picked(f,'support'),po=g?POL[g]:null;
- advData={seg:g||'dl',type:g?SEGT[g]:'',qty:qty||'',budget:'Chưa xác định',time:time,custom:'Chưa xác định',note:['Ngân sách nhập hàng dự kiến: '+bud,ln.length?'Dòng sản phẩm quan tâm: '+ln.join(', '):'',sp.length?'Cần hỗ trợ: '+sp.join(', '):''].filter(Boolean).join('\n')};
- var r=$('#adv-res');r.hidden=false;r.innerHTML='<h3>Tóm tắt nhu cầu hợp tác</h3><dl class="adv-sum"><div><dt>Nhóm</dt><dd>'+esc(po?po[0]:'Chưa chọn')+'</dd></div><div><dt>Số lượng</dt><dd>'+(qty?fmt(qty)+' giỏ':'Chưa xác định')+'</dd></div><div><dt>Ngân sách nhập hàng</dt><dd>'+esc(bud)+'</dd></div><div><dt>Thời gian cần hàng</dt><dd>'+esc(time)+'</dd></div><div><dt>Dòng sản phẩm</dt><dd>'+esc(ln.join(', ')||'Chưa xác định')+'</dd></div><div><dt>Cần hỗ trợ</dt><dd>'+esc(sp.join(', ')||'Chưa xác định')+'</dd></div></dl>'+
- (po?'<div class="adv-est"><b>Chính sách áp dụng:</b> '+po[1]+(po[2]&&qty&&qty<po[2]?'<p class="adv-warn">Số lượng dự kiến thấp hơn mức nhập tối thiểu của nhóm này. TOMI GIFT sẽ tư vấn thêm khi nhận yêu cầu.</p>':'')+'</div>':'<p class="adv-warn">Chọn nhóm đối tác để xem chính sách áp dụng.</p>')+
- '<p class="adv-warn">Giá đại lý và chính sách chiết khấu được gửi riêng, không hiển thị trên website.</p><div class="adv-acts"><button type="button" class="btn btn-red arrow" id="adv-send">Gửi nhu cầu hợp tác</button><a class="btn btn-line-r" href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener">Nhận bảng giá đại lý qua Zalo</a><a class="btn btn-line-r" href="#bo-suu-tap">Xem bộ sưu tập tham khảo</a></div>';
- bindRes([]);track('complete_consultation',{segment:'dai_ly',group:g||''});r.focus()});
-function bindRes(sug){$('#adv-send').addEventListener('click',function(){var d=advData;if(!d)return;var qm=$('#qf-more');if(qm)qm.open=true;SS.set('tomi_seg',d.seg);if(d.type)$('#qf-type').value=d.type;if(d.qty)$('#qf-qty').value=d.qty;setSel('#qf-budget',d.budget);setSel('#qf-time',d.time);setSel('#qf-custom',d.custom);var n=$('#qf-note');if(d.note&&n.value.indexOf(d.note)<0)n.value=(n.value?n.value+'\n':'')+d.note;toast('Đã chuyển thông tin sang form. Quý khách kiểm tra lại rồi bấm Gửi.');goForm()});
- var s=$('#adv-save');if(s)s.addEventListener('click',function(){var n=0;sug.forEach(function(p){if(!isSaved(p.id)){saved.push(p.id);n++}});LS.set('tomi_saved',saved);syncSaved();toast(n?'Đã lưu '+n+' mẫu gợi ý':'Các mẫu gợi ý đã có trong danh sách');if(n)track('save_product',{item_id:'goi_y',count:n})})}
-function setSel(s,v){var el=$(s);if(!v)return;for(var i=0;i<el.options.length;i++)if(el.options[i].text===v){el.selectedIndex=i;return}}
+/* ---------- nhom khach (tu nut o phan Giai phap) ---------- */
+$$('[data-seg]').forEach(function(a){a.addEventListener('click',function(){var g=a.getAttribute('data-seg');SS.set('tomi_seg',g);var t=$('#qf-type');if(t&&SEGT[g])t.value=SEGT[g]})});
+
+/* ---------- PDF bang gia (in ra, luu PDF) ---------- */
+function pdf(ps,title){ps=(ps||[]).filter(Boolean);if(!ps.length){toast('Chưa có mẫu nào để tải.');return}
+ var ph=ZALO.split('/').pop(),phs=ph.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3'),lg=($('.logo img')||{}).src||'',d=new Date(),ds=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+ var rows=ps.map(function(p,i){var g=goods(p),im=p.images[0]||{};return '<tr><td>'+(i+1)+'</td><td><img src="'+esc(String(im.src||'').replace('=w1000','=w300'))+'"></td><td><b>'+esc(p.code)+'</b>'+(tagsOf(p).length?'<br><small>'+tagsOf(p).map(function(k){return TAG[k]}).join(', ')+'</small>':'')+'</td><td>'+esc(g.join(', '))+'</td><td class="r">'+(p.price?vnd(p.price):'Liên hệ')+'</td></tr>'}).join('');
+ var h='<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>TOMI GIFT - '+esc(title)+' - '+ds+'</title><style>@page{size:A4;margin:12mm}body{font:12px/1.45 "Segoe UI",Roboto,Arial,sans-serif;color:#292521;margin:0}header{display:flex;align-items:center;gap:12px;border-bottom:2px solid #650D1D;padding-bottom:10px;margin-bottom:12px}header img{width:44px;height:42px}h1{font:600 20px Georgia,serif;color:#650D1D;margin:0}.sub{color:#5f5550;font-size:11px}table{width:100%;border-collapse:collapse}th{background:#650D1D;color:#fff;text-align:left;padding:6px;font-size:11px}td{border-bottom:1px solid #e6dccd;padding:6px;vertical-align:top}td img{width:64px;height:64px;object-fit:cover;border-radius:4px}.r{text-align:right;white-space:nowrap;font-weight:700}tr{page-break-inside:avoid}footer{margin-top:14px;font-size:11px;color:#5f5550;border-top:1px solid #e6dccd;padding-top:8px}.bar{position:fixed;right:12px;top:12px}@media print{.bar{display:none}}.bar button{font:600 14px Arial;padding:10px 16px;background:#650D1D;color:#fff;border:0;border-radius:6px}</style></head><body>'+
+ '<div class="bar"><button onclick="print()">Lưu PDF / In</button></div><header>'+(lg?'<img src="'+esc(lg)+'">':'')+'<div><h1>TOMI GIFT · '+esc(title)+'</h1><div class="sub">Quà Từ Tâm – Tặng Xứng Tầm · Ngày '+ds+' · '+ps.length+' mẫu</div></div></header>'+
+ '<table><thead><tr><th>#</th><th>Ảnh</th><th>Mã</th><th>Thành phần</th><th class="r">Giá sỉ / set</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<footer>Giá sỉ tham khảo cho một set, chưa gồm VAT; giá chính thức được xác nhận khi TOMI GIFT báo giá. Hotline / Zalo: '+phs+' · tomi.gift.hn@gmail.com · '+esc(location.host)+'</footer>'+
+ '<script>var im=document.images,n=im.length,k=0,dn=0;function go(){if(dn)return;dn=1;setTimeout(function(){print()},300)}if(!n)go();for(var i=0;i<n;i++){if(im[i].complete){if(++k===n)go()}else{im[i].onload=im[i].onerror=function(){if(++k===n)go()}}}setTimeout(go,6000);<\/script></body></html>';
+ var w=window.open('','_blank');if(!w){toast('Trình duyệt đang chặn cửa sổ mới. Vui lòng cho phép để tải PDF.');return}w.document.open();w.document.write(h);w.document.close();track('download_pdf',{count:ps.length,list:title})}
 
 /* ---------- form bao gia ---------- */
 var qf=$('#bao-gia'),qs=$('#qf-status'),qsend=$('#qf-send'),reqId=null,busy=false;
@@ -1292,7 +1336,7 @@ qf.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
   track('generate_lead',{customer_type:f.type,quantity:f.qty||'',item_count:f.items.length});qf.reset();items=[];renderItems();reqId=null;
   setS('<b>TOMI GIFT đã nhận yêu cầu</b>'+(j.ref?' (mã '+esc(j.ref)+')':'')+' và sẽ liên hệ lại qua số điện thoại quý khách cung cấp.')})
  .catch(function(x){setS((x==='invalid'?'Thông tin chưa hợp lệ, vui lòng kiểm tra lại.':'<b>Chưa gửi được yêu cầu.</b> Thông tin đã nhập vẫn được giữ nguyên, quý khách có thể bấm Gửi lại.')+' Hoặc bấm "Sao chép để gửi qua Zalo", hoặc gọi <a href="tel:0938455222">0938 455 222</a>.',true)})
- .then(function(){clearTimeout(tm);busy=false;qsend.disabled=false;qsend.textContent='Gửi yêu cầu'})});
+ .then(function(){clearTimeout(tm);busy=false;qsend.disabled=false;qsend.textContent='Gửi yêu cầu báo giá'})});
 function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(e){no()}document.body.removeChild(a)})}
 $('#qf-copy').addEventListener('click',function(){var t=summary(collect());copyText(t).then(function(){setS('Đã sao chép nội dung yêu cầu. Zalo sẽ mở trong thẻ mới, quý khách dán nội dung vào khung chat và bấm gửi. <a href="https://zalo.me/0938455222" target="_blank" rel="noopener">Mở Zalo 0938 455 222</a>');track('click_zalo',{link:'copy_form'});window.open('https://zalo.me/0938455222','_blank','noopener')},function(){setS('Trình duyệt không cho sao chép tự động. Quý khách vui lòng nhắn Zalo <a href="https://zalo.me/0938455222" target="_blank" rel="noopener">0938 455 222</a> hoặc gọi hotline.',true)})});
 
