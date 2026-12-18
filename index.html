@@ -1163,6 +1163,7 @@ body.bar-hide .mbar{transform:translateY(calc(100% + 16px));opacity:0;pointer-ev
     <h3>Thông tin được thu thập</h3><p>Họ tên, số điện thoại, nhóm khách hàng, tên doanh nghiệp (nếu có) và nội dung nhu cầu quý khách điền. Website cũng ghi nhận trang gửi và nguồn truy cập (ví dụ tham số quảng cáo) để biết khách biết đến TOMI GIFT từ đâu.</p>
     <h3>Cách sử dụng và liên hệ</h3><p>Nhân viên kinh doanh TOMI GIFT liên hệ lại qua điện thoại hoặc Zalo theo số quý khách cung cấp. Việc đồng ý nhận tư vấn không đồng nghĩa với đồng ý nhận tin quảng cáo về sau.</p>
     <h3>Lưu trữ</h3><p>Thông tin được lưu trong hệ thống nội bộ của TOMI GIFT, chỉ người phụ trách được truy cập, không công khai trên website. Danh sách mẫu quý khách lưu khi xem bộ sưu tập chỉ nằm trên trình duyệt của quý khách và không chứa thông tin cá nhân.</p>
+    <h3>Thống kê truy cập</h3><p>Website dùng Google Analytics để thống kê lượt truy cập và cách website được sử dụng (ví dụ trang đã xem, mẫu được bấm xem), nhằm cải thiện website. Dữ liệu này không gồm họ tên, số điện thoại hay nội dung quý khách điền vào form. Quý khách có thể chặn cookie trong cài đặt trình duyệt.</p>
     <h3>Yêu cầu chỉnh sửa hoặc xóa</h3><p>Quý khách có thể yêu cầu xem, sửa hoặc xóa thông tin đã gửi qua hotline 0938 455 222 hoặc email tomi.gift.hn@gmail.com.</p>
   </div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn"><button type="button" class="x" aria-label="Đóng">×</button><button type="button" class="pv" aria-label="Ảnh trước">‹</button><img alt=""><button type="button" class="nx" aria-label="Ảnh sau">›</button></div>
@@ -1181,7 +1182,7 @@ var SS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return nul
 var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},3600)}
 
 /* ---------- cau hinh + do luong ---------- */
-var TOMI=window.TOMI||{formEndpoint:'https://script.google.com/macros/s/AKfycbzTjXyLwoMa0kpDF3vo5ujrJGuGyiqOZqyPFvZKDtR-HRQZb7jLpEMHIvRkKeSTm54g/exec',gtmId:'',ga4Id:'',pixelId:'',mauPages:true};window.TOMI=TOMI;
+var TOMI=window.TOMI||{formEndpoint:'https://script.google.com/macros/s/AKfycbzTjXyLwoMa0kpDF3vo5ujrJGuGyiqOZqyPFvZKDtR-HRQZb7jLpEMHIvRkKeSTm54g/exec',gtmId:'',ga4Id:'G-CPDVF1BPBM',pixelId:'',mauPages:true};window.TOMI=TOMI;
 window.dataLayer=window.dataLayer||[];
 function track(n,o){o=o||{};var d={event:n};for(var k in o)d[k]=o[k];dataLayer.push(d);try{if(window.gtag&&TOMI.ga4Id)gtag('event',n,o);if(window.fbq&&TOMI.pixelId){var m={generate_lead:'Lead',view_product:'ViewContent',search_product:'Search',save_product:'AddToWishlist'};if(m[n])fbq('track',m[n],o);else fbq('trackCustom',n,o)}}catch(e){}}
 window.track=track;
