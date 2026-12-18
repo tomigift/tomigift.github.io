@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Sinh trang riêng cho từng mẫu (/mau/<ma>/), trang tổng /mau/ và sitemap.xml cho web 1.
+Chạy:  python3 _tools/tao-trang-mau.py   (từ thư mục gốc web 1)
+Dữ liệu lấy trực tiếp từ Google Apps Script (cùng nguồn với trang chủ); lỗi mạng thì dùng bản dự phòng trong index.html.
+Thư mục _tools không được GitHub Pages xuất bản."""
+import json, re, os, sys, html, hashlib, datetime, unicodedata, urllib.request, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://tomigift.github.io'
+PHONE, PHONE_TXT = '0938455222', '0938 455 222'
+STATE = os.path.join(ROOT, '_tools', 'lastmod.json')
+TODAY = datetime.date.today().isoformat()
+
+idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+ENDPOINT = re.search(r"formEndpoint:'([^']+)'", idx).group(1)
+GA4 = re.search(r"ga4Id:'([^']*)'", idx).group(1)
+PDATA = json.loads(re.search(r'<script type="application/json" id="pdata">(.*?)</script>', idx, re.S).group(1))
+
+def norm(s):
+    s = str(s or '').upper().replace('Đ', 'D')
+    s = re.sub(r'^SET', '', s); s = re.sub(r'[^0-9A-Z]', '', s)
+    return re.sub(r'^270(1\d)', r'27\1', s)
+
+def plain(x):
+    x = unicodedata.normalize('NFD', str(x or ''))
+    x = re.sub(r'[\u0300-\u036f]', '', x).replace('đ', 'd').replace('Đ', 'D')
+    return x.lower()
+
+def clean(x):
+    return re.sub(r'^[\s\u2726\u2728\u2022\-*\u2013\U0001F37E\U0001F377]+', '', str(x or '')).strip()
+
+NOTE = re.compile(r'^(set \d+ mon|vip|set khong ruou|ma san pham|set qua cao cap)')
+ALC = re.compile(r'vang|ruou|chivas|ballantine|balentine|label|whisky|choya|sangria|ambler|amber 999')
+COLK = {'D': 'd', 'V': 'v', 'T': 't', 'X': 'xd', 'XD': 'xd', 'XL': 'xl'}
+COL = {'d': ('Đỏ', 'c-d'), 'v': ('Vàng', 'c-v'), 't': ('Trắng', 'c-t'), 'xd': ('Xanh dương', 'c-xd'), 'xl': ('Xanh lá', 'c-xl')}
+BUD = [('duoi-300k', 'Dưới 300.000đ', lambda p: p < 300000),
+       ('300k-500k', '300.000đ – dưới 500.000đ', lambda p: 300000 <= p < 500000),
+       ('500k-800k', '500.000đ – dưới 800.000đ', lambda p: 500000 <= p < 800000),
+       ('800k-1tr', '800.000đ – 1.000.000đ', lambda p: 800000 <= p <= 1000000),
+       ('tren-1tr', 'Trên 1.000.000đ', lambda p: p > 1000000)]
+
+def goods(p): return [g for g in (clean(x) for x in p['items']) if g and not NOTE.match(plain(g))]
+def alc(p): return any(ALC.search(plain(x)) for x in goods(p))
+def vnd(n): return '{:,}'.format(n).replace(',', '.') + 'đ'
+def cols(p): return [c for c in str(p['colors'] or '').split(' ') if c in COL]
+def e(x): return html.escape(str(x), quote=True)
+def thumb(u, w=600): return re.sub(r'=w\d+$', '=w%d' % w, u) if 'googleusercontent.com/d/' in u else u
+def absimg(u): return u if u.startswith('http') else '/' + u.lstrip('/')
+def bud(p): return next((b for b in BUD if p['price'] and b[2](p['price'])), None)
+
+def load_live():
+    try:
+        with urllib.request.urlopen(ENDPOINT + '?action=products', timeout=60) as r:
+            d = json.load(r)
+        if d.get('ok') is True and d.get('products'): return d['products']
+    except Exception as ex:
+        print('Không tải được dữ liệu trực tiếp:', ex, file=sys.stderr)
+    return None
+
+def merge(live):  # giống hàm merge() trong index.html
+    byK, used, out = {}, set(), []
+    for p in PDATA:
+        byK[norm(p['code'])] = p
+        for a in p.get('aliases') or []: byK[norm(a)] = p
+    for r in live:
+        k = norm(r['code']); b = byK.get(k)
+        if b and b.get('aliases'):
+            if b['id'] in used: continue
+            used.add(b['id'])
+        m = re.match(r'^(\d+)([A-Z]*)$', k); suf = m.group(2) if m else ''
+        code = b['code'] if b and b.get('aliases') else re.sub(r'^270(1\d)', r'27\1', str(r['code']))
+        imgs = r.get('images') or (b['images'] if b else [])
+        out.append({'id': b['id'] if b else k, 'code': code,
+                    'colors': (b and b.get('colors')) or COLK.get(suf) or r.get('colors') or '',
+                    'price': r.get('price') or None,
+                    'items': r.get('items') or (b['items'] if b else []),
+                    'images': imgs, 'note': b.get('note', '') if b else '', 'show': len(imgs) > 0})
+    def key(p):
+        m = re.match(r'^(\d+)(\D*)', norm(p['code'])); return (int(m.group(1)), m.group(2))
+    return sorted(out, key=key)
+
+live = load_live()
+P = [p for p in (merge(live) if live else PDATA) if p.get('show', True) and p['images']]
+if not P: sys.exit('Không có mẫu nào, dừng.')
+for p in P: p['slug'] = p['id'].lower()
+
+def title_of(p):
+    n = len(goods(p)); return 'Set %s%s' % (p['code'], ' · %d món' % n if n else '')
+
+GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+      '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA4, GA4)) if GA4 else ''
+ZALO = 'https://zalo.me/' + PHONE
+
+def head(title, desc, path, img, ld):
+    return ('<!DOCTYPE html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s</title>\n<meta name="description" content="%s">\n'
+            '<meta name="theme-color" content="#650D1D">\n<link rel="canonical" href="%s%s">\n'
+            '<meta property="og:type" content="website">\n<meta property="og:url" content="%s%s">\n'
+            '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
+            '<meta property="og:image" content="%s">\n<meta property="og:locale" content="vi_VN">\n'
+            '<meta property="og:site_name" content="TOMI GIFT">\n<meta name="twitter:card" content="summary_large_image">\n'
+            '<link rel="icon" type="image/png" href="/assets/favicon.png">\n'
+            '<link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>\n'
+            '<link rel="stylesheet" href="/assets/mau.css">\n'
+            '<script type="application/ld+json">%s</script>\n%s</head>\n<body>\n'
+            '<header class="top"><div class="top-in">'
+            '<a class="logo" href="/"><img src="/assets/logo.png" alt="Logo TOMI GIFT" width="50" height="48"><b>TOMI GIFT</b></a>'
+            '<nav class="top-nav" aria-label="Menu"><a href="/mau/">Mẫu quà Tết 2027</a><a href="/#lien-he">Nhận báo giá</a>'
+            '<a class="zl" href="%s" target="_blank" rel="noopener">Zalo</a></nav></div></header>\n'
+            % (e(title), e(desc), SITE, path, SITE, path, e(title), e(desc), e(img),
+               json.dumps(ld, ensure_ascii=False), GA, ZALO))
+
+def crumbs(items):
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}
+    nav = '<nav class="bc" aria-label="Đường dẫn">' + ' <span>›</span> '.join(
+        ('<a href="%s">%s</a>' % (u, e(n)) if i < len(items) - 1 else '<span aria-current="page">%s</span>' % e(n))
+        for i, (n, u) in enumerate(items)) + '</nav>'
+    return ld, nav
+
+FOOT = ('<footer class="ft"><div class="wrap"><p class="ft-s">Quà Từ Tâm – Tặng Xứng Tầm</p>'
+        '<p>Hotline / Zalo: <a href="tel:%s">%s</a></p><p><a href="/">Về trang chủ TOMI GIFT</a></p></div></footer>\n'
+        % (PHONE, PHONE_TXT))
+
+def mini(p):
+    im = p['images'][0]; n = len(goods(p))
+    pr = '<span class="mc-p">%s<small>giá sỉ</small></span>' % vnd(p['price']) if p['price'] else '<span class="mc-p">Liên hệ báo giá</span>'
+    return ('<li><a class="mc" href="/mau/%s/"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">'
+            '<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), e(title_of(p)), pr))
+
+def page(p):
+    g = goods(p); b = bud(p); t = title_of(p); cl = cols(p)
+    first = absimg(p['images'][0]['src'])
+    ttl = '%s – Quà Tết 2027%s | TOMI GIFT' % (t, ' giá sỉ ' + vnd(p['price']) if p['price'] else '')
+    desc = 'Set quà Tết 2027 mã %s%s%s. %sTư vấn và báo giá qua Zalo %s.' % (
+        p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else ''),
+        'Giá sỉ %s/set. ' % vnd(p['price']) if p['price'] else '', PHONE_TXT)
+    path = '/mau/%s/' % p['slug']
+    ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), ('Set ' + p['code'], path)])
+    imgs = p['images']
+    gal = '<div class="g-main"><img id="gm" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"></div>' % (e(thumb(first, 1000)), e(imgs[0].get('alt') or 'Set quà ' + p['code']))
+    if len(imgs) > 1:
+        gal += '<div class="g-th">' + ''.join(
+            '<button type="button" data-src="%s"%s aria-label="Ảnh %d"><img src="%s" alt="%s" loading="lazy" width="120" height="120"></button>'
+            % (e(thumb(absimg(im['src']), 1000)), ' aria-current="true"' if i == 0 else '', i + 1, e(thumb(absimg(im['src']), 200)), e(im.get('alt') or ''))
+            for i, im in enumerate(imgs)) + '</div>'
+    meta = []
+    if cl: meta.append('<span class="dots">%s</span> %s' % (''.join('<i class="%s"></i>' % COL[c][1] for c in cl), ', '.join(COL[c][0] for c in cl)))
+    meta.append('Có rượu' if alc(p) else 'Không rượu')
+    price = ('<p class="pr">%s <small>giá sỉ / set</small></p><p class="nt">Giá tham khảo, chưa gồm VAT. Giá theo số lượng được xác nhận khi báo giá.</p>' % vnd(p['price'])
+             if p['price'] else '<p class="pr">Liên hệ báo giá</p>')
+    items = ('<ul class="it">' + ''.join('<li>%s</li>' % e(clean(x)) for x in p['items'] if clean(x)) + '</ul>') if p['items'] else '<p>Liên hệ để nhận danh sách thành phần.</p>'
+    rel = sorted([q for q in P if q is not p and b and bud(q) is b], key=lambda q: abs(q['price'] - p['price']))[:6] if b else []
+    relh = ('<section class="rel wrap"><h2>Mẫu cùng tầm giá</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/#%s">Xem tất cả mẫu %s</a></p></section>'
+            % (''.join(mini(q) for q in rel), b[0], b[1].lower())) if rel else ''
+    body = ('<main>\n<div class="wrap">%s</div>\n<article class="pd wrap"><div class="gal">%s</div><div class="info">'
+            '<p class="ey">Quà Tết 2027</p><h1>%s</h1><p class="mt">%s</p>%s%s<h2>Thành phần</h2>%s'
+            '<div class="act"><a class="btn btn-red" href="/#bao-gia=%s">Nhận báo giá số lượng lớn</a>'
+            '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Hỏi nhanh qua Zalo</a>'
+            '<a class="btn btn-ln" href="tel:%s">Gọi %s</a></div>'
+            '<p class="bk"><a href="/#%s">Xem mẫu này trong bộ sưu tập</a></p></div></article>\n%s</main>\n'
+            % (nav, gal, e(t), ' · '.join(meta), price, '<p class="nt">%s</p>' % e(p['note']) if p.get('note') else '',
+               items, e(p['id']), ZALO, PHONE, PHONE_TXT, e(p['id']), relh))
+    js = ('<script>document.querySelectorAll(".g-th button").forEach(function(b){b.addEventListener("click",function(){'
+          'var m=document.getElementById("gm");m.src=b.getAttribute("data-src");m.alt=b.querySelector("img").alt;'
+          'document.querySelectorAll(".g-th button").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")})})</script>\n')
+    bar = ('<div class="bar"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Zalo</a>'
+           '<a class="btn btn-red" href="/#bao-gia=%s">Nhận báo giá số lượng lớn</a></div>\n' % (ZALO, e(p['id'])))
+    return head(ttl, desc, path, thumb(first, 1000), ldb) + body + FOOT + bar + js + '</body>\n</html>\n'
+
+def hub():
+    path = '/mau/'
+    ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', path)])
+    groups = [(b, [p for p in P if bud(p) is b]) for b in BUD]
+    other = [p for p in P if not bud(p)]
+    chips = ''.join('<a href="#%s">%s <em>%d</em></a>' % (b[0], b[1], len(ps)) for b, ps in groups if ps)
+    secs = ''.join('<section id="%s"><h2>%s <small>%d mẫu</small></h2><ul class="grid">%s</ul></section>'
+                   % (b[0], b[1], len(ps), ''.join(mini(p) for p in ps)) for b, ps in groups if ps)
+    if other: secs += '<section id="khac"><h2>Mẫu khác</h2><ul class="grid">%s</ul></section>' % ''.join(mini(p) for p in other)
+    ttl = 'Mẫu quà Tết 2027 theo ngân sách – %d mẫu giá sỉ | TOMI GIFT' % len(P)
+    desc = 'Tra cứu %d mẫu set quà Tết 2027 của TOMI GIFT theo mức ngân sách, kèm giá sỉ và thành phần từng set. Tư vấn qua Zalo %s.' % (len(P), PHONE_TXT)
+    body = ('<main>\n<div class="wrap">%s<h1 class="hh">Mẫu quà Tết 2027 <em>theo ngân sách</em></h1>'
+            '<p class="lead">%d mẫu set quà, giá sỉ tham khảo cho từng set. Bấm vào mẫu để xem ảnh và thành phần.</p>'
+            '<nav class="chips" aria-label="Mức ngân sách">%s</nav>%s</div>\n</main>\n'
+            % (nav, len(P), chips, secs))
+    return head(ttl, desc, path, SITE + '/assets/hero.jpg', ldb) + body + FOOT + '</body>\n</html>\n'
+
+def write(rel, s):
+    fp = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, 'w', encoding='utf-8').write(s)
+
+state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+def stamp(path, content):
+    h = hashlib.sha1(content.encode()).hexdigest()
+    old = state.get(path)
+    if not old or old['h'] != h: state[path] = {'h': h, 'd': TODAY}
+    return state[path]['d']
+
+# xoa trang cua mau khong con
+mdir = os.path.join(ROOT, 'mau')
+keep = {p['slug'] for p in P}
+if os.path.isdir(mdir):
+    for d in os.listdir(mdir):
+        if os.path.isdir(os.path.join(mdir, d)) and d not in keep: shutil.rmtree(os.path.join(mdir, d))
+urls = []
+for p in P:
+    s = page(p); write('mau/%s/index.html' % p['slug'], s); urls.append(('/mau/%s/' % p['slug'], stamp('/mau/%s/' % p['slug'], s)))
+s = hub(); write('mau/index.html', s); urls.insert(0, ('/mau/', stamp('/mau/', s)))
+urls.insert(0, ('/', stamp('/', idx)))
+for k in list(state):
+    if k not in dict(urls): del state[k]
+json.dump(state, open(STATE, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, d) for u, d in urls) + '</urlset>\n')
+print('Đã tạo %d trang mẫu + trang tổng /mau/ + sitemap (%d URL). Nguồn: %s' % (len(P), len(urls), 'trực tiếp' if live else 'dự phòng'))
