@@ -5,7 +5,7 @@
 },
 "/mau/": {
 "d": "2026-12-18",
-"h": "966308fd112008f50b88e0751c84dc58c252a82a"
+"h": "8e38f1f02ee5d5ee195375253ae93768fce8ab0d"
 },
 "/mau/2701d/": {
 "d": "2026-12-18",
@@ -555,36 +555,40 @@
 "d": "2026-12-18",
 "h": "026cec46a47ec9907f4aa2e27415b8ff601b944b"
 },
+"/mau/nguon-hang-qua-tet-si/": {
+"d": "2026-12-18",
+"h": "dfe1436841f3bde40751107039d21af764f057d0"
+},
 "/mau/qua-tet-300k-500k/": {
 "d": "2026-12-18",
-"h": "f1785b8b8572985774d3da82f6f11ac8b18bd6a4"
+"h": "a7ffeac67356864da616018cf58a8bec1e993049"
 },
 "/mau/qua-tet-500k-800k/": {
 "d": "2026-12-18",
-"h": "e6afc5743da56a7a1a90bda0c0ddf4de6b241826"
+"h": "c06915ce5982a81a9769e768018863e3d4bec96b"
 },
 "/mau/qua-tet-800k-1-trieu/": {
 "d": "2026-12-18",
-"h": "08b3ec06df66fe70d09e9587e1e0cdff6d7e5f69"
+"h": "44050584bdb4598f8d7b1dfc1a96ac8e26da0319"
 },
 "/mau/qua-tet-co-ruou-vang/": {
 "d": "2026-12-18",
-"h": "01e74de55fb9898aff349ff87cf779aa582d6f84"
+"h": "94c2145364e876fedb455172bd5085dab846be90"
 },
 "/mau/qua-tet-doanh-nghiep-in-logo/": {
 "d": "2026-12-18",
-"h": "3b68952dede31a7c93d4ca2db8e9909c29d056a5"
+"h": "56e140148a7b43955fb5bf4e81e861eb389a4e50"
 },
 "/mau/qua-tet-duoi-300k/": {
 "d": "2026-12-18",
-"h": "e662800c15350bb1656d7943037cf72ac244be9d"
+"h": "51757174914b3b53bf0692f43140db05ccaee4a8"
 },
 "/mau/qua-tet-khong-ruou/": {
 "d": "2026-12-18",
-"h": "d5fd3ae1edf8d6b85a08b03f9e41194273234cf3"
+"h": "7b993dae042ad311b105bef7a20faee3c7f86ccd"
 },
 "/mau/qua-tet-tren-1-trieu/": {
 "d": "2026-12-18",
-"h": "56d23f4f79119c01cfeb305ecd5853f3c4251fae"
+"h": "8e82cf7925a48c754537dcf00eb2519b762daa50"
 }
 }
