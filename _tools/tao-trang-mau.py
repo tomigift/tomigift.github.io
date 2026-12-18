@@ -33,11 +33,12 @@ NOTE = re.compile(r'^(set \d+ mon|vip|set khong ruou|ma san pham|set qua cao cap
 ALC = re.compile(r'vang|ruou|chivas|ballantine|balentine|label|whisky|choya|sangria|ambler|amber 999')
 COLK = {'D': 'd', 'V': 'v', 'T': 't', 'X': 'xd', 'XD': 'xd', 'XL': 'xl'}
 COL = {'d': ('Đỏ', 'c-d'), 'v': ('Vàng', 'c-v'), 't': ('Trắng', 'c-t'), 'xd': ('Xanh dương', 'c-xd'), 'xl': ('Xanh lá', 'c-xl')}
-BUD = [('duoi-300k', 'Dưới 300.000đ', lambda p: p < 300000),
-       ('300k-500k', '300.000đ – dưới 500.000đ', lambda p: 300000 <= p < 500000),
-       ('500k-800k', '500.000đ – dưới 800.000đ', lambda p: 500000 <= p < 800000),
-       ('800k-1tr', '800.000đ – 1.000.000đ', lambda p: 800000 <= p <= 1000000),
-       ('tren-1tr', 'Trên 1.000.000đ', lambda p: p > 1000000)]
+BUD = [('duoi-300k', 'Dưới 300.000đ', lambda p: p < 300000, 'qua-tet-duoi-300k', 'dưới 300.000đ'),
+       ('300k-500k', '300.000đ – dưới 500.000đ', lambda p: 300000 <= p < 500000, 'qua-tet-300k-500k', 'từ 300.000đ đến dưới 500.000đ'),
+       ('500k-800k', '500.000đ – dưới 800.000đ', lambda p: 500000 <= p < 800000, 'qua-tet-500k-800k', 'từ 500.000đ đến dưới 800.000đ'),
+       ('800k-1tr', '800.000đ – 1.000.000đ', lambda p: 800000 <= p <= 1000000, 'qua-tet-800k-1-trieu', 'từ 800.000đ đến 1.000.000đ'),
+       ('tren-1tr', 'Trên 1.000.000đ', lambda p: p > 1000000, 'qua-tet-tren-1-trieu', 'trên 1.000.000đ')]
+SERV = 'Doanh nghiệp đặt quà có thể cá nhân hóa theo nhận diện thương hiệu, duyệt mẫu trước khi sản xuất, được hỗ trợ xuất hóa đơn VAT và giao hàng toàn quốc.'
 
 def goods(p): return [g for g in (clean(x) for x in p['items']) if g and not NOTE.match(plain(g))]
 def alc(p): return any(ALC.search(plain(x)) for x in goods(p))
@@ -129,12 +130,19 @@ def mini(p):
     return ('<li><a class="mc" href="/mau/%s/"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">'
             '<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), e(title_of(p)), pr))
 
+def desc_of(p):
+    g = goods(p); b = bud(p); cl = cols(p)
+    s = 'Set %s là set quà Tết 2027%s%s, %s' % (e(p['code']), ' hộp màu ' + ' và '.join(COL[c][0].lower() for c in cl) if cl else '',
+        ' gồm %d món' % len(g) if g else '', 'có rượu' if alc(p) else 'không có rượu')
+    if b: s += ', thuộc nhóm <a href="/mau/%s/">quà Tết %s</a>' % (b[3], b[4])
+    return s + '. ' + SERV
+
 def page(p):
     g = goods(p); b = bud(p); t = title_of(p); cl = cols(p)
     first = absimg(p['images'][0]['src'])
     ttl = '%s – Quà Tết 2027%s | TOMI GIFT' % (t, ' giá sỉ ' + vnd(p['price']) if p['price'] else '')
-    desc = 'Set quà Tết 2027 mã %s%s%s. %sTư vấn và báo giá qua Zalo %s.' % (
-        p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else ''),
+    desc = 'Set quà Tết 2027 mã %s%s%s %sTư vấn và báo giá qua Zalo %s.' % (
+        p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else '.'),
         'Giá sỉ %s/set. ' % vnd(p['price']) if p['price'] else '', PHONE_TXT)
     path = '/mau/%s/' % p['slug']
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), ('Set ' + p['code'], path)])
@@ -152,16 +160,16 @@ def page(p):
              if p['price'] else '<p class="pr">Liên hệ báo giá</p>')
     items = ('<ul class="it">' + ''.join('<li>%s</li>' % e(clean(x)) for x in p['items'] if clean(x)) + '</ul>') if p['items'] else '<p>Liên hệ để nhận danh sách thành phần.</p>'
     rel = sorted([q for q in P if q is not p and b and bud(q) is b], key=lambda q: abs(q['price'] - p['price']))[:6] if b else []
-    relh = ('<section class="rel wrap"><h2>Mẫu cùng tầm giá</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/#%s">Xem tất cả mẫu %s</a></p></section>'
-            % (''.join(mini(q) for q in rel), b[0], b[1].lower())) if rel else ''
+    relh = ('<section class="rel wrap"><h2>Mẫu cùng tầm giá</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/%s/">Xem tất cả mẫu quà Tết %s</a></p></section>'
+            % (''.join(mini(q) for q in rel), b[3], b[4])) if rel else ''
     body = ('<main>\n<div class="wrap">%s</div>\n<article class="pd wrap"><div class="gal">%s</div><div class="info">'
-            '<p class="ey">Quà Tết 2027</p><h1>%s</h1><p class="mt">%s</p>%s%s<h2>Thành phần</h2>%s'
+            '<p class="ey">Quà Tết 2027</p><h1>%s</h1><p class="mt">%s</p>%s%s<p class="ds">%s</p><h2>Thành phần</h2>%s'
             '<div class="act"><a class="btn btn-red" href="/#bao-gia=%s">Nhận báo giá số lượng lớn</a>'
             '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Hỏi nhanh qua Zalo</a>'
             '<a class="btn btn-ln" href="tel:%s">Gọi %s</a></div>'
             '<p class="bk"><a href="/#%s">Xem mẫu này trong bộ sưu tập</a></p></div></article>\n%s</main>\n'
             % (nav, gal, e(t), ' · '.join(meta), price, '<p class="nt">%s</p>' % e(p['note']) if p.get('note') else '',
-               items, e(p['id']), ZALO, PHONE, PHONE_TXT, e(p['id']), relh))
+               desc_of(p), items, e(p['id']), ZALO, PHONE, PHONE_TXT, e(p['id']), relh))
     js = ('<script>document.querySelectorAll(".g-th button").forEach(function(b){b.addEventListener("click",function(){'
           'var m=document.getElementById("gm");m.src=b.getAttribute("data-src");m.alt=b.querySelector("img").alt;'
           'document.querySelectorAll(".g-th button").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")})})</script>\n')
@@ -175,16 +183,116 @@ def hub():
     groups = [(b, [p for p in P if bud(p) is b]) for b in BUD]
     other = [p for p in P if not bud(p)]
     chips = ''.join('<a href="#%s">%s <em>%d</em></a>' % (b[0], b[1], len(ps)) for b, ps in groups if ps)
-    secs = ''.join('<section id="%s"><h2>%s <small>%d mẫu</small></h2><ul class="grid">%s</ul></section>'
-                   % (b[0], b[1], len(ps), ''.join(mini(p) for p in ps)) for b, ps in groups if ps)
+    secs = ''.join('<section id="%s"><h2><a href="/mau/%s/">%s</a> <small>%d mẫu</small></h2><ul class="grid">%s</ul></section>'
+                   % (b[0], b[3], b[1], len(ps), ''.join(mini(p) for p in ps)) for b, ps in groups if ps)
     if other: secs += '<section id="khac"><h2>Mẫu khác</h2><ul class="grid">%s</ul></section>' % ''.join(mini(p) for p in other)
     ttl = 'Mẫu quà Tết 2027 theo ngân sách – %d mẫu giá sỉ | TOMI GIFT' % len(P)
     desc = 'Tra cứu %d mẫu set quà Tết 2027 của TOMI GIFT theo mức ngân sách, kèm giá sỉ và thành phần từng set. Tư vấn qua Zalo %s.' % (len(P), PHONE_TXT)
     body = ('<main>\n<div class="wrap">%s<h1 class="hh">Mẫu quà Tết 2027 <em>theo ngân sách</em></h1>'
             '<p class="lead">%d mẫu set quà, giá sỉ tham khảo cho từng set. Bấm vào mẫu để xem ảnh và thành phần.</p>'
-            '<nav class="chips" aria-label="Mức ngân sách">%s</nav>%s</div>\n</main>\n'
-            % (nav, len(P), chips, secs))
+            '<nav class="chips" aria-label="Mức ngân sách">%s</nav><nav class="chips nd" aria-label="Theo nhu cầu">%s</nav>%s</div>\n</main>\n'
+            % (nav, len(P), chips, ''.join('<a href="/mau/%s/">%s</a>' % (t[0], t[1]) for t in TOPIC), secs))
     return head(ttl, desc, path, SITE + '/assets/hero.jpg', ldb) + body + FOOT + '</body>\n</html>\n'
+
+TOPIC = [('qua-tet-doanh-nghiep-in-logo', 'Quà Tết doanh nghiệp in logo', None),
+         ('qua-tet-khong-ruou', 'Quà Tết không rượu', lambda p: not alc(p)),
+         ('qua-tet-co-ruou-vang', 'Quà Tết có rượu vang', lambda p: alc(p)),
+         ('nguon-hang-qua-tet-si', 'Nguồn hàng quà Tết sỉ', None)]
+ZGROUP = 'https://zalo.me/g/0tsl0i9kawgqygqluzdv'
+
+def landing(slug, h1, ttl, desc, intro, ps, extra=''):
+    path = '/mau/%s/' % slug
+    ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (h1, path)])
+    ps = sorted(ps, key=lambda p: (p['price'] or 10**9))
+    grid = '<ul class="grid">%s</ul>' % ''.join(mini(p) for p in ps) if ps else ''
+    other = ''.join('<a href="/mau/%s/">%s</a>' % (b[3], b[1]) for b in BUD if b[3] != slug) + ''.join(
+        '<a href="/mau/%s/">%s</a>' % (t[0], t[1]) for t in TOPIC if t[0] != slug)
+    body = ('<main>\n<div class="wrap">%s<h1 class="hh">%s</h1><p class="lead">%s</p>%s%s'
+            '<div class="cta"><a class="btn btn-red" href="/#lien-he">Nhận báo giá số lượng lớn</a>'
+            '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Hỏi nhanh qua Zalo</a></div>'
+            '<section><h2>Xem thêm</h2><nav class="chips wr">%s</nav></section></div>\n</main>\n'
+            % (nav, e(h1), intro, extra, grid, ZALO, other))
+    img = thumb(absimg(ps[0]['images'][0]['src']), 1000) if ps else SITE + '/assets/hero.jpg'
+    return head(ttl, desc, path, img, ldb) + body + FOOT + '</body>\n</html>\n'
+
+def rng(ps):
+    n = sorted(len(goods(p)) for p in ps if goods(p))
+    return ('từ %d đến %d món' % (n[0], n[-1]) if n[0] != n[-1] else '%d món' % n[0]) if n else ''
+
+def si_page(slug):
+    pr = [p['price'] for p in P if p['price']]
+    segs = ''.join('<li><a href="/mau/%s/"><b>%s</b><span>%d mẫu</span></a></li>' % (b[3], b[1], sum(1 for p in P if bud(p) is b)) for b in BUD if any(bud(p) is b for p in P))
+    intro = ('Nguồn quà Tết theo mùa lấy trực tiếp từ xưởng TOMI GIFT tại phường Bồ Đề, Hà Nội, dành cho cộng tác viên, khách sỉ, đại lý và nhà phân phối. '
+             'Bộ sưu tập Tết 2027 có %d mẫu set quà, giá sỉ tham khảo từ %s đến %s mỗi set, chia theo 5 mức ngân sách để quý đối tác chọn hàng theo phân khúc khách của mình.') % (len(P), vnd(min(pr)), vnd(max(pr)))
+    body = ('<section><h2>Vì sao nhập hàng từ xưởng</h2><ul class="bn">'
+            '<li><b>Tối ưu chi phí nhập hàng</b>Nguồn quà Tết theo mùa lấy trực tiếp từ xưởng.</li>'
+            '<li><b>Mẫu mã đa dạng để cạnh tranh</b>Nhiều phân khúc giá, nhiều màu hộp, có set có rượu và không rượu.</li>'
+            '<li><b>Chủ động nguồn hàng mùa cao điểm</b>Công suất đóng gói lên đến 5.000 set/ngày; vật tư và bao bì được chuẩn bị theo kế hoạch mùa vụ.</li></ul></section>'
+            '<section><h2>Danh mục theo phân khúc giá</h2><ul class="bg">%s</ul><p class="more"><a href="/mau/">Xem toàn bộ %d mẫu kèm ảnh thật và thành phần</a></p></section>'
+            '<section><h2>Nguồn hàng minh bạch</h2><ul class="it">'
+            '<li>Bánh kẹo, đồ uống là hàng thương hiệu có hóa đơn chứng từ.</li>'
+            '<li>Thành phần ghi rõ cho từng mẫu trên website.</li>'
+            '<li>Kiểm tra thành phần, hình thức, quy cách và số lượng trước khi xuất hàng.</li>'
+            '<li>Hỗ trợ xuất hóa đơn VAT; giao hàng toàn quốc.</li></ul></section>'
+            '<section><h2>Chính sách theo từng nhóm đối tác</h2><dl class="fq">'
+            '<dt>Cộng tác viên, khách sỉ và đại lý</dt><dd>Chính sách nhập hàng và giá đại lý được gửi riêng khi quý đối tác liên hệ hoặc tham gia nhóm Zalo đại lý.</dd>'
+            '<dt>Nhà phân phối</dt><dd>Chính sách riêng theo quy mô và doanh số hợp tác. Quý đối tác gửi nhu cầu qua form hoặc gọi hotline %s để trao đổi trực tiếp.</dd>'
+            '<dt>Nhận catalogue như thế nào?</dt><dd>Toàn bộ mẫu, thành phần và giá sỉ tham khảo có trên website. Đại lý nhận bảng giá đại lý qua nhóm Zalo.</dd></dl></section>'
+            '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Tham gia nhóm Zalo đại lý</a>'
+            '<a class="btn btn-zl" href="tel:%s">Gọi %s</a><a class="btn btn-ln" href="/#lien-he">Gửi nhu cầu</a></div>') % (
+            segs, len(P), PHONE_TXT, ZGROUP, PHONE, PHONE_TXT)
+    path = '/mau/%s/' % slug; h1 = 'Nguồn hàng quà Tết sỉ 2027'
+    ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (h1, path)])
+    other = ''.join('<a href="/mau/%s/">%s</a>' % (t[0], t[1]) for t in TOPIC if t[0] != slug)
+    html_ = ('<main>\n<div class="wrap">%s<h1 class="hh">Nguồn hàng quà Tết sỉ 2027 <em>cho đại lý, cộng tác viên</em></h1><p class="lead">%s</p>%s'
+             '<section><h2>Xem thêm</h2><nav class="chips wr">%s</nav></section></div>\n</main>\n') % (nav, e(intro), body, other)
+    return head('Nguồn hàng quà Tết sỉ 2027 cho đại lý, cộng tác viên – lấy tại xưởng | TOMI GIFT',
+                'Nguồn quà Tết 2027 lấy trực tiếp từ xưởng tại Hà Nội cho cộng tác viên, khách sỉ, đại lý, nhà phân phối: %d mẫu, nhiều phân khúc giá, hàng có hóa đơn. Zalo %s.' % (len(P), PHONE_TXT),
+                path, SITE + '/assets/hero.jpg', ldb) + html_ + FOOT + '</body>\n</html>\n'
+
+def lands():
+    out = []
+    for b in BUD:
+        ps = [p for p in P if bud(p) is b]
+        if not ps: continue
+        na = sum(1 for p in ps if alc(p))
+        intro = ('%d mẫu set quà Tết 2027 có giá sỉ tham khảo %s mỗi set, %s%s. '
+                 'Giá chưa gồm VAT; giá theo số lượng được xác nhận khi báo giá. %s') % (
+            len(ps), b[4], rng(ps), ', có cả set có rượu và không rượu' if 0 < na < len(ps) else '', SERV)
+        out.append((b[3], landing(b[3], 'Quà Tết 2027 ' + b[4], 'Quà Tết 2027 %s – %d mẫu giá sỉ | TOMI GIFT' % (b[4], len(ps)),
+            'Tra cứu %d mẫu set quà Tết 2027 giá sỉ %s, kèm ảnh thật và thành phần từng set. Tư vấn, báo giá qua Zalo %s.' % (len(ps), b[4], PHONE_TXT),
+            e(intro), ps)))
+    for slug, h1, fn in TOPIC:
+        if slug == 'nguon-hang-qua-tet-si':
+            out.append((slug, si_page(slug))); continue
+        if fn:
+            ps = [p for p in P if fn(p)]
+            if not ps: continue
+            intro = '%d mẫu set quà Tết 2027 %s, %s, giá sỉ tham khảo từ %s đến %s mỗi set. Giá chưa gồm VAT. %s' % (
+                len(ps), h1.split('Tết ')[1], rng(ps), vnd(min(p['price'] for p in ps if p['price'])), vnd(max(p['price'] for p in ps if p['price'])), SERV)
+            out.append((slug, landing(slug, h1 + ' 2027', '%s 2027 – %d mẫu giá sỉ | TOMI GIFT' % (h1, len(ps)),
+                'Tra cứu %d mẫu %s 2027 kèm ảnh thật, thành phần và giá sỉ tham khảo. Tư vấn qua Zalo %s.' % (len(ps), h1.replace('Quà Tết', 'quà Tết'), PHONE_TXT),
+                e(intro), ps)))
+        else:
+            intro = ('TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp, dành cho nhân viên, khách hàng và đối tác. '
+                     'Xưởng và kho tại phường Bồ Đề, Hà Nội; giao hàng toàn quốc.')
+            steps = ('<section><h2>Bốn bước đặt quà</h2><ol class="st">'
+                     '<li><b>Tiếp nhận nhu cầu</b>Quý khách gửi số lượng, ngân sách, thời gian và mẫu quan tâm qua form, hotline hoặc Zalo.</li>'
+                     '<li><b>Tư vấn và báo giá</b>TOMI GIFT đề xuất mẫu phù hợp và báo giá theo số lượng, yêu cầu cá nhân hóa.</li>'
+                     '<li><b>Thống nhất và duyệt mẫu</b>Hai bên chốt mẫu, thành phần, thiết kế và lịch bàn giao.</li>'
+                     '<li><b>Triển khai và bàn giao</b>Sản xuất, đóng gói, kiểm tra và giao đến địa điểm đã thống nhất.</li></ol>'
+                     '<h2>Chọn mẫu theo ngân sách</h2><ul class="bg">%s</ul></section>') % ''.join(
+                '<li><a href="/mau/%s/"><b>%s</b><span>%d mẫu</span></a></li>' % (b[3], b[1], sum(1 for p in P if bud(p) is b)) for b in BUD if any(bud(p) is b for p in P))
+            faq = ('<section><h2>Câu hỏi thường gặp</h2><dl class="fq">'
+                   '<dt>Có in logo và thiết kế riêng không?</dt><dd>Có. TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp. Chi tiết thiết kế và chi phí được thống nhất khi tư vấn.</dd>'
+                   '<dt>Có duyệt mẫu trước khi sản xuất không?</dt><dd>Có. Mẫu, thành phần và thiết kế được hai bên thống nhất trước khi sản xuất.</dd>'
+                   '<dt>Có xuất hóa đơn VAT không?</dt><dd>Có. TOMI GIFT hỗ trợ xuất hóa đơn VAT. Giá sỉ tham khảo trên website chưa gồm VAT.</dd>'
+                   '<dt>Thời gian hoàn thiện đơn hàng bao lâu?</dt><dd>Thời gian phụ thuộc số lượng, mẫu và yêu cầu cá nhân hóa của từng đơn, được thống nhất cụ thể khi báo giá. Trong mùa cao điểm, quý khách nên liên hệ sớm để chủ động lịch giao.</dd>'
+                   '</dl></section>')
+            out.append((slug, landing(slug, h1 + ' 2027', 'Quà Tết doanh nghiệp in logo 2027 – thiết kế theo nhận diện | TOMI GIFT',
+                'Quà Tết doanh nghiệp 2027 in logo, thiết kế theo nhận diện thương hiệu; duyệt mẫu trước khi sản xuất, xuất hóa đơn VAT, giao toàn quốc. Zalo %s.' % PHONE_TXT,
+                e(intro), [], steps + faq)))
+    return out
 
 def write(rel, s):
     fp = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -199,13 +307,16 @@ def stamp(path, content):
 
 # xoa trang cua mau khong con
 mdir = os.path.join(ROOT, 'mau')
-keep = {p['slug'] for p in P}
+LANDS = lands()
+keep = {p['slug'] for p in P} | {k for k, _ in LANDS}
 if os.path.isdir(mdir):
     for d in os.listdir(mdir):
         if os.path.isdir(os.path.join(mdir, d)) and d not in keep: shutil.rmtree(os.path.join(mdir, d))
 urls = []
 for p in P:
     s = page(p); write('mau/%s/index.html' % p['slug'], s); urls.append(('/mau/%s/' % p['slug'], stamp('/mau/%s/' % p['slug'], s)))
+for k, s in LANDS:
+    write('mau/%s/index.html' % k, s); urls.append(('/mau/%s/' % k, stamp('/mau/%s/' % k, s)))
 s = hub(); write('mau/index.html', s); urls.insert(0, ('/mau/', stamp('/mau/', s)))
 urls.insert(0, ('/', stamp('/', idx)))
 for k in list(state):
