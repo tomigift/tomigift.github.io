@@ -6,7 +6,7 @@ Thư mục _tools không được GitHub Pages xuất bản."""
 import json, re, os, sys, html, hashlib, datetime, unicodedata, urllib.request, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://tomigift.github.io'
+SITE = 'https://tomigift.com'
 PHONE, PHONE_TXT = '0938455222', '0938 455 222'
 STATE = os.path.join(ROOT, '_tools', 'lastmod.json')
 TODAY = datetime.date.today().isoformat()
