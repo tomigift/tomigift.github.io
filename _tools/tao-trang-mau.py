@@ -121,7 +121,10 @@ def crumbs(items):
     return ld, nav
 
 FOOT = ('<footer class="ft"><div class="wrap"><p class="ft-s">Quà Từ Tâm – Tặng Xứng Tầm</p>'
-        '<p>Hotline / Zalo: <a href="tel:%s">%s</a></p><p><a href="/">Về trang chủ TOMI GIFT</a></p></div></footer>\n'
+        '<p>TOMI GIFT – Xưởng quà Tết doanh nghiệp tại Hà Nội · Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</p>'
+        '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="https://www.facebook.com/tomi.gift.vn/" target="_blank" rel="noopener">Fanpage</a>'
+        ' · <a href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener">Nhóm Zalo giá sỉ</a></p>'
+        '<p><a href="/">Về trang chủ TOMI GIFT</a></p></div></footer>\n'
         % (PHONE, PHONE_TXT))
 
 def mini(p):
@@ -175,7 +178,19 @@ def page(p):
           'document.querySelectorAll(".g-th button").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")})})</script>\n')
     bar = ('<div class="bar"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Zalo</a>'
            '<a class="btn btn-red" href="/#bao-gia=%s">Nhận báo giá số lượng lớn</a></div>\n' % (ZALO, e(p['id'])))
-    return head(ttl, desc, path, thumb(first, 1000), ldb) + body + FOOT + bar + js + '</body>\n</html>\n'
+    ld = [ldb, product_ld(p, t, path)] if p['price'] else ldb
+    return head(ttl, desc, path, thumb(first, 1000), ld) + body + FOOT + bar + js + '</body>\n</html>\n'
+
+def product_ld(p, t, path):
+    g = goods(p)
+    return {'@context': 'https://schema.org', '@type': 'Product', 'name': '%s – Quà Tết 2027' % t, 'sku': p['code'],
+            'image': [thumb(absimg(im['src']), 1000) for im in p['images'][:3]],
+            'description': 'Set quà Tết 2027 mã %s%s.' % (p['code'], ' gồm: ' + ', '.join(g) if g else ''),
+            'brand': {'@type': 'Brand', 'name': 'TOMI GIFT'}, 'category': 'Quà Tết doanh nghiệp',
+            'offers': {'@type': 'Offer', 'url': SITE + path, 'priceCurrency': 'VND', 'price': p['price'],
+                       'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': p['price'], 'priceCurrency': 'VND', 'valueAddedTaxIncluded': False},
+                       'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/NewCondition',
+                       'seller': {'@type': 'Organization', 'name': 'TOMI GIFT', 'url': SITE + '/'}}}
 
 def hub():
     path = '/mau/'
@@ -200,7 +215,7 @@ TOPIC = [('qua-tet-doanh-nghiep-in-logo', 'Quà Tết doanh nghiệp in logo', N
          ('nguon-hang-qua-tet-si', 'Nguồn hàng quà Tết sỉ', None)]
 ZGROUP = 'https://zalo.me/g/0tsl0i9kawgqygqluzdv'
 
-def landing(slug, h1, ttl, desc, intro, ps, extra=''):
+def landing(slug, h1, ttl, desc, intro, ps, extra='', after=''):
     path = '/mau/%s/' % slug
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (h1, path)])
     ps = sorted(ps, key=lambda p: (p['price'] or 10**9))
@@ -211,7 +226,7 @@ def landing(slug, h1, ttl, desc, intro, ps, extra=''):
             '<div class="cta"><a class="btn btn-red" href="/#lien-he">Nhận báo giá số lượng lớn</a>'
             '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Hỏi nhanh qua Zalo</a></div>'
             '<section><h2>Xem thêm</h2><nav class="chips wr">%s</nav></section></div>\n</main>\n'
-            % (nav, e(h1), intro, extra, grid, ZALO, other))
+            % (nav, e(h1), intro, extra, grid + after, ZALO, other))
     img = thumb(absimg(ps[0]['images'][0]['src']), 1000) if ps else SITE + '/assets/hero.jpg'
     return head(ttl, desc, path, img, ldb) + body + FOOT + '</body>\n</html>\n'
 
@@ -250,6 +265,16 @@ def si_page(slug):
                 'Nguồn quà Tết 2027 lấy trực tiếp từ xưởng tại Hà Nội cho cộng tác viên, khách sỉ, đại lý, nhà phân phối: %d mẫu, nhiều phân khúc giá, hàng có hóa đơn. Zalo %s.' % (len(P), PHONE_TXT),
                 path, SITE + '/assets/hero.jpg', ldb) + html_ + FOOT + '</body>\n</html>\n'
 
+def bud_faq(b, ps):
+    pr = [p['price'] for p in ps if p['price']]
+    qa = [('Quà Tết %s gồm những mẫu nào?' % b[4],
+           'Bộ sưu tập Tết 2027 của TOMI GIFT có %d mẫu set quà %s, giá sỉ tham khảo từ %s đến %s mỗi set. Mỗi mẫu trong danh sách có ảnh thật và danh sách thành phần.' % (len(ps), b[4], vnd(min(pr)), vnd(max(pr)))),
+          ('Giá trên website đã gồm VAT chưa?', 'Chưa. Giá sỉ tham khảo chưa gồm VAT. TOMI GIFT hỗ trợ xuất hóa đơn VAT; giá theo số lượng được xác nhận khi báo giá.'),
+          ('Có in logo doanh nghiệp lên set quà %s không?' % b[4], 'Có. TOMI GIFT cá nhân hóa bộ quà theo nhận diện thương hiệu của doanh nghiệp; mẫu và thiết kế được duyệt trước khi sản xuất.'),
+          ('Đặt quà Tết 2027 muộn nhất khi nào?', 'TOMI GIFT nhận đơn quà Tết 2027 đến 20 tháng Chạp (27/01/2027). Đơn số lượng lớn nên liên hệ sớm để chủ động lịch giao.'),
+          ('Có giao hàng ngoài Hà Nội không?', 'Có. Xưởng ở phường Bồ Đề, Hà Nội và giao hàng toàn quốc.')]
+    return '<section><h2>Câu hỏi thường gặp</h2><dl class="fq">%s</dl></section>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(q), e(a)) for q, a in qa)
+
 def lands():
     out = []
     for b in BUD:
@@ -261,7 +286,7 @@ def lands():
             len(ps), b[4], rng(ps), ', có cả set có rượu và không rượu' if 0 < na < len(ps) else '', SERV)
         out.append((b[3], landing(b[3], 'Quà Tết 2027 ' + b[4], 'Quà Tết 2027 %s – %d mẫu giá sỉ | TOMI GIFT' % (b[4], len(ps)),
             'Tra cứu %d mẫu set quà Tết 2027 giá sỉ %s, kèm ảnh thật và thành phần từng set. Tư vấn, báo giá qua Zalo %s.' % (len(ps), b[4], PHONE_TXT),
-            e(intro), ps)))
+            e(intro), ps, '', bud_faq(b, ps))))
     for slug, h1, fn in TOPIC:
         if slug == 'nguon-hang-qua-tet-si':
             out.append((slug, si_page(slug))); continue
