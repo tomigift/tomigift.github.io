@@ -29,7 +29,7 @@ def plain(x):
 def clean(x):
     return re.sub(r'^[\s\u2726\u2728\u2022\-*\u2013\U0001F37E\U0001F377]+', '', str(x or '')).strip()
 
-NOTE = re.compile(r'^(set \d+ mon|vip|set khong ruou|ma san pham|set qua cao cap)')
+NOTE = re.compile(r'^(set \d+ mon|vip|(set |ma )?khong ruou|ma san pham|set qua cao cap)')
 ALC = re.compile(r'vang|ruou|chivas|ballantine|balentine|label|whisky|choya|sangria|ambler|amber 999')
 COLK = {'D': 'd', 'V': 'v', 'T': 't', 'X': 'xd', 'XD': 'xd', 'XL': 'xl'}
 COL = {'d': ('Đỏ', 'c-d'), 'v': ('Vàng', 'c-v'), 't': ('Trắng', 'c-t'), 'xd': ('Xanh dương', 'c-xd'), 'xl': ('Xanh lá', 'c-xl')}
