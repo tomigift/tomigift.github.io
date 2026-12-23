@@ -152,11 +152,17 @@ FOOT = GIA_JS + ('<footer class="ft"><div class="wrap"><p class="ft-s">Quà Từ
         '<p><a href="/">Về trang chủ TOMI GIFT</a></p></div></footer>\n'
         % (PHONE, PHONE_TXT))
 
+# Nhãn Hot / Bán chạy / Mới: lấy từ NHAN trong index.html
+NHAN = {c: k for k, v in json.loads(re.search(r'var NHAN=(\{.*?\});', idx, re.S).group(1)).items() for c in v.split()}
+TEN_NHAN = {'hot': 'Hot', 'ban': 'Bán chạy', 'moi': 'Mới'}
+def nhan(p):
+    k = NHAN.get(norm(p['code'])); return '<i class="mc-n n-%s">%s</i>' % (k, TEN_NHAN[k]) if k else ''
+
 def mini(p):
     im = p['images'][0]; n = len(goods(p))
     pr = '<span class="mc-p">%s<small>giá sỉ</small></span>' % vnd(p['price']) if p['price'] else '<span class="mc-p">Liên hệ báo giá</span>'
     return ('<li><a class="mc" href="/mau/%s/"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">'
-            '<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), e(title_of(p)), pr))
+            '%s<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), pr))
 
 def desc_of(p):
     g = goods(p); b = bud(p); cl = cols(p)
