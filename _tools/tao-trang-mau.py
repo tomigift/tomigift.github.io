@@ -99,7 +99,7 @@ def merge(live):  # giống hàm merge() trong index.html
                     'colors': (b and b.get('colors')) or COLK.get(suf) or r.get('colors') or '',
                     'price': r.get('price') or None,
                     'items': r.get('items') or (b['items'] if b else []),
-                    'images': imgs, 'note': b.get('note', '') if b else '', 'show': len(imgs) > 0})
+                    'images': imgs, 'note': b.get('note', '') if b else '', 'show': len(imgs) > 0 and (r.get('price') or 0) > 0})  # không có giá = mã đã dừng sản xuất
     def key(p):
         m = re.match(r'^(\d+)(\D*)', norm(p['code'])); return (int(m.group(1)), m.group(2))
     return sorted(out, key=key)
@@ -144,7 +144,8 @@ def crumbs(items):
         for i, (n, u) in enumerate(items)) + '</nav>'
     return ld, nav
 
-FOOT = ('<footer class="ft"><div class="wrap"><p class="ft-s">Quà Từ Tâm – Tặng Xứng Tầm</p>'
+GIA_JS = '<script src="/assets/gia.js" data-api="%s" defer></script>\n' % e(ENDPOINT)
+FOOT = GIA_JS + ('<footer class="ft"><div class="wrap"><p class="ft-s">Quà Từ Tâm – Tặng Xứng Tầm</p>'
         '<p>TOMI GIFT – Xưởng quà Tết doanh nghiệp tại Hà Nội · Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</p>'
         '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="https://www.facebook.com/tomi.gift.vn/" target="_blank" rel="noopener">Fanpage</a>'
         ' · <a href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener">Nhóm Zalo giá sỉ</a></p>'

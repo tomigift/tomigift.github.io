@@ -1,0 +1,14 @@
+/* Giá trên các trang /mau/ lấy trực tiếp từ catalogue (cùng nguồn với trang chủ). Mã không còn giá trên catalogue = đã dừng sản xuất. */
+(function(){
+var U=document.currentScript.getAttribute('data-api');if(!U||!window.fetch)return;
+function norm(s){return String(s||'').toUpperCase().replace(/Đ/g,'D').replace(/[^0-9A-Z]/g,'').replace(/^270(1\d)/,'27$1')}
+function vnd(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ'}
+fetch(U+'?action=products').then(function(r){return r.json()}).then(function(d){
+ if(!d||d.ok!==true||!Array.isArray(d.products)||d.products.length<100)return;
+ var G={};d.products.forEach(function(p){G[norm(p.code)]=p.price>0?p.price:0});
+ document.querySelectorAll('a.mc').forEach(function(a){var k=norm(a.getAttribute('href').split('/')[2]),g=G[k],b=a.querySelector('.mc-p');if(g===undefined)return;
+  if(!g){a.parentNode.remove();return}if(b)b.innerHTML=vnd(g)+'<small>giá sỉ</small>'});
+ var m=location.pathname.match(/\/mau\/(\d{4}[a-z]*)\//),pr=document.querySelector('.info .pr');if(!m||!pr)return;var g=G[norm(m[1])];if(g===undefined)return;
+ if(g)pr.innerHTML=vnd(g)+' <small>giá sỉ / set</small>';
+ else{pr.textContent='Mẫu đã dừng sản xuất';document.querySelectorAll('.info .nt,.info .btn-red,.bar .btn-red').forEach(function(x){x.remove()})}
+}).catch(function(){})})();
