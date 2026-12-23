@@ -40,6 +40,13 @@ BUD = [('duoi-300k', 'Dưới 300.000đ', lambda p: p < 300000, 'qua-tet-duoi-30
        ('tren-1tr', 'Trên 1.000.000đ', lambda p: p > 1000000, 'qua-tet-tren-1-trieu', 'trên 1.000.000đ')]
 SERV = 'Doanh nghiệp đặt quà có thể cá nhân hóa theo nhận diện thương hiệu, duyệt mẫu trước khi sản xuất, được hỗ trợ xuất hóa đơn VAT và giao hàng toàn quốc.'
 
+# Quy cách theo cột "Quy Cách" của Sheet catalogue (24/12/2026). Đổi thì sửa cả QCV/QCG trong index.html.
+QC = {'hop': 'Hộp quà', 'gio': 'Giỏ quà', 'vali': 'Vali khung tranh'}
+QCV = re.compile(re.search(r'QCV=/(.*?)/', idx).group(1)); QCG = re.compile(re.search(r'QCG=/(.*?)/', idx).group(1))
+def qc(p):
+    c = norm(p['code'])
+    return 'vali' if QCV.match(c) else 'gio' if QCG.match(c) else 'hop' if re.match(r'27(?!40)([0-6]\d|7[0-5])', c) else ''
+
 def goods(p): return [g for g in (clean(x) for x in p['items']) if g and not NOTE.match(plain(g))]
 def alc(p): return any(ALC.search(plain(x)) for x in goods(p))
 def vnd(n): return '{:,}'.format(n).replace(',', '.') + 'đ'
@@ -49,7 +56,24 @@ def thumb(u, w=600): return re.sub(r'=w\d+$', '=w%d' % w, u) if 'googleuserconte
 def absimg(u): return u if u.startswith('http') else '/' + u.lstrip('/')
 def bud(p): return next((b for b in BUD if p['price'] and b[2](p['price'])), None)
 
+def load_pages():
+    """Chạy với --tu-trang: dựng lại dữ liệu từ các trang mẫu đã có (khi máy không vào được Google)."""
+    out, un = [], html.unescape
+    for d in sorted(os.listdir(os.path.join(ROOT, 'mau'))):
+        fp = os.path.join(ROOT, 'mau', d, 'index.html')
+        if not re.match(r'^\d{4}', d) or not os.path.exists(fp): continue
+        t = open(fp, encoding='utf-8').read(); gal = t[t.index('<div class="gal">'):t.index('<div class="info">')]
+        m = re.search(r'<p class="pr">([\d.]+)đ', t); it = re.search(r'<ul class="it">(.*?)</ul>', t, re.S)
+        im = [(un(a), un(b)) for a, b in re.findall(r'<button type="button" data-src="([^"]+)".*?alt="([^"]*)"', gal)] or \
+             [(un(a), un(b)) for a, b in re.findall(r'<img id="gm" src="([^"]+)" alt="([^"]*)"', gal)]
+        cl = re.search(r'<p class="mt">(?:<span class="dots">(.*?)</span>)?', t).group(1) or ''
+        out.append({'colors': ' '.join(re.findall(r'class="c-(\w+)"', cl)), 'code': un(re.search(r'<h1>.*?(\d{4}[A-ZĐ]*)', t).group(1)), 'price': int(m.group(1).replace('.', '')) if m else None,
+                    'items': [un(x) for x in re.findall(r'<li>(.*?)</li>', it.group(1))] if it else [],
+                    'images': [{'src': a if a.startswith('http') else a.lstrip('/'), 'alt': b} for a, b in im]})
+    return out
+
 def load_live():
+    if '--tu-trang' in sys.argv: return load_pages()
     try:
         with urllib.request.urlopen(ENDPOINT + '?action=products', timeout=60) as r:
             d = json.load(r)
@@ -86,7 +110,7 @@ if not P: sys.exit('Không có mẫu nào, dừng.')
 for p in P: p['slug'] = p['id'].lower()
 
 def title_of(p):
-    n = len(goods(p)); return 'Set %s%s' % (p['code'], ' · %d món' % n if n else '')
+    n = len(goods(p)); return '%s %s%s' % (QC.get(qc(p), 'Set'), p['code'], ' · %d món' % n if n else '')
 
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
       '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA4, GA4)) if GA4 else ''
@@ -135,7 +159,7 @@ def mini(p):
 
 def desc_of(p):
     g = goods(p); b = bud(p); cl = cols(p)
-    s = 'Set %s là set quà Tết 2027%s%s, %s' % (e(p['code']), ' hộp màu ' + ' và '.join(COL[c][0].lower() for c in cl) if cl else '',
+    s = 'Set %s là %s Tết 2027%s%s, %s' % (e(p['code']), {'hop': 'hộp quà', 'gio': 'giỏ quà', 'vali': 'vali khung tranh quà'}.get(qc(p), 'set quà'), ' màu ' + ' và '.join(COL[c][0].lower() for c in cl) if cl else '',
         ' gồm %d món' % len(g) if g else '', 'có rượu' if alc(p) else 'không có rượu')
     if b: s += ', thuộc nhóm <a href="/mau/%s/">quà Tết %s</a>' % (b[3], b[4])
     return s + '. ' + SERV
@@ -144,8 +168,8 @@ def page(p):
     g = goods(p); b = bud(p); t = title_of(p); cl = cols(p)
     first = absimg(p['images'][0]['src'])
     ttl = '%s – Quà Tết 2027%s | TOMI GIFT' % (t, ' giá sỉ ' + vnd(p['price']) if p['price'] else '')
-    desc = 'Set quà Tết 2027 mã %s%s%s %sTư vấn và báo giá qua Zalo %s.' % (
-        p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else '.'),
+    desc = '%s Tết 2027 mã %s%s%s %sTư vấn và báo giá qua Zalo %s.' % (
+        {'hop': 'Hộp quà', 'gio': 'Giỏ quà', 'vali': 'Vali khung tranh quà'}.get(qc(p), 'Set quà'), p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else '.'),
         'Giá sỉ %s/set. ' % vnd(p['price']) if p['price'] else '', PHONE_TXT)
     path = '/mau/%s/' % p['slug']
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), ('Set ' + p['code'], path)])
@@ -158,6 +182,7 @@ def page(p):
             for i, im in enumerate(imgs)) + '</div>'
     meta = []
     if cl: meta.append('<span class="dots">%s</span> %s' % (''.join('<i class="%s"></i>' % COL[c][1] for c in cl), ', '.join(COL[c][0] for c in cl)))
+    if qc(p): meta.insert(0, QC[qc(p)])
     meta.append('Có rượu' if alc(p) else 'Không rượu')
     price = ('<p class="pr">%s <small>giá sỉ / set</small></p><p class="nt">Giá tham khảo, chưa gồm VAT. Giá theo số lượng được xác nhận khi báo giá.</p>' % vnd(p['price'])
              if p['price'] else '<p class="pr">Liên hệ báo giá</p>')
@@ -212,6 +237,9 @@ def hub():
 TOPIC = [('qua-tet-doanh-nghiep-in-logo', 'Quà Tết doanh nghiệp in logo', None),
          ('qua-tet-khong-ruou', 'Quà Tết không rượu', lambda p: not alc(p)),
          ('qua-tet-co-ruou-vang', 'Quà Tết có rượu vang', lambda p: alc(p)),
+         ('hop-qua-tet', 'Hộp quà Tết', lambda p: qc(p) == 'hop'),
+         ('gio-qua-tet', 'Giỏ quà Tết', lambda p: qc(p) == 'gio'),
+         ('vali-qua-tet-khung-tranh', 'Vali khung tranh quà Tết', lambda p: qc(p) == 'vali'),
          ('nguon-hang-qua-tet-si', 'Nguồn hàng quà Tết sỉ', None)]
 ZGROUP = 'https://zalo.me/g/0tsl0i9kawgqygqluzdv'
 
@@ -293,10 +321,10 @@ def lands():
         if fn:
             ps = [p for p in P if fn(p)]
             if not ps: continue
-            intro = '%d mẫu set quà Tết 2027 %s, %s, giá sỉ tham khảo từ %s đến %s mỗi set. Giá chưa gồm VAT. %s' % (
-                len(ps), h1.split('Tết ')[1], rng(ps), vnd(min(p['price'] for p in ps if p['price'])), vnd(max(p['price'] for p in ps if p['price'])), SERV)
+            intro = '%d mẫu %s, %s, giá sỉ tham khảo từ %s đến %s mỗi set. Giá chưa gồm VAT. %s' % (
+                len(ps), 'set quà Tết 2027 ' + h1.split('Tết ')[1] if 'Tết ' in h1 else h1[0].lower() + h1[1:] + ' 2027', rng(ps), vnd(min(p['price'] for p in ps if p['price'])), vnd(max(p['price'] for p in ps if p['price'])), SERV)
             out.append((slug, landing(slug, h1 + ' 2027', '%s 2027 – %d mẫu giá sỉ | TOMI GIFT' % (h1, len(ps)),
-                'Tra cứu %d mẫu %s 2027 kèm ảnh thật, thành phần và giá sỉ tham khảo. Tư vấn qua Zalo %s.' % (len(ps), h1.replace('Quà Tết', 'quà Tết'), PHONE_TXT),
+                'Tra cứu %d mẫu %s 2027 kèm ảnh thật, thành phần và giá sỉ tham khảo. Tư vấn qua Zalo %s.' % (len(ps), h1[0].lower() + h1[1:], PHONE_TXT),
                 e(intro), ps)))
         else:
             intro = ('TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp, dành cho nhân viên, khách hàng và đối tác. '
