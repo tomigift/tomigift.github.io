@@ -291,7 +291,7 @@ def si_page(slug):
     body = ('<section><h2>Vì sao nhập hàng từ xưởng</h2><ul class="bn">'
             '<li><b>Tối ưu chi phí nhập hàng</b>Nguồn quà Tết theo mùa lấy trực tiếp từ xưởng.</li>'
             '<li><b>Mẫu mã đa dạng để cạnh tranh</b>Nhiều phân khúc giá, nhiều màu hộp, có set có rượu và không rượu.</li>'
-            '<li><b>Chủ động nguồn hàng mùa cao điểm</b>Công suất đóng gói lên đến 5.000 set/ngày; vật tư và bao bì được chuẩn bị theo kế hoạch mùa vụ.</li></ul></section>'
+            '<li><b>Chủ động nguồn hàng mùa cao điểm</b>Công suất đóng gói lên đến 2.000 phần quà/ngày; vật tư và bao bì được chuẩn bị theo kế hoạch mùa vụ.</li></ul></section>'
             '<section><h2>Danh mục theo phân khúc giá</h2><ul class="bg">%s</ul><p class="more"><a href="/mau/">Xem toàn bộ %d mẫu kèm ảnh thật và thành phần</a></p></section>'
             '<section><h2>Nguồn hàng minh bạch</h2><ul class="it">'
             '<li>Bánh kẹo, đồ uống là hàng thương hiệu có hóa đơn chứng từ.</li>'

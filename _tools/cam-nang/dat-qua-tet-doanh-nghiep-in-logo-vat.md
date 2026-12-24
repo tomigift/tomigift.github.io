@@ -41,7 +41,7 @@ Có. Giá sỉ trên web chưa gồm VAT. Quý doanh nghiệp gửi tên công t
 Có, giao hàng toàn quốc. Cách giao và chi phí được thống nhất theo từng đơn.
 
 ? Xưởng làm được bao nhiêu?
-Công suất đến 5.000 set mỗi ngày, tuỳ mẫu.
+Công suất đến 2.000 phần quà mỗi ngày, tuỳ mẫu.
 
 ? Hạn nhận đơn Tết là khi nào?
 Hết ngày 27/01/2027, tức 20 tháng Chạp.
