@@ -53,6 +53,8 @@ def vnd(n): return '{:,}'.format(n).replace(',', '.') + 'đ'
 def cols(p): return [c for c in str(p['colors'] or '').split(' ') if c in COL]
 def e(x): return html.escape(str(x), quote=True)
 def thumb(u, w=600): return re.sub(r'=w\d+$', '=w%d' % w, u) if 'googleusercontent.com/d/' in u else u
+# Ảnh đã sửa chữ, dùng chung bảng ANHSUA trong index.html
+ANHSUA = json.loads(re.search(r'var ANHSUA=(\{.*?\});', idx).group(1))
 def absimg(u): return u if u.startswith('http') else '/' + u.lstrip('/')
 def bud(p): return next((b for b in BUD if p['price'] and b[2](p['price'])), None)
 
@@ -95,6 +97,7 @@ def merge(live):  # giống hàm merge() trong index.html
         m = re.match(r'^(\d+)([A-Z]*)$', k); suf = m.group(2) if m else ''
         code = b['code'] if b and b.get('aliases') else re.sub(r'^270(1\d)', r'27\1', str(r['code']))
         imgs = r.get('images') or (b['images'] if b else [])
+        imgs = [dict(im, src=next((v for k, v in ANHSUA.items() if k in im['src']), im['src'])) for im in imgs]
         out.append({'id': b['id'] if b else k, 'code': code,
                     'colors': (b and b.get('colors')) or COLK.get(suf) or r.get('colors') or '',
                     'price': r.get('price') or None,

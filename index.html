@@ -1464,12 +1464,15 @@ function boot(){cleanSaved();chipsHtml();render()}
 boot();
 /* bo suu tap tu dong theo catalogue: Apps Script tra ma, thanh phan, gia si (khong co gia dai ly) */
 var COLK={'D':'d','V':'v','T':'t','X':'xd','XD':'xd','XL':'xl'};
+/* Ảnh trên catalogue in sai tên món: dùng bản đã sửa chữ. Khoá là mã tệp Google Drive của ảnh gốc */
+var ANHSUA={"1tAtG_RtzN_yfjvBhrs8DirdYqa9TsD88":"assets/sp/2747D-ten-mon.jpg","11gHp9fiyJMWYBL82RPpVNmSaC02Dwr0x":"assets/sp/2747XD-ten-mon.jpg"};
+function anhSua(im){var k=/\/d\/([\w-]+)/.exec(im.src||'');return k&&ANHSUA[k[1]]?{src:ANHSUA[k[1]],alt:im.alt}:im}
 function merge(live){var B=P.slice(),byK={},out=[],used={};
  B.forEach(function(p){byK[norm(p.code)]=p;(p.aliases||[]).forEach(function(a){byK[norm(a)]=p})});
  live.forEach(function(r){var k=norm(r.code),b=byK[k];
   if(b&&b.aliases&&b.aliases.length){if(used[b.id])return;used[b.id]=1}
   var m=/^(\d+)([A-Z]*)$/.exec(k)||[],suf=m[2]||'',code=b&&b.aliases&&b.aliases.length?b.code:String(r.code).replace(/^270(1\d)/,'27$1');
-  var imgs=r.images&&r.images.length?r.images:(b?b.images:[]);
+  var imgs=r.images&&r.images.length?r.images.map(anhSua):(b?b.images:[]);
   out.push({id:b?b.id:k,code:code,colors:(b&&b.colors)||COLK[suf]||r.colors||'',price:r.price||null,items:r.items&&r.items.length?r.items:(b?b.items:[]),images:imgs,note:b?b.note:'',show:imgs.length>0&&r.price>0})});
  return out.sort(function(a,c){var x=/^(\d+)(\D*)/.exec(norm(a.code)),y=/^(\d+)(\D*)/.exec(norm(c.code));return (+x[1]-+y[1])||(x[2]<y[2]?-1:x[2]>y[2]?1:0)})}
 if(location.protocol!=='file:'&&window.fetch&&TOMI.formEndpoint){var ac=window.AbortController?new AbortController():null;setTimeout(function(){if(ac)ac.abort()},8000);
