@@ -1465,7 +1465,7 @@ boot();
 /* bo suu tap tu dong theo catalogue: Apps Script tra ma, thanh phan, gia si (khong co gia dai ly) */
 var COLK={'D':'d','V':'v','T':'t','X':'xd','XD':'xd','XL':'xl'};
 /* Ảnh trên catalogue in sai tên món: dùng bản đã sửa chữ. Khoá là mã tệp Google Drive của ảnh gốc */
-var ANHSUA={"1tAtG_RtzN_yfjvBhrs8DirdYqa9TsD88":"assets/sp/2747D-ten-mon.jpg","11gHp9fiyJMWYBL82RPpVNmSaC02Dwr0x":"assets/sp/2747XD-ten-mon.jpg"};
+var ANHSUA={"1Jl-imLD2AAvnmhpjVRyZUvrqDh-30_FB":"assets/sp/2747V-ten-mon.jpg","1tAtG_RtzN_yfjvBhrs8DirdYqa9TsD88":"assets/sp/2747D-ten-mon.jpg","11gHp9fiyJMWYBL82RPpVNmSaC02Dwr0x":"assets/sp/2747XD-ten-mon.jpg"};
 function anhSua(im){var k=/\/d\/([\w-]+)/.exec(im.src||'');return k&&ANHSUA[k[1]]?{src:ANHSUA[k[1]],alt:im.alt}:im}
 function merge(live){var B=P.slice(),byK={},out=[],used={};
  B.forEach(function(p){byK[norm(p.code)]=p;(p.aliases||[]).forEach(function(a){byK[norm(a)]=p})});
