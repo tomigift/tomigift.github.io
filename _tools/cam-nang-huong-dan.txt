@@ -1,0 +1,10 @@
+THÊM / SỬA BÀI CẨM NANG
+1. Mỗi bài là một tệp _tools/cam-nang/<địa-chỉ-bài>.md. Tên tệp chính là địa chỉ trang, đã lên web thì KHÔNG đổi tên.
+2. Phần đầu (đến dòng trống đầu tiên), mỗi dòng "khoá: giá trị":
+   h1, title (hiện trên Google, dưới 60 ký tự), mo_ta (dưới 170 ký tự), tom_tat (một câu trên thẻ bài), ngay (ngày đăng), nhom (Doanh nghiệp | Chọn quà | Đại lý, người bán),
+   thu_tu, trang (các trang /mau/<...>/ liên quan, cách nhau dấu cách), nhanh (câu trả lời nhanh).
+3. Thân bài: "## " mục, "- " gạch đầu dòng, "1. " đánh số, "| a | b |" bảng (dòng đầu là tiêu đề cột), "> " trích dẫn, "? câu hỏi" rồi dòng sau là trả lời, **đậm**, [chữ](/đường-dẫn/).
+4. KHÔNG gõ tay giá và số mẫu. Dùng thẻ để tự theo catalogue:
+   {{gia 2758}}  {{gia 2758*80+2728*20}}  {{ma 2758}} (có link)  {{mon 2758}}  {{so qua-tet-khong-ruou}}  {{so tong}}  {{tu gio-qua-tet}} (giá thấp nhất)
+   {{khoang tong}} (từ mấy đến mấy món)  {{chua \btra\b}} (số mẫu có món đó)  {{mau 2758 2742 2728}} (thẻ ảnh, đứng một dòng riêng)
+5. Chạy: python3 _tools/tao-trang-mau.py --tu-trang  rồi commit. Mã dừng sản xuất hoặc link hỏng thì lệnh dừng và báo tên bài.

@@ -72,3 +72,16 @@ main section h2 a{color:inherit;border-bottom:1px solid var(--gold)}
 @media (max-width:760px){.st{grid-template-columns:1fr 1fr}.bg{grid-template-columns:1fr 1fr}.cta{flex-direction:column}.cta .btn{width:100%}}
 .bn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bn li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:.92rem}.bn b{display:block;color:var(--burg);font:600 1.05rem var(--serif);margin-bottom:4px}
 @media (max-width:760px){.bn{grid-template-columns:1fr}}
+/* Cẩm nang */
+.ar{max-width:760px}.ar .hh{font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.2}.ar-m{color:var(--muted);font-size:.86rem;margin:10px 0 18px}
+.ar h2{font-size:1.45rem;margin:34px 0 10px}.ar h3{font:700 1.02rem var(--sans);color:var(--burg);margin:18px 0 4px}.ar>p{margin:0 0 12px}
+.ar-n{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:16px 20px}.ar-n b{color:var(--burg)}.ar-n p{margin-top:4px}
+.ar-l{margin:0 0 14px;padding-left:22px;list-style:disc}ol.ar-l{list-style:decimal}.ar-l li{padding:4px 0}.ar-l li::marker{color:var(--gold-ink);font-weight:700}
+.ar>p a,.ar-l a,.ar td a,.ar-n a{color:var(--burg);font-weight:700;border-bottom:1px solid var(--gold)}
+.ar blockquote{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.tb{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff}.tb table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tb th{background:var(--cream);text-align:left;color:var(--burg);white-space:nowrap}.tb th,.tb td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}.tb tr:last-child td{border-bottom:0}.tb td span[data-g]{white-space:nowrap}
+.ar .grid{margin:18px 0}.ar .mc-t{font-size:.95rem}.ar-t{margin-top:18px}
+.cn-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cn{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.cn:hover{box-shadow:0 14px 34px rgba(58,25,20,.10)}
+.cn small{color:var(--gold-ink);font-weight:700}.cn b{display:block;font:600 1.12rem/1.35 var(--serif);color:var(--burg);margin:4px 0 6px}.cn span{color:var(--muted);font-size:.92rem;line-height:1.55;display:block}
+@media (max-width:760px){.cn-g{grid-template-columns:1fr}.top-nav .tn-cn{display:none}.tb th,.tb td{padding:9px 11px}.tb table{min-width:520px}}
