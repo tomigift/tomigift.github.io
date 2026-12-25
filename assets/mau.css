@@ -104,6 +104,13 @@ body{font-size:15px;line-height:1.6}
 .fab a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 10px rgba(43,16,21,.25);color:#fff;font:700 .76rem/1 var(--sans)}
 .fab svg{width:22px;height:22px}.fb-g{background:#1b8a4b}.fb-m{background:#7a3cf0}.fb-z{background:#0068ff}
 body.bar-hide .fab{transform:translateX(64px);opacity:0;pointer-events:none}body.has-sel .fab{bottom:calc(124px + env(safe-area-inset-bottom))}
+.fab a{position:relative}.fb-n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d92d20;color:#fff;border:1.5px solid #fff;display:grid;place-items:center;font:700 .66rem/1 var(--sans)}
+.chao{position:fixed;right:62px;z-index:139;width:max-content;max-width:min(236px,calc(100vw - 84px));background:#fff;border:1px solid var(--line);border-left:3px solid #0068ff;border-radius:12px;box-shadow:0 6px 18px rgba(43,16,21,.2);animation:chao .25s ease-out}
+.chao-m{border-left-color:#7a3cf0}.chao a{display:block;padding:9px 34px 10px 11px;color:var(--text);font:400 .86rem/1.4 var(--sans);text-decoration:none}
+.chao b{display:block;margin-bottom:2px;font-size:.74rem;color:#0068ff}.chao-m b{color:#6a2fe0}
+.chao button{position:absolute;top:0;right:0;width:36px;height:36px;padding:0;border:0;background:none;color:var(--muted);font:400 1.2rem/1 var(--sans)}
+@keyframes chao{from{opacity:0;transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.chao{animation:none}}
 .mbar,body.has-sel .mbar,body.bar-hide .mbar{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-radius:0;box-shadow:none;transform:none;opacity:1;pointer-events:auto}
 .mbar a,.mbar a:nth-child(2),.mbar a:last-child{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border-radius:0;color:var(--muted);font-size:.7rem;font-weight:500;line-height:1.2}
 .mbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}

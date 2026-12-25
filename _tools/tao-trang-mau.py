@@ -181,7 +181,7 @@ def desc_of(p):
 # 3 nút liên hệ và menu đáy trên điện thoại: lấy từ trang chủ để luôn giống nhau
 THANH = re.search(r'<div class="fab".*?</nav>', idx, re.S).group(0).replace('href="#trang-chu"', 'href="/"').replace('href="#', 'href="/#')
 def thanh(bao_gia='/#lien-he'):
-    return THANH.replace('/#lien-he', bao_gia) + '\n<script src="/assets/bar.js" defer></script>\n'
+    return THANH.replace('/#lien-he', bao_gia) + '\n<script src="/assets/bar.js" defer></script>\n<script src="/assets/chao.js" defer></script>\n'
 
 def page(p):
     g = goods(p); b = bud(p); t = title_of(p); cl = cols(p)
