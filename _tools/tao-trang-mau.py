@@ -496,6 +496,61 @@ def trang_404():
                 '<div class="cta"><a class="btn btn-red" href="/mau/">Xem tất cả mẫu quà Tết</a><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>'
                 '<nav class="chips wr" style="margin-top:22px">%s</nav></div></main>\n') % (PHONE_TXT, ZALO, chips) + FOOT + '</body>\n</html>\n'
 
+# Trang đích cho quảng cáo Google (25/12/2026): CHỈ mẫu không rượu, không link sang trang có set rượu,
+# vì Google chỉ cho quảng cáo đồ uống có cồn tới 5,5 độ ở Việt Nam. Không vào sitemap, noindex.
+QC_MA = '2706d 2710d 2723xd 2771d 2758 2711d 2772d 2742 2762 2763 2764 2715d 2773 2768'.split()
+def qc_page():
+    ps = [BY[m] for m in QC_MA if m in BY and BY[m]['price'] and not alc(BY[m])]
+    ps.sort(key=lambda p: p['price'])
+    def the(p):
+        im = p['images'][0]; k = re.sub(r'[^0-9A-Z]', '', norm(p['code']))
+        return ('<li class="mc" id="m-%s"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">%s<span class="mc-t">%s</span>'
+                '<span class="mc-p"><span data-g="%s*1">%s</span><small>giá sỉ / set</small></span><p class="qc-i">%s</p>'
+                '<button type="button" class="btn btn-ln qc-b" data-ma="%s">Báo giá mẫu này</button></li>') % (
+                p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']))
+    s = head('Quà Tết doanh nghiệp 2027, in logo, báo giá theo số lượng | TOMI GIFT',
+             'Quà Tết doanh nghiệp 2027: %d mẫu không rượu kèm giá sỉ, in logo công ty, duyệt mẫu trước khi sản xuất, xuất hóa đơn VAT. Zalo %s.' % (len(ps), PHONE_TXT),
+             '/bao-gia-doanh-nghiep/', SITE + '/assets/hero.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Quà Tết doanh nghiệp 2027'})
+    s = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', s)
+    s = re.sub(r'<header class="top">.*?</header>', lambda m: ('<header class="top"><div class="top-in"><span class="logo"><img src="/assets/logo.png" alt="Logo TOMI GIFT" width="50" height="48"><b>TOMI GIFT</b></span>'
+               '<nav class="top-nav" aria-label="Liên hệ"><a href="tel:%s">%s</a><a class="zl" href="%s" target="_blank" rel="noopener">Zalo</a></nav></div></header>') % (PHONE, PHONE_TXT, ZALO), s, flags=re.S)
+    css = ('<style>.qc-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:34px 0 8px;align-items:start}.qc-h .it{margin-top:14px}'
+           '.qf{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(58,25,20,.08);scroll-margin-top:80px}.qf h2{font-size:1.4rem;margin-bottom:12px}'
+           '.qf label{display:block;font-weight:700;font-size:.86rem;margin-bottom:12px}.qf input:not([type=checkbox]),.qf select{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1px solid #cdbfa9;border-radius:10px;font:400 16px var(--sans);background:#fff;color:var(--text)}'
+           '.qf .ok{display:flex;gap:10px;font-weight:400;color:var(--muted)}.qf .ok input{width:18px;height:18px;margin-top:3px;flex:none}.qf .btn{width:100%}.qf .hp{position:absolute;left:-9999px}'
+           '.qf-s{margin-top:10px;font-size:.9rem}.qf-s.err{color:#b3261e}.qf-s a{font-weight:700;text-decoration:underline}.qf-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}'
+           '.qc-i{color:var(--muted);font-size:.84rem;line-height:1.5;padding:0 12px 12px}.qc-b{margin:auto 12px 14px;min-height:44px;padding:8px 12px;font-size:.88rem;background:#fff}'
+           '@media(max-width:860px){.qc-h{grid-template-columns:1fr;gap:20px;padding-top:20px}}@media(max-width:480px){.qc-i{font-size:.78rem}.top-nav{gap:10px}.logo b{display:none}}</style></head>')
+    s = s.replace('</head>', css, 1)
+    body = ('<main><div class="wrap"><div class="qc-h"><div><p class="ey">Xưởng tại Hà Nội</p><h1 class="hh">Quà Tết doanh nghiệp 2027</h1>'
+            '<p class="lead">Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp để lại số lượng và ngân sách, TOMI GIFT đề xuất mẫu và gửi báo giá.</p>'
+            '<ul class="it"><li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>'
+            '<li>Hỗ trợ xuất hóa đơn VAT, hàng có hóa đơn chứng từ</li><li>Công suất đóng gói lên đến 2.000 phần quà/ngày, giao hàng toàn quốc</li><li>Nhận đơn quà Tết đến 27/01/2027 (20 tháng Chạp)</li></ul>'
+            '<div class="cta"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo %s</a><a class="btn btn-ln" href="tel:%s">Gọi %s</a></div></div>'
+            '<form class="qf" id="bao-gia" novalidate><h2>Nhận báo giá</h2>'
+            '<label>Họ tên người liên hệ *<input name="name" autocomplete="name" maxlength="80" required></label>'
+            '<label>Số điện thoại (Zalo) *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx" required></label>'
+            '<label>Tên công ty<input name="company" autocomplete="organization" maxlength="120"></label>'
+            '<div class="qf-2"><label>Số lượng (set)<input name="qty" type="number" inputmode="numeric" min="1" max="1000000"></label>'
+            '<label>Ngân sách mỗi set<select name="budget"><option>Chưa xác định</option><option>Dưới 300.000đ</option><option>300.000đ – dưới 500.000đ</option><option>500.000đ – dưới 800.000đ</option><option>800.000đ – 1.000.000đ</option><option>Trên 1.000.000đ</option></select></label></div>'
+            '<label>Mẫu quan tâm<input name="code" maxlength="60" placeholder="VD: 2742, bỏ trống nếu chưa chọn"></label>'
+            '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            '<label class="ok"><input type="checkbox" name="ok"><span>Tôi đồng ý để TOMI GIFT liên hệ lại theo <a href="/chinh-sach-bao-mat.html" target="_blank" rel="noopener"><u>chính sách bảo mật</u></a>.</span></label>'
+            '<button class="btn btn-red" type="submit">Gửi yêu cầu báo giá</button><p class="qf-s" role="status" aria-live="polite"></p></form></div>'
+            '<section id="mau"><h2>Mẫu quà Tết cho doanh nghiệp <small>%d mẫu không rượu</small></h2><p class="lead">Giá sỉ tham khảo cho một set, chưa gồm VAT và phí vận chuyển. Giá theo số lượng được xác nhận khi báo giá.</p><ul class="grid">%s</ul></section>'
+            '<section id="quy-trinh"><h2>Bốn bước đặt quà</h2><ol class="st"><li><b>Gửi nhu cầu</b>Số lượng, ngân sách, thời gian nhận hàng.</li><li><b>Nhận báo giá</b>TOMI GIFT đề xuất mẫu phù hợp và báo giá theo số lượng.</li>'
+            '<li><b>Duyệt mẫu</b>Chốt mẫu, thành phần, thiết kế logo và lịch giao.</li><li><b>Sản xuất, giao hàng</b>Đóng gói, kiểm tra và giao đến địa điểm đã thống nhất.</li></ol></section>'
+            '<section><h2>Câu hỏi thường gặp</h2><dl class="fq"><dt>Đặt tối thiểu bao nhiêu set?</dt><dd>Khách doanh nghiệp không áp dụng số lượng tối thiểu chung. TOMI GIFT tư vấn theo số lượng thực tế của từng đơn.</dd>'
+            '<dt>Có in logo công ty không?</dt><dd>Có. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>'
+            '<dt>Có xuất hóa đơn VAT không?</dt><dd>Có. Giá trên trang chưa gồm VAT.</dd>'
+            '<dt>Bao lâu thì nhận được hàng?</dt><dd>Tùy số lượng, mẫu và phần in logo, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.</dd></dl></section>'
+            '</div></main>\n') % (ZALO, PHONE_TXT, PHONE, PHONE_TXT, len(ps), ''.join(map(the, ps)))
+    foot = GIA_JS + ('<footer class="ft"><div class="wrap"><p>CÔNG TY TNHH TC GIFT CN HÀ NỘI · MST 0110745421</p><p>Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</p>'
+            '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a></p></div></footer>\n'
+            '<div class="bar"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Zalo</a><a class="btn btn-red" href="#bao-gia">Nhận báo giá</a></div>\n') % (PHONE, PHONE_TXT, ZALO)
+    js = '<script src="/assets/qc.js" data-api="%s" defer></script>\n' % e(ENDPOINT)
+    return s + body + foot + js + '</body>\n</html>\n'
+
 BAI = cn_doc()
 
 def write(rel, s):
@@ -536,6 +591,7 @@ for a in BAI:
     u = '/cam-nang/%s/' % a['slug']; s = cn_page(a); d = stamp(u, s); urls.append((u, d))
     write(u.strip('/') + '/index.html', s.replace('@@NGAYVN@@', ngay_vn(d)).replace('@@NGAY@@', d))
 write('404.html', trang_404())
+write('bao-gia-doanh-nghiep/index.html', qc_page())
 for k in list(state):
     if k not in dict(urls): del state[k]
 json.dump(state, open(STATE, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
