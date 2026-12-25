@@ -1,7 +1,7 @@
 /* Form và đo lường cho trang quảng cáo /bao-gia-doanh-nghiep/. Gửi cùng nơi nhận với form trang chủ. */
 (function(){
 var U=document.currentScript.getAttribute('data-api'),f=document.getElementById('bao-gia'),st=f.querySelector('.qf-s'),bt=f.querySelector('[type=submit]'),busy=false,rid=null;
-function ev(n,o){try{gtag('event',n,o||{})}catch(e){}}
+function ev(n,o){try{gtag('event',n,o||{})}catch(e){}if(n==='generate_lead'&&window.fbq)fbq('track','Lead')}
 function say(h,er){st.className='qf-s'+(er?' err':'');st.innerHTML=h}
 var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],q=new URLSearchParams(location.search),u={};
 try{u=JSON.parse(sessionStorage.getItem('tomi_utm')||'{}')}catch(e){}

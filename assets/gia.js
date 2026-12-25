@@ -2,7 +2,7 @@
 (function(){
 /* Đếm lượt bấm Zalo, gọi điện. Trang báo giá quảng cáo đã tự đếm trong qc.js. */
 if(!document.querySelector('script[src*="qc.js"]'))document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;var h=a.getAttribute('href');
- if(h.indexOf('zalo.me/g/')>-1)gtag('event','join_wholesale',{link:h});else if(h.indexOf('zalo.me')>-1)gtag('event','click_zalo',{link:h});else if(h.indexOf('tel:')===0)gtag('event','click_phone',{link:h})});
+ if(h.indexOf('zalo.me/g/')>-1)gtag('event','join_wholesale',{link:h});else if(h.indexOf('zalo.me')>-1)gtag('event','click_zalo',{link:h});else if(h.indexOf('m.me/')>-1)gtag('event','click_messenger',{link:h});else if(h.indexOf('tel:')===0)gtag('event','click_phone',{link:h})});
 var U=document.currentScript.getAttribute('data-api');if(!U||!window.fetch)return;
 function norm(s){return String(s||'').toUpperCase().replace(/Đ/g,'D').replace(/[^0-9A-Z]/g,'').replace(/^270(1\d)/,'27$1')}
 function vnd(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ'}

@@ -150,3 +150,6 @@ h1,h2,.mc-t,.cn b{font-weight:700}
 @media (max-width:760px){.si{display:block;padding:14px}.si .cta{margin-top:10px;display:grid;grid-template-columns:1fr;gap:8px}}
 .pr{font-family:var(--sans)}.btn-bg{color:var(--burg);border-color:var(--burg)}.top-nav{white-space:nowrap}
 @media (max-width:1040px){.top-nav{gap:12px;font-size:.84rem}.top-nav .zl{display:none}}
+/* phông chữ to làm chữ đ giống d, nên tiêu đề trang con (có mã và giá) dùng phông có chân thường */
+h1,h2,.h2{font-family:var(--serif)}
+@media (max-width:760px){.chips{flex-wrap:wrap;overflow:visible}.chips a{padding:6px 11px;font-size:.8rem}}

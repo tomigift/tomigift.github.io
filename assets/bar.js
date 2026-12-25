@@ -10,6 +10,6 @@ function ve(){var g=gio();document.querySelectorAll('.gio-n').forEach(function(x
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gio]');if(!b)return;var id=b.getAttribute('data-gio'),g=gio();
  if(g.indexOf(id)>-1){location.href='/#gio-hang';return}
  var sl=lay('tomi_sl',{});g.push(id);sl[id]=5;try{localStorage.setItem('tomi_saved',JSON.stringify(g));localStorage.setItem('tomi_sl',JSON.stringify(sl))}catch(x){}
- if(window.gtag)gtag('event','add_to_cart',{item_id:id});ve()});
+ if(window.gtag)gtag('event','add_to_cart',{item_id:id});if(window.fbq)fbq('track','AddToCart',{item_id:id});ve()});
 addEventListener('pageshow',ve);ve();
 })();

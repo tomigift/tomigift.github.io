@@ -121,6 +121,8 @@ def title_of(p):
 
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
       '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA4, GA4)) if GA4 else ''
+FB = re.search(r"pixelId:'(\d*)'", idx).group(1)
+if FB: GA += '<script src="/assets/fb.js" data-id="%s"></script>' % FB
 ZALO = 'https://zalo.me/' + PHONE
 
 def head(title, desc, path, img, ld):

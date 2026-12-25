@@ -1273,6 +1273,7 @@ h1,h2,h3,.serif{font-weight:700!important}
     <h3>Cách sử dụng và liên hệ</h3><p>Nhân viên kinh doanh TOMI GIFT liên hệ lại qua điện thoại hoặc Zalo theo số quý khách cung cấp. Việc đồng ý nhận tư vấn không đồng nghĩa với đồng ý nhận tin quảng cáo về sau.</p>
     <h3>Lưu trữ</h3><p>Thông tin được lưu trong hệ thống nội bộ của TOMI GIFT, chỉ người phụ trách được truy cập, không công khai trên website. Giỏ hàng khi xem bộ sưu tập chỉ nằm trên trình duyệt của quý khách và không chứa thông tin cá nhân.</p>
     <h3>Thống kê truy cập</h3><p>Website dùng Google Analytics để thống kê lượt truy cập và cách website được sử dụng (ví dụ trang đã xem, mẫu được bấm xem), nhằm cải thiện website. Dữ liệu này không gồm họ tên, số điện thoại hay nội dung quý khách điền vào form. Quý khách có thể chặn cookie trong cài đặt trình duyệt.</p>
+    <h3>Đo hiệu quả quảng cáo</h3><p>Website dùng Meta Pixel (Facebook) để biết quảng cáo nào đưa quý khách tới website và quý khách có xem mẫu, thêm giỏ hàng, bấm liên hệ hay gửi yêu cầu hay không. TOMI GIFT không gửi họ tên, số điện thoại hay nội dung quý khách điền vào form cho Meta. Quý khách có thể chặn cookie hoặc chỉnh lựa chọn quảng cáo trong cài đặt Facebook.</p>
     <h3>Yêu cầu chỉnh sửa hoặc xóa</h3><p>Quý khách có thể yêu cầu xem, sửa hoặc xóa thông tin đã gửi qua hotline 0938 455 222 hoặc email tomi.gift.hn@gmail.com.</p>
   </div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn"><button type="button" class="x" aria-label="Đóng">×</button><button type="button" class="pv" aria-label="Ảnh trước">‹</button><img alt=""><video controls playsinline preload="none"></video><button type="button" class="nx" aria-label="Ảnh sau">›</button></div>
@@ -1291,18 +1292,18 @@ var SS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return nul
 var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},3600)}
 
 /* ---------- cau hinh + do luong ---------- */
-var TOMI=window.TOMI||{formEndpoint:'https://script.google.com/macros/s/AKfycbzTjXyLwoMa0kpDF3vo5ujrJGuGyiqOZqyPFvZKDtR-HRQZb7jLpEMHIvRkKeSTm54g/exec',gtmId:'',ga4Id:'G-CPDVF1BPBM',pixelId:'',mauPages:true};window.TOMI=TOMI;
+var TOMI=window.TOMI||{formEndpoint:'https://script.google.com/macros/s/AKfycbzTjXyLwoMa0kpDF3vo5ujrJGuGyiqOZqyPFvZKDtR-HRQZb7jLpEMHIvRkKeSTm54g/exec',gtmId:'',ga4Id:'G-CPDVF1BPBM',pixelId:'1482105694133657',mauPages:true};window.TOMI=TOMI;
 window.dataLayer=window.dataLayer||[];
-function track(n,o){o=o||{};var d={event:n};for(var k in o)d[k]=o[k];dataLayer.push(d);try{if(window.gtag&&TOMI.ga4Id)gtag('event',n,o);if(window.fbq&&TOMI.pixelId){var m={generate_lead:'Lead',view_product:'ViewContent',search_product:'Search',add_to_cart:'AddToCart'};if(m[n])fbq('track',m[n],o);else fbq('trackCustom',n,o)}}catch(e){}}
+function track(n,o){o=o||{};var d={event:n};for(var k in o)d[k]=o[k];dataLayer.push(d);try{if(window.gtag&&TOMI.ga4Id)gtag('event',n,o);if(window.fbq&&TOMI.pixelId){var m={generate_lead:'Lead',view_product:'ViewContent',search_product:'Search',add_to_cart:'AddToCart',click_zalo:'Contact',click_phone:'Contact',click_messenger:'Contact'};if(m[n])fbq('track',m[n],o);else fbq('trackCustom',n,o)}}catch(e){}}
 window.track=track;
 if(TOMI.gtmId){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer',TOMI.gtmId)}
 if(TOMI.ga4Id&&!TOMI.gtmId){var gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id='+TOMI.ga4Id;document.head.appendChild(gs);window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',TOMI.ga4Id)}
-if(TOMI.pixelId){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script');fbq('init',TOMI.pixelId);fbq('track','PageView')}
+if(TOMI.pixelId){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script');fbq('set','autoConfig',false,TOMI.pixelId);fbq('init',TOMI.pixelId);fbq('track','PageView')}
 /* nguon truy cap: luu tham so UTM dau tien trong phien */
 var UTM=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
 (function(){try{var q=new URLSearchParams(location.search),o={},has=false;UTM.forEach(function(k){var v=q.get(k);if(v){o[k]=v.slice(0,100);has=true}});if(has&&!SS.get('tomi_utm'))SS.set('tomi_utm',JSON.stringify(o));if(!SS.get('tomi_ref'))SS.set('tomi_ref',(document.referrer||'').slice(0,200))}catch(e){}})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
-if(h.indexOf('zalo.me/g/')>-1)track('join_wholesale',{link:h});else if(h.indexOf('zalo.me')>-1)track('click_zalo',{link:h});else if(h.indexOf('tel:')===0)track('click_phone',{link:h})});
+if(h.indexOf('zalo.me/g/')>-1)track('join_wholesale',{link:h});else if(h.indexOf('zalo.me')>-1)track('click_zalo',{link:h});else if(h.indexOf('m.me/')>-1)track('click_messenger',{link:h});else if(h.indexOf('tel:')===0)track('click_phone',{link:h})});
 
 /* ---------- menu, hieu ung ---------- */
 var btn=$('#menu-btn'),nav=$('#site-nav');
