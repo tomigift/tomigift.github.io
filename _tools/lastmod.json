@@ -1,23 +1,27 @@
 {
 "/": {
-"d": "2026-12-24",
-"h": "d91c96f949dba0bd5eae75811a81bf734f6f38ff"
+"d": "2026-12-25",
+"h": "3012649ce6d4ff07ee1179a09178ef4c95b23b96"
 },
 "/cam-nang/": {
-"d": "2026-12-24",
-"h": "429ddaf09a94c460da10af3bf1216d06218b6eb0"
+"d": "2026-12-25",
+"h": "0cd845063a0ed8015e897db4be932c1fa83bb5ad"
+},
+"/cam-nang/cach-goi-gio-qua-tet/": {
+"d": "2026-12-25",
+"h": "74ada1a9a914bbf6d17e40261f3bd3097698c3b1"
 },
 "/cam-nang/dat-qua-tet-doanh-nghiep-in-logo-vat/": {
-"d": "2026-12-24",
-"h": "158ded5df3245a630db8591687f808fda22c2cc0"
+"d": "2026-12-25",
+"h": "8f2b8a0cbda208e7875af58f342683362b1afe48"
 },
 "/cam-nang/hop-qua-tet-gom-nhung-gi/": {
 "d": "2026-12-24",
 "h": "6db7b8809dc798f4f3313d3bb5327c060aa3e9e3"
 },
 "/cam-nang/kinh-doanh-gio-qua-tet-cho-nguoi-moi/": {
-"d": "2026-12-24",
-"h": "ded11dc015e393fad025d4cf77a4c7b180e53642"
+"d": "2026-12-25",
+"h": "3fda5b0859fca6339d368f8710b99239d617c655"
 },
 "/cam-nang/lich-dat-qua-tet-2027/": {
 "d": "2026-12-24",
@@ -36,8 +40,12 @@
 "h": "23a05cb57ebea48ea7a6009f1c3864508a1e9ffb"
 },
 "/cam-nang/nhap-si-gio-qua-tet-tan-xuong/": {
-"d": "2026-12-24",
-"h": "7c5d49935611598fada7e52db8bb366f27a2b623"
+"d": "2026-12-25",
+"h": "2aede80166c8a0ec9396caa3e839420eb0c7583a"
+},
+"/cam-nang/qua-tet-cong-doan-2027/": {
+"d": "2026-12-25",
+"h": "f47057d0c29fce6a9cda8cf436b08af1c939b8c3"
 },
 "/cam-nang/qua-tet-doanh-nghiep-theo-ngan-sach/": {
 "d": "2026-12-24",
@@ -612,12 +620,12 @@
 "h": "c592fc32ebd9152fa4747bb666b9619838ec9cc0"
 },
 "/mau/nguon-hang-qua-tet-si/": {
-"d": "2026-12-24",
-"h": "7518043d5705e03bbf284fcd8e2569190f04e0fe"
+"d": "2026-12-25",
+"h": "43c0515d699d69e5fd54fb76cd0070781f72fabb"
 },
 "/mau/qua-tet-300k-500k/": {
-"d": "2026-12-24",
-"h": "eb6143457cfe5d88a68585f7097bb6b0b4d81021"
+"d": "2026-12-25",
+"h": "c240ee3785150815ac3681a49dff74e0056b1d45"
 },
 "/mau/qua-tet-500k-800k/": {
 "d": "2026-12-24",
@@ -636,8 +644,8 @@
 "h": "f10a3d78b90156e655c106eace5eb9e4b0a477cd"
 },
 "/mau/qua-tet-duoi-300k/": {
-"d": "2026-12-24",
-"h": "ae846192b88308040216d714b324d18924de8c82"
+"d": "2026-12-25",
+"h": "18aeebbd46f69c9e1f228738f49385a00c32dd93"
 },
 "/mau/qua-tet-khong-ruou/": {
 "d": "2026-12-24",
