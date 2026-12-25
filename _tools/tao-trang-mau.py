@@ -133,13 +133,14 @@ def head(title, desc, path, img, ld):
             '<meta property="og:image" content="%s">\n<meta property="og:locale" content="vi_VN">\n'
             '<meta property="og:site_name" content="TOMI GIFT">\n<meta name="twitter:card" content="summary_large_image">\n'
             '<link rel="icon" type="image/png" href="/assets/favicon.png">\n'
-            '<link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>\n'
+            '<link rel="preload" href="/assets/fonts/bvp-la-400.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '<link rel="preload" href="/assets/fonts/ns-la-700.woff2" as="font" type="font/woff2" crossorigin>\n'
             '<link rel="stylesheet" href="/assets/mau.css">\n'
             '<script type="application/ld+json">%s</script>\n%s</head>\n<body>\n'
             '<header class="top"><div class="top-in">'
             '<a class="logo" href="/"><img src="/assets/logo.png" alt="Logo TOMI GIFT" width="50" height="48"><b>TOMI GIFT</b></a>'
-            '<nav class="top-nav" aria-label="Menu"><a href="/mau/">Mẫu quà Tết 2027</a><a class="tn-cn" href="/cam-nang/">Cẩm nang</a><a class="tn-bg" href="/#lien-he">Báo giá</a>'
-            '<a class="zl" href="%s" target="_blank" rel="noopener">Zalo</a></nav></div></header>\n'
+            '<nav class="top-nav" aria-label="Menu"><a href="/mau/">Mẫu quà<i class="hot">Hot</i></a><a class="tn-cn" href="/cam-nang/">Cẩm nang</a><a href="/mau/nguon-hang-qua-tet-si/">Giá sỉ</a><a class="tn-bg" href="/#lien-he">Báo giá</a>'
+            '<a class="zl" href="%s" target="_blank" rel="noopener">Zalo</a><a class="hd-tel" href="tel:0938455222" aria-label="Gọi 0938 455 222"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>0938 455 222</a><a class="gio" href="/#gio-hang" aria-label="Mở giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4H5l2.600 11h10.200L20.500 7H5.800"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg><span class="gio-t">Giỏ hàng</span><span class="gio-n">0</span></a></nav></div></header>\n'
             % (e(title), e(desc), SITE, path, SITE, path, e(title), e(desc), e(img),
                json.dumps(ld, ensure_ascii=False), GA, ZALO))
 
@@ -211,12 +212,12 @@ def page(p):
             % (''.join(mini(q) for q in rel), b[3], b[4])) if rel else ''
     body = ('<main>\n<div class="wrap">%s</div>\n<article class="pd wrap"><div class="gal">%s</div><div class="info">'
             '<p class="ey">Quà Tết 2027</p><h1>%s</h1><p class="mt">%s</p>%s%s<p class="ds">%s</p><h2>Thành phần</h2>%s'
-            '<div class="act"><a class="btn btn-red" href="/#bao-gia=%s">Báo giá</a>'
+            '<div class="act"><button type="button" class="btn btn-red" data-gio="%s">Thêm vào giỏ</button><a class="btn btn-bg" href="/#bao-gia=%s">Báo giá</a>'
             '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo</a>'
             '<a class="btn btn-ln" href="tel:%s">Gọi %s</a></div>'
             '<p class="bk"><a href="/#%s">Xem mẫu này trong bộ sưu tập</a></p></div></article>\n%s</main>\n'
             % (nav, gal, e(t), ' · '.join(meta), price, '<p class="nt">%s</p>' % e(p['note']) if p.get('note') else '',
-               desc_of(p), items, e(p['id']), ZALO, PHONE, PHONE_TXT, e(p['id']), relh))
+               desc_of(p), items, e(p['id']), e(p['id']), ZALO, PHONE, PHONE_TXT, e(p['id']), relh))
     js = ('<script>document.querySelectorAll(".g-th button").forEach(function(b){b.addEventListener("click",function(){'
           'var m=document.getElementById("gm");m.src=b.getAttribute("data-src");m.alt=b.querySelector("img").alt;'
           'document.querySelectorAll(".g-th button").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")})})</script>\n')
@@ -292,6 +293,10 @@ def si_page(slug):
     segs = ''.join('<li><a href="/mau/%s/"><b>%s</b><span>%d mẫu</span></a></li>' % (b[3], b[1], sum(1 for p in P if bud(p) is b)) for b in BUD if any(bud(p) is b for p in P))
     intro = ('Giỏ quà Tết, hộp quà Tết giá sỉ lấy trực tiếp từ xưởng TOMI GIFT tại phường Bồ Đề, Hà Nội, dành cho cộng tác viên, khách sỉ, đại lý và nhà phân phối. '
              'Bộ sưu tập Tết 2027 có %d mẫu set quà, giá sỉ tham khảo từ %s đến %s mỗi set, chia theo 5 mức ngân sách để quý đối tác chọn hàng theo phân khúc khách của mình.') % (len(P), vnd(min(pr)), vnd(max(pr)))
+    ban = [p for k in ('ban', 'hot') for p in P if NHAN.get(norm(p['code'])) == k][:8]
+    dau = ('<div class="si"><div><b>Chính sách đại lý gửi riêng</b><p>Giá trên web là giá sỉ tham khảo, áp dụng từ 15 set, mỗi mã từ 5 set. Chính sách cho đại lý, cộng tác viên, nhà phân phối được gửi riêng qua Zalo.</p></div>'
+           '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Nhắn Zalo nhận chính sách</a><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Vào nhóm Zalo đại lý</a></div></div>'
+           '<section><h2>Mẫu bán chạy</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/">Xem toàn bộ %d mẫu</a></p></section>') % (ZALO, ZGROUP, ''.join(mini(p) for p in ban), len(P))
     body = ('<section><h2>Vì sao nhập hàng từ xưởng</h2><ul class="bn">'
             '<li><b>Tối ưu chi phí nhập hàng</b>Nguồn quà Tết theo mùa lấy trực tiếp từ xưởng.</li>'
             '<li><b>Mẫu mã đa dạng để cạnh tranh</b>Nhiều phân khúc giá, nhiều màu hộp, có set có rượu và không rượu.</li>'
@@ -312,8 +317,8 @@ def si_page(slug):
     path = '/mau/%s/' % slug; h1 = 'Quà Tết giá sỉ 2027'
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (h1, path)])
     other = ''.join('<a href="/mau/%s/">%s</a>' % (t[0], t[1]) for t in TOPIC if t[0] != slug)
-    html_ = ('<main>\n<div class="wrap">%s<h1 class="hh">Giỏ quà Tết, hộp quà Tết giá sỉ 2027 <em>cho đại lý, cộng tác viên</em></h1><p class="lead">%s</p>%s'
-             '%s<section><h2>Xem thêm</h2><nav class="chips wr">%s</nav></section></div>\n</main>\n') % (nav, e(intro), body, doc_them(slug), other)
+    html_ = ('<main>\n<div class="wrap">%s<h1 class="hh">Giỏ quà Tết, hộp quà Tết giá sỉ 2027 <em>cho đại lý, cộng tác viên</em></h1><p class="lead">%s</p>%s%s'
+             '%s<section><h2>Xem thêm</h2><nav class="chips wr">%s</nav></section></div>\n</main>\n') % (nav, e(intro), dau, body, doc_them(slug), other)
     return head('Giỏ quà Tết giá sỉ, hộp quà Tết giá sỉ 2027 tại xưởng | TOMI GIFT',
                 'Nhập sỉ giỏ quà Tết, hộp quà Tết 2027 trực tiếp tại xưởng ở Hà Nội cho cộng tác viên, đại lý, nhà phân phối: %d mẫu, nhiều tầm giá, hàng có hóa đơn. Zalo %s.' % (len(P), PHONE_TXT),
                 path, SITE + '/assets/hero.jpg', ldb) + html_ + FOOT + thanh() + '</body>\n</html>\n'
