@@ -22,12 +22,14 @@
 <script>document.documentElement.className+=' js';</script>
 <link rel="preload" as="image" href="assets/hero-820.webp" media="(max-width:1040px)" type="image/webp">
 <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width:1041px)" type="image/webp">
-<link rel="preload" href="assets/fonts/opensans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roboto-vi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:'TG Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/lora.woff) format('woff')}
 @font-face{font-family:'TG Serif';font-style:italic;font-weight:400 600;font-display:swap;src:url(assets/fonts/lora-i.woff) format('woff')}
-@font-face{font-family:'TG Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/opensans.woff) format('woff')}
+@font-face{font-family:'TG Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/roboto.woff2) format('woff2')}
+@font-face{font-family:'TG Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/roboto-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 :root{--burg:#650D1D;--burg2:#4b0915;--burg3:#2b1015;--gold:#C6A36B;--gold2:#E3BD78;--gold3:#F5E2B8;--gl:#ead4b1;--paper:#FBF8F2;--cream:#F1E9DC;--sand:#efe3d0;--text:#292521;--muted:#5f5550;--line:#e6dccd;--shadow:0 24px 60px rgba(58,25,20,.10);--serif:'TG Serif',Georgia,'Times New Roman',serif;--sans:'TG Sans','Segoe UI',Roboto,Arial,sans-serif;--ivory:#F8F4EC;--gold-ink:#8a5f1c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -846,6 +848,41 @@ body.bar-hide .mbar{transform:translateY(calc(100% + 16px));opacity:0;pointer-ev
  #ve-chung-toi{padding:72px 0 36px}
  #bo-suu-tap{padding-top:48px}
 }
+
+/* ===== 26/12: gon dien thoai ===== */
+.pc-ct{display:none}
+@media (max-width:760px){
+ body{font-size:15px;line-height:1.6;padding-bottom:64px}
+ .topline{display:none}
+ .top-in{min-height:54px}.logo img{width:36px;height:34px}.nav{top:54px}
+ .top-actions .btn-sm{min-height:36px;padding:6px 14px;font-size:.84rem;box-shadow:none}
+ .menu-btn{width:40px;height:40px}.menu-btn span{top:19px}
+ .btn{min-height:44px;padding:9px 18px;font-size:.9rem;font-weight:600;box-shadow:none}
+ .eyebrow{font-size:.68rem;letter-spacing:.1em;margin-bottom:8px;gap:8px}.eyebrow:before{width:20px}
+ #h-hero{font-size:2rem;line-height:1.15}.lead,#bo-suu-tap .lead{font-size:.92rem;line-height:1.55;margin-top:10px}
+ .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0;padding-right:48px}.hero .cta .btn{padding:9px 8px}
+ .h2,#bo-suu-tap .h2{font-size:1.5rem;line-height:1.25}
+ .sr-row .chip{min-height:36px;padding:5px 10px;font-size:.8rem;font-weight:500}
+ .pc-sv{width:40px;height:40px;background:none;border:0;box-shadow:none;right:2px;top:2px}
+ .pc-sv svg{background:#fff;border-radius:50%;padding:5px;width:30px;height:30px}
+ .pc-b{padding:8px 10px 10px}.pc-code{font-size:.92rem}.pc-price{font-size:.95rem}
+ .pc-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+ .pc-2 button{display:block;min-height:36px;margin:0;padding:6px 2px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:600 .8rem/1.2 var(--sans)}
+ .pc-2 .pc-q{background:var(--burg);border-color:var(--burg);color:#fff}
+ .savebar,body.has-sel .savebar{left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));border-radius:0;padding:6px 12px}
+ .savebar .btn,.sb-z{min-height:40px;padding:6px 14px;font-size:.84rem;border-radius:10px}
+}
+.fab,.mbar{display:none}
+@media (max-width:760px){
+.fab{display:grid;gap:8px;position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:140;transition:transform .25s,opacity .25s}
+.fab a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 10px rgba(43,16,21,.25);color:#fff;font:700 .76rem/1 var(--sans)}
+.fab svg{width:22px;height:22px}.fb-g{background:#1b8a4b}.fb-m{background:#7a3cf0}.fb-z{background:#0068ff}
+body.bar-hide .fab{transform:translateX(64px);opacity:0;pointer-events:none}body.has-sel .fab{bottom:calc(124px + env(safe-area-inset-bottom))}
+.mbar,body.has-sel .mbar,body.bar-hide .mbar{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-radius:0;box-shadow:none;transform:none;opacity:1;pointer-events:auto}
+.mbar a,.mbar a:nth-child(2),.mbar a:last-child{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border-radius:0;color:var(--muted);font-size:.7rem;font-weight:500;line-height:1.2}
+.mbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.mbar a[aria-current]{color:var(--burg);font-weight:700}
+}
 </style>
 </head>
 <body>
@@ -896,8 +933,8 @@ body.bar-hide .mbar{transform:translateY(calc(100% + 16px));opacity:0;pointer-ev
       <h1 id="h-hero"><span class="sr-only">TOMI GIFT, quà tặng doanh nghiệp: </span>Quà Từ Tâm<span class="g">Tặng Xứng Tầm</span></h1>
       <p class="lead">Giải pháp quà tặng doanh nghiệp, từ những bộ quà được thiết kế theo yêu cầu đến các dự án cung ứng quy mô lớn. Xưởng tại Hà Nội, giao hàng toàn quốc.</p>
       <div class="cta">
-        <a class="btn btn-red arrow" href="#bo-suu-tap">Khám phá bộ sưu tập</a>
-        <a class="btn btn-line-r" href="#lien-he">Nhận báo giá</a>
+        <a class="btn btn-red" href="#bo-suu-tap">Xem mẫu quà</a>
+        <a class="btn btn-line-r" href="#lien-he">Báo giá</a>
       </div>
     </div>
   </div>
@@ -1176,7 +1213,7 @@ body.bar-hide .mbar{transform:translateY(calc(100% + 16px));opacity:0;pointer-ev
 </footer>
 
 <div class="savebar" id="savebar" hidden><button type="button" class="sb-view" data-open="saved"><span id="sb-n"></span><small>Xem, so sánh</small></button><button type="button" class="sb-z" id="sb-z" aria-label="Gửi danh sách mẫu đã chọn qua Zalo">Zalo</button><button type="button" class="btn btn-gold btn-sm" id="sb-q">Gửi báo giá</button></div>
-<nav class="mbar" aria-label="Liên hệ nhanh"><a href="tel:0938455222">Gọi</a><a href="https://zalo.me/0938455222" target="_blank" rel="noopener">Zalo</a><a href="#lien-he">Báo giá</a></nav>
+<div class="fab" aria-label="Liên hệ nhanh"><a href="tel:0938455222" aria-label="Gọi 0938 455 222" class="fb-g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a><a href="https://m.me/563750270314965" target="_blank" rel="noopener" aria-label="Nhắn Messenger cho TOMI GIFT" class="fb-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.400 2 2 6.100 2 11.500c0 2.900 1.200 5.400 3.300 7.100V22l3.100-1.700c1.100.3 2.300.5 3.600.5 5.600 0 10-4 10-9.300S17.600 2 12 2z"/><path fill="#7a3cf0" d="m6 14 5.200-5.400 2.700 2.600L18 8.700l-5 5.400-2.700-2.600z"/></svg></a><a href="https://zalo.me/0938455222" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho TOMI GIFT" class="fb-z">Zalo</a></div><nav class="mbar" aria-label="Menu nhanh"><a href="#trang-chu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Trang chủ</a><a href="#bo-suu-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S7 7 7 4.500 11 3 12 7c1-4 5-5 5-2.500S12 7 12 7"/></svg>Mẫu quà</a><a href="/mau/nguon-hang-qua-tet-si/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7zM7.500 8h.01"/></svg>Giá sỉ</a><a href="/cam-nang/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zm0 0v14"/></svg>Cẩm nang</a><a href="#lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Báo giá</a></nav><script src="/assets/bar.js" defer></script>
 
 <div class="md" id="md-p" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden><div class="md-box md-wide"><button type="button" class="md-x" aria-label="Đóng">×</button><div id="pd"></div></div></div>
 <div class="md" id="md-saved" role="dialog" aria-modal="true" aria-labelledby="sv-title" hidden><div class="md-box"><button type="button" class="md-x" aria-label="Đóng">×</button><h2 id="sv-title">Mẫu đã lưu</h2><p class="md-sub">Chọn 2 đến 3 mẫu để so sánh, hoặc gửi yêu cầu báo giá cho cả danh sách.</p><div id="sv"></div></div></div>
@@ -1329,7 +1366,7 @@ function card(p){var im=p.images[0]||{},sm=summ(p);
  return '<article class="pc"><button type="button" class="pc-img" data-detail="'+esc(p.id)+'" aria-label="Xem chi tiết mẫu '+esc(p.code)+'"><img src="'+esc(thumb(im.src))+'" alt="'+esc(im.alt||('Set quà '+p.code))+'" loading="lazy" decoding="async" width="600" height="600">'+badges(p)+(p.images.length>1&&!tagsOf(p).length?'<span class="pc-n">'+p.images.length+' ảnh</span>':'')+'</button>'+
  '<button type="button" class="pc-sv" data-save="'+esc(p.id)+'" aria-pressed="false" aria-label="Chọn mẫu '+esc(p.code)+' để báo giá">'+HEART+'</button>'+
  '<div class="pc-b" data-detail="'+esc(p.id)+'"><div class="pc-top"><h3 class="pc-code">'+(TOMI.mauPages?'<a href="/mau/'+esc(String(p.id).toLowerCase())+'/" data-detail="'+esc(p.id)+'">'+(QC[qc(p)]||'Set')+' '+esc(p.code)+'</a>':(QC[qc(p)]||'Set')+' '+esc(p.code))+(sm?' <span class="pc-mon">· '+esc(sm)+'</span>':'')+'</h3>'+dots(p)+'</div>'+price(p,'pc-price')+
- '<button type="button" class="pc-q" data-quote="'+esc(p.id)+'">Nhận báo giá số lượng lớn</button></div></article>'}
+ '<div class="pc-2"><button type="button" class="pc-ct" data-detail="'+esc(p.id)+'">Chi tiết</button><button type="button" class="pc-q" data-quote="'+esc(p.id)+'">Báo giá</button></div></div></article>'}
 var lastArr=[];
 function render(){var arr=vis().filter(match),sm=st.s==='nb'&&st.b!=='all'?'tang':st.s;if(sm==='nb')arr=noiBat(arr);else if(sm!=='ma')arr=arr.map(function(p,i){return [p,i]}).sort(function(x,y){var a=x[0].price,c=y[0].price;if(!a!==!c)return a?-1:1;return (sm==='tang'?a-c:c-a)||x[1]-y[1]}).map(function(x){return x[0]});$$('.sr-tools .chip[data-b],#sr-float .chip[data-b]').forEach(function(x){var k=x.getAttribute('data-b');x.setAttribute('aria-pressed',String(k===st.b&&(k!=='all'||(!st.h&&st.a==='all'))))});$$('.chip-kr').forEach(function(x){x.setAttribute('aria-pressed',String(st.a==='khong'))});$$('.chip-hop').forEach(function(x){x.setAttribute('aria-pressed',String(st.h===x.getAttribute('data-hop')))});['#f-loai2','#f-budget2'].forEach(function(q){var fa=$(q+' .chip[aria-pressed="true"]');$(q).scrollLeft=fa?fa.offsetLeft-16:0});var filtered=!!(st.h||st.q||st.b!=='all'||st.c!=='all'||st.a!=='all'),tb=false,show=(filtered||st.all||tb)?arr:arr.slice(0,LIM);lastArr=arr;
  grid.innerHTML=show.map(card).join('');empty.hidden=arr.length>0;var pb=$('#sr-pdf');if(pb){pb.hidden=!arr.length;pb.textContent='Tải bảng giá PDF ('+arr.length+' mẫu)'}
