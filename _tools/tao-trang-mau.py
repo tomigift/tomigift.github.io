@@ -159,8 +159,7 @@ def crumbs(items):
 GIA_JS = '<script src="/assets/gia.js" data-api="%s" defer></script>\n' % e(ENDPOINT)
 FOOT = GIA_JS + ('<footer class="ft"><div class="wrap"><p class="ft-s">Quà Từ Tâm – Tặng Xứng Tầm</p>'
         '<p>TOMI GIFT – Xưởng quà Tết doanh nghiệp tại Hà Nội · Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</p>'
-        '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="https://www.facebook.com/tomi.gift.vn/" target="_blank" rel="noopener">Fanpage</a>'
-        ' · <a href="https://zalo.me/g/0tsl0i9kawgqygqluzdv" target="_blank" rel="noopener">Nhóm Zalo giá sỉ</a></p>'
+        '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="https://www.facebook.com/tomi.gift.vn/" target="_blank" rel="noopener">Fanpage</a></p>'
         '<p><a href="/">Trang chủ TOMI GIFT</a> · <a href="/mau/">Mẫu quà Tết 2027</a> · <a href="/cam-nang/">Cẩm nang quà Tết</a></p></div></footer>\n'
         % (PHONE, PHONE_TXT))
 
@@ -279,7 +278,6 @@ TTL = {'hop-qua-tet': 'Mẫu hộp quà Tết 2027 – %d mẫu kèm giá sỉ |
        'qua-tet-khong-ruou': 'Hộp quà Tết, giỏ quà Tết không rượu – %d mẫu 2027 | TOMI GIFT',
        'qua-tet-co-ruou-vang': 'Hộp quà Tết rượu vang, giỏ quà Tết rượu vang – %d mẫu | TOMI GIFT',
        'qua-tet-mau-do': 'Hộp quà Tết màu đỏ, mẫu giỏ quà Tết màu đỏ – %d mẫu 2027 | TOMI GIFT'}
-ZGROUP = 'https://zalo.me/g/0tsl0i9kawgqygqluzdv'
 
 def landing(slug, h1, ttl, desc, intro, ps, extra='', after=''):
     path = '/mau/%s/' % slug
@@ -307,8 +305,8 @@ def si_page(slug):
              'Bộ sưu tập Tết 2027 có %d mẫu set quà, giá sỉ tham khảo từ %s đến %s mỗi set, chia theo 5 mức ngân sách để quý đối tác chọn hàng theo phân khúc khách của mình.') % (len(P), vnd(min(pr)), vnd(max(pr)))
     ban = [p for k in ('ban', 'hot') for p in P if NHAN.get(norm(p['code'])) == k][:8]
     dau = ('<div class="si"><div><b>Chính sách đại lý gửi riêng</b><p>Giá trên web là giá sỉ tham khảo, áp dụng từ 15–20 set, mỗi mã từ 5 set. Chính sách cho đại lý, cộng tác viên, nhà phân phối được gửi riêng qua Zalo.</p></div>'
-           '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Nhắn Zalo nhận chính sách</a><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Vào nhóm Zalo đại lý</a></div></div>'
-           '<section><h2>Mẫu bán chạy</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/">Xem toàn bộ %d mẫu</a></p></section>') % (ZALO, ZGROUP, ''.join(mini(p) for p in ban), len(P))
+           '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Nhắn Zalo nhận chính sách</a></div></div>'
+           '<section><h2>Mẫu bán chạy</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/">Xem toàn bộ %d mẫu</a></p></section>') % (ZALO, ''.join(mini(p) for p in ban), len(P))
     body = ('<section><h2>Vì sao nhập hàng từ xưởng</h2><ul class="bn">'
             '<li><b>Tối ưu chi phí nhập hàng</b>Nguồn quà Tết theo mùa lấy trực tiếp từ xưởng.</li>'
             '<li><b>Mẫu mã đa dạng để cạnh tranh</b>Nhiều phân khúc giá, nhiều màu hộp, có set có rượu và không rượu.</li>'
@@ -320,12 +318,12 @@ def si_page(slug):
             '<li>Kiểm tra thành phần, hình thức, quy cách và số lượng trước khi xuất hàng.</li>'
             '<li>Hỗ trợ xuất hóa đơn VAT; giao hàng toàn quốc.</li></ul></section>'
             '<section><h2>Chính sách theo từng nhóm đối tác</h2><dl class="fq">'
-            '<dt>Cộng tác viên, khách sỉ và đại lý</dt><dd>Chính sách nhập hàng và giá đại lý được gửi riêng khi quý đối tác liên hệ hoặc tham gia nhóm Zalo đại lý.</dd>'
+            '<dt>Cộng tác viên, khách sỉ và đại lý</dt><dd>Chính sách nhập hàng và giá đại lý được gửi riêng khi quý đối tác liên hệ qua Zalo hoặc hotline %s.</dd>'
             '<dt>Nhà phân phối</dt><dd>Chính sách riêng theo quy mô và doanh số hợp tác. Quý đối tác gửi nhu cầu qua form hoặc gọi hotline %s để trao đổi trực tiếp.</dd>'
-            '<dt>Nhận catalogue như thế nào?</dt><dd>Toàn bộ mẫu, thành phần và giá sỉ tham khảo có trên website. Đại lý nhận bảng giá đại lý qua nhóm Zalo.</dd></dl></section>'
-            '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Tham gia nhóm Zalo đại lý</a>'
+            '<dt>Nhận catalogue như thế nào?</dt><dd>Toàn bộ mẫu, thành phần và giá sỉ tham khảo có trên website. Chính sách đại lý được gửi riêng khi liên hệ.</dd></dl></section>'
+            '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Nhắn Zalo nhận chính sách</a>'
             '<a class="btn btn-zl" href="tel:%s">Gọi %s</a><a class="btn btn-ln" href="/#lien-he">Gửi nhu cầu</a></div>') % (
-            segs, len(P), PHONE_TXT, ZGROUP, PHONE, PHONE_TXT)
+            segs, len(P), PHONE_TXT, PHONE_TXT, ZALO, PHONE, PHONE_TXT)
     path = '/mau/%s/' % slug; h1 = 'Quà Tết giá sỉ 2027'
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (h1, path)])
     other = ''.join('<a href="/mau/%s/">%s</a>' % (t[0], t[1]) for t in TOPIC if t[0] != slug)

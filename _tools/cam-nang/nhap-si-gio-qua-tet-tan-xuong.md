@@ -26,7 +26,7 @@ Lấy tại xưởng thì hỏi được trực tiếp mã nào đang có, mã n
 
 | Điều kiện | Chính sách |
 | Đơn đầu của đại lý, khách sỉ | Tối thiểu 20 set, từ 5 set mỗi mã |
-| Giá | Giá sỉ công khai trên web; giá đại lý gửi riêng trong nhóm Zalo |
+| Giá | Giá sỉ công khai trên web; chính sách đại lý gửi riêng khi liên hệ |
 | VAT, vận chuyển | Chưa nằm trong giá; có hỗ trợ xuất hoá đơn VAT |
 | Biến động giá | Một số mã có thể tăng 2 đến 5% lúc cao điểm, nên xác nhận lại khi chốt |
 | Mẫu mã | {{so tong}} mẫu, gồm {{so gio-qua-tet}} mẫu giỏ và {{so hop-qua-tet}} mẫu hộp |
@@ -53,4 +53,4 @@ Quý đối tác ở xa gửi mã, số lượng và địa chỉ nhận qua Zal
 
 ## Bắt đầu từ đâu?
 
-Xem [giỏ quà Tết, hộp quà Tết giá sỉ](/mau/nguon-hang-qua-tet-si/), vào [nhóm Zalo đại lý](https://zalo.me/g/0tsl0i9kawgqygqluzdv) hoặc gọi 0938 455 222. Người mới bán lần đầu nên đọc thêm bài [kinh doanh giỏ quà Tết cho người mới](/cam-nang/kinh-doanh-gio-qua-tet-cho-nguoi-moi/).
+Xem [giỏ quà Tết, hộp quà Tết giá sỉ](/mau/nguon-hang-qua-tet-si/), nhắn Zalo hoặc gọi 0938 455 222. Người mới bán lần đầu nên đọc thêm bài [kinh doanh giỏ quà Tết cho người mới](/cam-nang/kinh-doanh-gio-qua-tet-cho-nguoi-moi/).

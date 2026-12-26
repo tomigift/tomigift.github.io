@@ -23,7 +23,7 @@ Với đại lý và khách sỉ của TOMI GIFT, đơn đầu tối thiểu 20 
 | {{ma 2746}} | Giỏ nhiều món, trưng cho đẹp quầy | 5 set | {{gia 2746*5}} |
 | **Cộng** | | **20 set** | {{gia 2706d*5+2767d*5+2758*5+2746*5}} |
 
-Bảng này tính theo giá sỉ công khai trên web, chưa gồm vận chuyển. Giá đại lý được gửi riêng trong nhóm Zalo.
+Bảng này tính theo giá sỉ công khai trên web, chưa gồm vận chuyển. Chính sách đại lý được gửi riêng khi liên hệ.
 
 {{mau 2706d 2767d 2758 2746}}
 
@@ -66,4 +66,4 @@ Trước khi dùng, kiểm tra lại thành phần và kích thước đúng v�
 
 ## Nhập hàng ở TOMI GIFT
 
-Xem [giỏ quà Tết, hộp quà Tết giá sỉ](/mau/nguon-hang-qua-tet-si/) rồi vào [nhóm Zalo đại lý](https://zalo.me/g/0tsl0i9kawgqygqluzdv) để nhận mẫu mới và bảng giá đại lý. Cần tư vấn mã cho đơn đầu thì nhắn 0938 455 222. Các bước nhập hàng nằm ở bài [nhập sỉ giỏ quà Tết](/cam-nang/nhap-si-gio-qua-tet-tan-xuong/).
+Xem [giỏ quà Tết, hộp quà Tết giá sỉ](/mau/nguon-hang-qua-tet-si/) rồi nhắn Zalo 0938 455 222 để nhận chính sách đại lý và tư vấn mã cho đơn đầu. Các bước nhập hàng nằm ở bài [nhập sỉ giỏ quà Tết](/cam-nang/nhap-si-gio-qua-tet-tan-xuong/).

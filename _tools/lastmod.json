@@ -1,666 +1,666 @@
 {
 "/": {
 "d": "2026-12-26",
-"h": "3a391cd0e8c21e3c1ab85e7ecc548c9bfdb2dfe3"
+"h": "7b9ce104709ddbb373089b1e1cc78f668f9a3bab"
 },
 "/cam-nang/": {
 "d": "2026-12-26",
-"h": "d2a71517e9ed4f5b54fd2545b0a4531f01fad4c4"
+"h": "81dcc025177e498dff24ae6ce88240c446f16017"
 },
 "/cam-nang/cach-goi-gio-qua-tet/": {
 "d": "2026-12-26",
-"h": "792c05d8ff051842104615ce7691d13336bf6be0"
+"h": "b496b28b7c1392759afa1de41398f74ecd40c0a4"
 },
 "/cam-nang/dat-qua-tet-doanh-nghiep-in-logo-vat/": {
 "d": "2026-12-26",
-"h": "d82b813b59ddbb796d685274a986e89e84548c3a"
+"h": "e6eeb949fe036ccb91426e57b73565f0f54f56d5"
 },
 "/cam-nang/hop-qua-tet-gom-nhung-gi/": {
 "d": "2026-12-26",
-"h": "dcc6c17f42f909d9fbc34ac37722fab17179c496"
+"h": "74750f10fa03995e422d49d228bc2d8fcfb8a5b4"
 },
 "/cam-nang/kinh-doanh-gio-qua-tet-cho-nguoi-moi/": {
 "d": "2026-12-26",
-"h": "2eae026fcf3eb3559feecf6ef5d8fd315d2358e2"
+"h": "0356111cb87817eb3f1f57f74c716bc8ee2b62fe"
 },
 "/cam-nang/lich-dat-qua-tet-2027/": {
 "d": "2026-12-26",
-"h": "17344557915c581ec25132d5bbb70857689db01f"
+"h": "e559afb9483197c4dba49d0b76e682620de5c828"
 },
 "/cam-nang/loi-chuc-tet-khach-hang-doi-tac/": {
 "d": "2026-12-26",
-"h": "d170ccb8ab7130955cdfdd503fba295df238d0f4"
+"h": "d8fd356520c4360a91e65b8d795e204fe84f8952"
 },
 "/cam-nang/mua-gio-qua-tet-o-dau-ha-noi/": {
 "d": "2026-12-26",
-"h": "f7e151820c44c774714e1160ba610e56b1ad0748"
+"h": "b459d10ed60ce5dbcbef255282d683b92c2fed63"
 },
 "/cam-nang/nen-chon-gio-hay-hop-qua-tet/": {
 "d": "2026-12-26",
-"h": "86d2cb2e1c6214fd92806142b5cfe7f8e2665596"
+"h": "388964fdba22ab255c8aa7f21f25d189118dfd5d"
 },
 "/cam-nang/nhap-si-gio-qua-tet-tan-xuong/": {
 "d": "2026-12-26",
-"h": "0fed95140eb63d789cf8fa5a9177b68c2d47abbe"
+"h": "0d4e9513063ed61650325fd90832bac516163426"
 },
 "/cam-nang/qua-tet-cong-doan-2027/": {
 "d": "2026-12-26",
-"h": "e3f7d0eb2f5e18bcc8d11fe0ac51bc88b7d95387"
+"h": "90c34109f3860bf8c9c7cb21bf326335ef967d81"
 },
 "/cam-nang/qua-tet-doanh-nghiep-theo-ngan-sach/": {
 "d": "2026-12-26",
-"h": "24a2247c96fa0a8d16c8cebdb81006542487d8cf"
+"h": "4f029ddac4952f0bef23b1876cf284313ffcb68b"
 },
 "/cam-nang/qua-tet-khach-hang-vip-doi-tac/": {
 "d": "2026-12-26",
-"h": "616f61c329bd1eb6de6c80257cf9b69f95a1af0d"
+"h": "57b61a151635022733880b82b78aab75a19b4cf3"
 },
 "/cam-nang/qua-tet-khong-ruou-tang-ai/": {
 "d": "2026-12-26",
-"h": "3de6458dc5961f54d9889361fbe1a5972b780556"
+"h": "eb6fa14444b6cdea3375bae33ab89e8ef8745561"
 },
 "/cam-nang/qua-tet-nhan-vien-nen-tang-gi/": {
 "d": "2026-12-26",
-"h": "d41d3f4296c266050d35c36f09cdc3811b4fce42"
+"h": "57129e8b3134c402b46709938e17d8da197f9a7b"
 },
 "/mau/": {
 "d": "2026-12-26",
-"h": "3e997d4a1e265368628d165289604d0dbb93fcab"
+"h": "3cc29996685ec5a7ca261266394b348e97054490"
 },
 "/mau/2701d/": {
 "d": "2026-12-26",
-"h": "f8f286e3060b271e94e1f18b66b4223c59f2ab08"
+"h": "48714af8b7e10ead8cd6fa86d86596c5ce1fcba9"
 },
 "/mau/2701t/": {
 "d": "2026-12-26",
-"h": "73386bd4059206300e26e5cc57f7caf3815d150d"
+"h": "bd0abdf35fb62b69a58c7a163f5fbaff65c2a9df"
 },
 "/mau/2701v/": {
 "d": "2026-12-26",
-"h": "f2afa56ac0343d53dec9240528b577037b37842f"
+"h": "b556f0b831df83560fb2ed57ef9a2fa2ee9904d5"
 },
 "/mau/2702d/": {
 "d": "2026-12-26",
-"h": "5a51c8d8252de9f8d443120805505e8e0d4e8c40"
+"h": "94e093033692be47a0d7dd18496446918cc087d3"
 },
 "/mau/2702v/": {
 "d": "2026-12-26",
-"h": "783b6c79831bc6997916389a78a6d0865f93592f"
+"h": "defde8004ebcf922ed102eda00d275075c33b9c7"
 },
 "/mau/2702xd/": {
 "d": "2026-12-26",
-"h": "15777b4dee2e12cf26d33668d62cb37c1cb079f1"
+"h": "05c5edb9f7f6c0bfa0b2314afdc27532e98a9fcb"
 },
 "/mau/2702xl/": {
 "d": "2026-12-26",
-"h": "987d7093f695c1d852dccef2145ea3d8d25c83bc"
+"h": "f85f62c1b1f1dea164c6555b77606a97e8ea4e20"
 },
 "/mau/2703d/": {
 "d": "2026-12-26",
-"h": "a4075e49e7d61c6215d040910efe1ade79079627"
+"h": "3f995321f687e92f8bdb3be4743504f879e59d6a"
 },
 "/mau/2703t/": {
 "d": "2026-12-26",
-"h": "2e71477d6db773609929335b6b7c6f9e2f307200"
+"h": "0826bcad4c9d6e9a17d6c2a316f01773b8b90098"
 },
 "/mau/2703v/": {
 "d": "2026-12-26",
-"h": "f406ee0582a0aea79677304161f655d827250676"
+"h": "9798577d61fd1e9cf38edfe4da4897eb3e33cc53"
 },
 "/mau/2703x/": {
 "d": "2026-12-26",
-"h": "1f45882847251e994401348d0e0feb3c30c5a9f8"
+"h": "50205a39056c528d41b65dc73f76f5b935026775"
 },
 "/mau/2704d/": {
 "d": "2026-12-26",
-"h": "b1e5445ffad2caa13b6117df031a67d0c97619ea"
+"h": "73ae33e5d53816508ff607bf0af73f8dea66c305"
 },
 "/mau/2704v/": {
 "d": "2026-12-26",
-"h": "db050cd511e791d5cd6bcf1b4c48726e46cf311a"
+"h": "e8887870fd00a00c4e92900d51c040a7c0116aa9"
 },
 "/mau/2705d/": {
 "d": "2026-12-26",
-"h": "c4d59d08800d5da81996ec3231c1e607c0b7d7dc"
+"h": "537b510321c2580a93c9ec12008c02c5cc107882"
 },
 "/mau/2705v/": {
 "d": "2026-12-26",
-"h": "b17b61248a887861829cb597106bc4e6b1070a3f"
+"h": "5aa8937526d58c9f9d8bad004e06fcd7acdf10ae"
 },
 "/mau/2705xd/": {
 "d": "2026-12-26",
-"h": "6ce5f550d848768c661ee845ce80dde403f1b42d"
+"h": "0ca42e4557ab68737a3ece0f631ff03920d66387"
 },
 "/mau/2705xl/": {
 "d": "2026-12-26",
-"h": "c606b2df79c06185354548e7fc3b8bbc3614eee5"
+"h": "e6d02b01a0f74deed017f04165a9c7fb7229183c"
 },
 "/mau/2706d/": {
 "d": "2026-12-26",
-"h": "a434b719ea098c0c2b8217b873310bb02c2cf734"
+"h": "6a2562c547bcc91678de60e5774d4eca1af1d410"
 },
 "/mau/2706t/": {
 "d": "2026-12-26",
-"h": "40f49799a319f39308b6da53920cf1b70b7a0471"
+"h": "4e47ed72f71fec1ac33b3d09155f7acd0338de18"
 },
 "/mau/2706v/": {
 "d": "2026-12-26",
-"h": "7dfde1f2202081638ea89da5a2de44ae47437ba4"
+"h": "521fa12b4b984d3b909963ec8800bbe07d690511"
 },
 "/mau/2707t/": {
 "d": "2026-12-26",
-"h": "db6b2df013449e16cdaaffd9a8a3461e9f56b365"
+"h": "4be6a5a76f3b5df4da56dfa1d30a24b73a9f566d"
 },
 "/mau/2708d/": {
 "d": "2026-12-26",
-"h": "aa1cf1c99d0721f48e89a747dc2ed4e4e36a05d9"
+"h": "bb583dfcd6ce8cc59ac068d457cf29b95df01821"
 },
 "/mau/2708v/": {
 "d": "2026-12-26",
-"h": "07d95338bd1a1eb86540ef26f9d0d34d2dec04e3"
+"h": "b2f4ec0caf7abbe745adf94e03f61b36aa6582b2"
 },
 "/mau/2708xd/": {
 "d": "2026-12-26",
-"h": "36a78bb241aececdd7debc7fd181b1286b9c477d"
+"h": "081b58d42a4996417c612543502fe5a8de61a4a2"
 },
 "/mau/2709d/": {
 "d": "2026-12-26",
-"h": "8710a8ea207fe5224ed71ea4743d8b6c776d18da"
+"h": "714eba7faec4dd9f34afc3b6026a085ccbdac639"
 },
 "/mau/2709t/": {
 "d": "2026-12-26",
-"h": "b9c6b20dcd1c580222dd481dcec5931cb8c97a43"
+"h": "8edc9b7a405a8deda477fa56e3de85917653bb9a"
 },
 "/mau/2709v/": {
 "d": "2026-12-26",
-"h": "5b19e5e478a50a58c0717a5dae8087c1f5db8dae"
+"h": "bb59bb7abe3a073bb938daeb199230049aff6248"
 },
 "/mau/2709xd/": {
 "d": "2026-12-26",
-"h": "8f1b8248f13a81a4aceda3458eaa245e3334aac7"
+"h": "55fdebefc503f9fa01960c6429f143a63055e282"
 },
 "/mau/2710d/": {
 "d": "2026-12-26",
-"h": "797c9c6d120da76aeb57575505192cd92999c6da"
+"h": "a3cce2bc5fbf34acc27fab815a89758088348cf2"
 },
 "/mau/2710v/": {
 "d": "2026-12-26",
-"h": "260d5886b122139076029e6ce9c99ee4f2ba2307"
+"h": "affbb4f022495f361f17dcbc6a101afc9e31e2c6"
 },
 "/mau/2710xd/": {
 "d": "2026-12-26",
-"h": "4b4aa36ce2a3f27bf94a79d7c522fc4bdd26f239"
+"h": "49f88ab33f76f8ee9542a4d2c3cb24a64da6b426"
 },
 "/mau/2711d/": {
 "d": "2026-12-26",
-"h": "849ad010dc747932266d49a1fb5e63d0c3f1f452"
+"h": "bc81b3d53003dc3e7d6447ac4f7bac5581cee374"
 },
 "/mau/2711v/": {
 "d": "2026-12-26",
-"h": "e4fd28d7f88ac1df35b2db82965636dc7805e6f4"
+"h": "e91d186d65f447ae5d05d17cdeda21f71cc9fdde"
 },
 "/mau/2711xd/": {
 "d": "2026-12-26",
-"h": "4a4b180513c94a7bada5732e5f204cc516cd317b"
+"h": "72a9c24440ff07c4a7d92e50d17a79d8b6d130c4"
 },
 "/mau/2712d/": {
 "d": "2026-12-26",
-"h": "b40e63c12622571d28abe309dca00f6c34f5b5d1"
+"h": "1cfe670a405396d3f18802f111cd46c7be2e0dac"
 },
 "/mau/2712t/": {
 "d": "2026-12-26",
-"h": "48602c46cea43cec4be0f16bbf70cd30007fea86"
+"h": "7d41243e42a01c8ffc2c5bd14c160b4e92b89f02"
 },
 "/mau/2712v/": {
 "d": "2026-12-26",
-"h": "b83bc2233feedce18fbb37dfcca1260ae65323da"
+"h": "c2d2a2c93580749b6927f19c8d55d7d7b85d8680"
 },
 "/mau/2712xd/": {
 "d": "2026-12-26",
-"h": "c6699bdf037325d5354fc3a9ef131b2e5a4e4031"
+"h": "06cf294afb94fe779d3de269db35bc1d29a3e3e7"
 },
 "/mau/2713d/": {
 "d": "2026-12-26",
-"h": "3bec577e5ea4fbc601d4fd1d47c2117a11460da2"
+"h": "9df3cfa5399f577711c4d9df713dc28995aba9e3"
 },
 "/mau/2713v/": {
 "d": "2026-12-26",
-"h": "f371c590d72e7992f45b6b9aedbe992b2aac0321"
+"h": "db971549faa1c85748acf197a81ed86f31f292dd"
 },
 "/mau/2713xd/": {
 "d": "2026-12-26",
-"h": "ae2b1c8fdce40ffae306011aae20610a125bf8d4"
+"h": "16a44c0c87ce9dcfd6e11aba58e880521a514e5d"
 },
 "/mau/2713xl/": {
 "d": "2026-12-26",
-"h": "b2697ca9f579c0e6aed1742433d46b7e9aed15bc"
+"h": "79aaff34636da4cb93697cb7f64e2cfcaef5da8f"
 },
 "/mau/2714d/": {
 "d": "2026-12-26",
-"h": "39a992810a21ac073160deed4bda71ebf52ef23c"
+"h": "ac53fd20a088a0bf76faa85521b59bf30485eb47"
 },
 "/mau/2714t/": {
 "d": "2026-12-26",
-"h": "45241b42fc6013572ca028f9695ab09fd8de55ba"
+"h": "35d5ba41398f3929bff29bda1737e15c931d82a6"
 },
 "/mau/2714v/": {
 "d": "2026-12-26",
-"h": "d275de0a7722532b55257a9ece99fd403ac03ea8"
+"h": "67db4682e4550542b63f151ad352d863dc20822b"
 },
 "/mau/2714xd/": {
 "d": "2026-12-26",
-"h": "c8429bacdba302b166aaa07f68f1b5869f460b91"
+"h": "e6d6eedc1aec7875cd5da3844cab42f54bdf07eb"
 },
 "/mau/2714xl/": {
 "d": "2026-12-26",
-"h": "e289a1969f59a522d60f0a47c600c0f66b117c8e"
+"h": "80503606f6842613c1a3e43c95a0462abacf4e2f"
 },
 "/mau/2715d/": {
 "d": "2026-12-26",
-"h": "5374bb7bf8e6dfc86905c6c8a965af3754d0bbfa"
+"h": "559eb24976e440da234b606bced41c43e8accfa5"
 },
 "/mau/2715v/": {
 "d": "2026-12-26",
-"h": "50f955f13458b1128eb1dbe44cf570f67cfce2d5"
+"h": "b089ef7d999a704870f608ad631dfc5cfe37c630"
 },
 "/mau/2716d/": {
 "d": "2026-12-26",
-"h": "66e488eebc035e180e5969a6d69fc84753a820fb"
+"h": "b7683355df95ae5980ec49aa78d2fcbeb4ffb4e3"
 },
 "/mau/2716v/": {
 "d": "2026-12-26",
-"h": "56445b41404dec4aa14c631418409f4ddf0f1d10"
+"h": "f19032b9570de550d22ba1206b56300989828c3f"
 },
 "/mau/2716xd/": {
 "d": "2026-12-26",
-"h": "9f808d613bc6d1c30a89abdc31893d5bf2b42e16"
+"h": "46e7d6c43da08a4df3c58be6461c225d9af8614f"
 },
 "/mau/2717d/": {
 "d": "2026-12-26",
-"h": "43e202ba4745a99b187a46a7d237aafa7c3f4e1f"
+"h": "bab94bce374fd8cd0c48bde1e0a23834cc71ecd1"
 },
 "/mau/2718d/": {
 "d": "2026-12-26",
-"h": "ddd8fd54b2a2bef52a8a24adca0e0d52ea66f201"
+"h": "ac07b58785fb86965acc95f645a195c07a010ec8"
 },
 "/mau/2720d/": {
 "d": "2026-12-26",
-"h": "31de708aa0048c98244b4323b3c1d3f871e90603"
+"h": "f67551590628b184316a1d52c28b1a78a4671d57"
 },
 "/mau/2720t/": {
 "d": "2026-12-26",
-"h": "cca471323c7771fdb87a7395cb0a6e72bcabd175"
+"h": "a1868ea62aede963600d06bffd8e1c52935ed40b"
 },
 "/mau/2720v/": {
 "d": "2026-12-26",
-"h": "030c6de5422394b86517053750c6b5db360c2af7"
+"h": "3dae6471b4820b0a574d6fbaad7840e68ff1c3cf"
 },
 "/mau/2720xd/": {
 "d": "2026-12-26",
-"h": "44c34ecfd152a36930a93be073a7c1849697f274"
+"h": "a9fa87ee5a6abd2a47c01206ee0f5ad9e3448136"
 },
 "/mau/2721/": {
 "d": "2026-12-26",
-"h": "9a46db8df5f8cad7fca9b34e8d01fb72dcf9981a"
+"h": "fcc7e625ca4e0d7caed3e59f38e7fd3176e0a016"
 },
 "/mau/2722d/": {
 "d": "2026-12-26",
-"h": "69e6b7ee187399e7ac139b6be3c5a5eec4237dad"
+"h": "213af1648d3b6c9931c9f6e47f5cd5b278d69a3c"
 },
 "/mau/2722v/": {
 "d": "2026-12-26",
-"h": "e35be36616b78958949ea8dfbfbf031e2534c40f"
+"h": "8375b99b1452bfcc4fe2ba03c192bb09b5b8ed7f"
 },
 "/mau/2722xd/": {
 "d": "2026-12-26",
-"h": "78e7ee3b2e6e8fa9b12b5aedb34b50799e62763a"
+"h": "0618e6639eba5cc2dea522e8c6a40454d92a55d5"
 },
 "/mau/2723d/": {
 "d": "2026-12-26",
-"h": "4d4a1fccdd5bab9dbea15882f944b8a141168002"
+"h": "7242c297aac0f4a4d755a37911dede3be6bc0d85"
 },
 "/mau/2723v/": {
 "d": "2026-12-26",
-"h": "3d02ba4e0c364557a3e1d8b2711ff23ed56c359b"
+"h": "3e4c0376e1f8b8763ce113dcf7dd269a08bf3bd2"
 },
 "/mau/2723xd/": {
 "d": "2026-12-26",
-"h": "6830a70cfb51f40f679ac526965aeec7a906d367"
+"h": "7790a3e53417e530ad25a2917482285e48e410f8"
 },
 "/mau/2724d/": {
 "d": "2026-12-26",
-"h": "fc94893db4015675296b1e8e829c28366fed8f47"
+"h": "81eae86137c51edec4d01cf1f1af4cd6bb8d2719"
 },
 "/mau/2724v/": {
 "d": "2026-12-26",
-"h": "67e93e9b5417c9c554e6a26ced5ccd72da609546"
+"h": "068a224345fc7a11f220a51578e19e2eb306e2d0"
 },
 "/mau/2724xd/": {
 "d": "2026-12-26",
-"h": "8b20b0f976dd0ea04a0d0478148647fc137e467d"
+"h": "b6fbbcfdf718906b010370f5ae1556ccb298bb49"
 },
 "/mau/2725d/": {
 "d": "2026-12-26",
-"h": "5f9195dcc10af3e36941371c75979ecbd23613ee"
+"h": "fcbcd37e1c4e9948128745b61805e1276f1843a6"
 },
 "/mau/2725v/": {
 "d": "2026-12-26",
-"h": "4fca7d4198a28ded7d9c424d54cb587b872e0980"
+"h": "ccbcb6d8ec6d9c2f11bdf087ec32272b6a1292c4"
 },
 "/mau/2725xd/": {
 "d": "2026-12-26",
-"h": "6b66a6bc27ef9f1dd7ea4d084d4959678f8faed7"
+"h": "fe13a8115b27c3ad22ac00073def3a8c2c39952d"
 },
 "/mau/2726d/": {
 "d": "2026-12-26",
-"h": "86adf68a08dd191c6c52245f73961f0fe49c2b76"
+"h": "c6ce13ae620a3c93dd65d4a6669a78317abe0da0"
 },
 "/mau/2726t/": {
 "d": "2026-12-26",
-"h": "78f832a76f9092f8d252cda5d25ac18c92f6267c"
+"h": "fed861212d0c9f31d878db9346a916a0e9383cb3"
 },
 "/mau/2726v/": {
 "d": "2026-12-26",
-"h": "958e321d3b463529014ac369cc8231868128c16a"
+"h": "be6437ef841d7a65636a1c0f6693619894460b4c"
 },
 "/mau/2726xd/": {
 "d": "2026-12-26",
-"h": "7c20a7c6d9d5617ba82b4f956967221cf5e0bef6"
+"h": "f897b4a64a1af4220ead86a3dd7883391b0e44a4"
 },
 "/mau/2727d/": {
 "d": "2026-12-26",
-"h": "264087f62d3bd55fdeabcde96ab6b3dff2e8adf1"
+"h": "2b1d2831c9a0d31fe7ab0b4130375e329f18e4ed"
 },
 "/mau/2727t/": {
 "d": "2026-12-26",
-"h": "c36af693e3afd5cfcdf9ea062d7ce019e053cf51"
+"h": "a9b94629acf4b155a7454f917778a0ad917c312c"
 },
 "/mau/2727xd/": {
 "d": "2026-12-26",
-"h": "8f4b4563e22ac4b2876b9d6512feb953bd4f5927"
+"h": "ed8a9149c10f790e24ccfed16552e054ec0553a7"
 },
 "/mau/2727xl/": {
 "d": "2026-12-26",
-"h": "52ad1089ab5ae689d06bf11b71d05fa571412121"
+"h": "f52686e159695d45df26e0b351bd2365dcbf7878"
 },
 "/mau/2728/": {
 "d": "2026-12-26",
-"h": "64e5f1d19b77edba88a2fbac3cd1f52c3d31a736"
+"h": "4a1e088b0aadac7ba6436082580793b4216e7150"
 },
 "/mau/2729/": {
 "d": "2026-12-26",
-"h": "0ac9c921cf8369d6abe8ebff222f07bdf5920af8"
+"h": "e24915d58338ccb44b54511c8a85c53fb152dd3d"
 },
 "/mau/2730/": {
 "d": "2026-12-26",
-"h": "831add3635ea2ee8e392bb715394f4929fd99c04"
+"h": "78875cabb06cd625c2c93bd48cc0273b21b659f8"
 },
 "/mau/2731/": {
 "d": "2026-12-26",
-"h": "aa913921e521c0ceeee951bea5ad9d7dee846632"
+"h": "659f86e8c3b004ae413577cc157d58d5d0ffa2e4"
 },
 "/mau/2732/": {
 "d": "2026-12-26",
-"h": "5c6fbef0b58d62c192bfbc4754f2e051ee2304bd"
+"h": "b23c5bf9818ba7f5d5fddf6cbdbb96c932e4fe75"
 },
 "/mau/2733/": {
 "d": "2026-12-26",
-"h": "2221da6f5d3335cac539dc15b05b8800cdd9efcb"
+"h": "a65c793f4a8e393468e4a7ca242f86f2bb4b80e7"
 },
 "/mau/2734/": {
 "d": "2026-12-26",
-"h": "9429796befe65fc62124dceafad6869e21203612"
+"h": "8b7e0ab78a1085936271ead5ba6ce6555c20ba43"
 },
 "/mau/2735/": {
 "d": "2026-12-26",
-"h": "898f05ad6178af852454e450dda0e9099df7fcf2"
+"h": "8c3d74e406f42dcbb29015a09689a355a20e4722"
 },
 "/mau/2736/": {
 "d": "2026-12-26",
-"h": "054741395695b36ea55103a7bfc7deed72de35b4"
+"h": "32c171d1fc60c2d371dcc474fdae774be6ff17ae"
 },
 "/mau/2737/": {
 "d": "2026-12-26",
-"h": "fc5fe94a0a70288e0b19a2e78ed4c669ebc0fbbb"
+"h": "18ffea8329a959db801096449714c89efe8ab273"
 },
 "/mau/2738/": {
 "d": "2026-12-26",
-"h": "4503af644c95ee930ec92dbc81211dbd6602fac3"
+"h": "828db873ee741dd6271f39a7130f18ccbde4172d"
 },
 "/mau/2739/": {
 "d": "2026-12-26",
-"h": "02b734c1d3db8676925afb5e098bc49e77f631e2"
+"h": "86805a4cb9a56957b64a502d87b346d21b08be16"
 },
 "/mau/2741/": {
 "d": "2026-12-26",
-"h": "72d04b6c4bb7d1e5f9d41b9b01e939386901c053"
+"h": "900d6566b4c0b99b41ab75034b03897e9a52f451"
 },
 "/mau/2742/": {
 "d": "2026-12-26",
-"h": "f3be5f1e3ab9fc8399783633f7bc67a80bc958a6"
+"h": "d9dc0c50a85b97f424929e212ad6bf730f12120c"
 },
 "/mau/2745d/": {
 "d": "2026-12-26",
-"h": "490cde0f627c78282a1ced26c1e356a86da83d1a"
+"h": "1972dcb612251a2f8f0df8d564f2ecd190b7a3bb"
 },
 "/mau/2745v/": {
 "d": "2026-12-26",
-"h": "ac191d79c26a6ba6c962753d8fa9d30e19c80b6a"
+"h": "84fe7e890a60aaf292ac4fb6c3428ec0c9d41158"
 },
 "/mau/2745xd/": {
 "d": "2026-12-26",
-"h": "eb3eada444ef4f44462ab619da9c890e3a7487de"
+"h": "54bdb38693b40de1ed936409061c98e432055bf1"
 },
 "/mau/2746/": {
 "d": "2026-12-26",
-"h": "9c60d9bac13c58ffb561633002d5e46c472eeb30"
+"h": "38a12dfae12a6ca10674190ce59da29e374e6e06"
 },
 "/mau/2747d/": {
 "d": "2026-12-26",
-"h": "4d36c1ac900d3453ec8bedd0c04e362a532d2504"
+"h": "dc36a7bdf6c94bd69d6cc559e229dfc99c216fd0"
 },
 "/mau/2747v/": {
 "d": "2026-12-26",
-"h": "2af4193a30ee4247a5920c318572982d654aba50"
+"h": "d55bc1f691b527bef59dd61c477194de58a6601f"
 },
 "/mau/2747xd/": {
 "d": "2026-12-26",
-"h": "34dea2e6d7d33c4f90fe8072374517300fd21031"
+"h": "8103a99a7d79f56f4b3e53752e1c3f43ddd0161c"
 },
 "/mau/2748/": {
 "d": "2026-12-26",
-"h": "9c49780e2db51d4892717dff69992d8b82a6e665"
+"h": "523b0797c51bc01b118752c38a657e0a00e66bc9"
 },
 "/mau/2749/": {
 "d": "2026-12-26",
-"h": "2d5d6b44c4f7bab51276235dca21d391dbd284e8"
+"h": "594250286db3047ba6d655c766ed088faa685170"
 },
 "/mau/2750d/": {
 "d": "2026-12-26",
-"h": "da1410bf5f0668ee2f0a917bbee7da27d12468d6"
+"h": "70c192677739e2fb9cc5d840a62f8c66e293296c"
 },
 "/mau/2750v/": {
 "d": "2026-12-26",
-"h": "d79da0e943cf2604a63102d4cb21a1380756ddf4"
+"h": "29095e92aaca0a78dcf6c579066cdbc05d2123f7"
 },
 "/mau/2750xd/": {
 "d": "2026-12-26",
-"h": "2ba303077b7d9cd3f546e80d48c20ef953ffaa1b"
+"h": "f988ea764a0c2fd204640c50c311cf541a6d76ee"
 },
 "/mau/2751/": {
 "d": "2026-12-26",
-"h": "95f7981a1a35d78d47f97c70119fe12bcf3d49fc"
+"h": "f960ee573acbe156a9c0451648c898eadf7cd9f5"
 },
 "/mau/2752/": {
 "d": "2026-12-26",
-"h": "70a398fdb617fd4006edce9dc7e902374bc52feb"
+"h": "0204f75f9a11e24a69a564c7918af486c8291a82"
 },
 "/mau/2753/": {
 "d": "2026-12-26",
-"h": "7422d561293cd601eab3bbd9cd797925ccbf761e"
+"h": "7de58476fb276e683d75fd373f4bedcf2b9a587a"
 },
 "/mau/2754/": {
 "d": "2026-12-26",
-"h": "30159213b09d14d311238f523acadbb3b4f70537"
+"h": "ec45059e15eb38225d3e3d0a9ccb826b2fca2fab"
 },
 "/mau/2755/": {
 "d": "2026-12-26",
-"h": "13f7e7f45d4b7a77344e3e070f83a02a7248a107"
+"h": "3f405019c6f73ec726ec1f77cfb3f9054eb6b3dc"
 },
 "/mau/2756d/": {
 "d": "2026-12-26",
-"h": "ca3caa320565c9c285d7671e1728d088e51425cb"
+"h": "fa36476e722ddd2d3c0fd9bd0acceab5a87202dc"
 },
 "/mau/2757xd/": {
 "d": "2026-12-26",
-"h": "b7da7a6cd3b165eafed7789872d5547dc71223d8"
+"h": "fe9bd28d3cee8c1b4c5d903824a516553e790f1a"
 },
 "/mau/2758/": {
 "d": "2026-12-26",
-"h": "94ae2eddcc4c49f6a6e60b79e3934fbd05066d3f"
+"h": "2dfd6c011ee7a71155c78d90626edea144d1f7d6"
 },
 "/mau/2759/": {
 "d": "2026-12-26",
-"h": "41864761d34bce84a5f683fefd31c5958ceba659"
+"h": "13423a62582006144275966d7030aff1b5f2b88b"
 },
 "/mau/2760/": {
 "d": "2026-12-26",
-"h": "90441c15387a896950c2fa65ae1023d0b17c8868"
+"h": "373f641ef89d53f77c23dd5fc0cced84f25953d9"
 },
 "/mau/2761/": {
 "d": "2026-12-26",
-"h": "75c1c5482e8f216911ae7c65eb29f7c7c58a3da2"
+"h": "8a1e6da495122bdbd7b05d8f9feb88fa469dcbbc"
 },
 "/mau/2762/": {
 "d": "2026-12-26",
-"h": "fd430786ea12bad3d4ba5b610e220f52375aace9"
+"h": "916c876e155517d8e8fee20139e970502a3dc69f"
 },
 "/mau/2763/": {
 "d": "2026-12-26",
-"h": "872269d12b3d18dbe4bae0bd3dcd677865faf585"
+"h": "591c05471b8fb985f26b1b4da931836a8aca75d6"
 },
 "/mau/2764/": {
 "d": "2026-12-26",
-"h": "eeb71e600b5e51e122ebe80ba38f2836ff6cd68c"
+"h": "7ab37a4dc1ca40f36a9ce01d1c82d514b627721c"
 },
 "/mau/2765/": {
 "d": "2026-12-26",
-"h": "1f5d0e2918eb794c406641bc1489d6f4e75e4fb5"
+"h": "fd3145db93d5254e926dedfcba96e6b896eb1e7a"
 },
 "/mau/2766d/": {
 "d": "2026-12-26",
-"h": "f33d315692eab6358921c06deb82d3a9390d1fac"
+"h": "ccd03a1b2eb3a854d513fe22e3955b42da00a418"
 },
 "/mau/2766v/": {
 "d": "2026-12-26",
-"h": "2fd04957abf532dd8b353d73a5ec4cb9d5020869"
+"h": "8e72cec5929b059d8ee1a534183a88b81a090170"
 },
 "/mau/2766xd/": {
 "d": "2026-12-26",
-"h": "05e226901cdecc1de548ac37ba344d5ec2877d90"
+"h": "0a332c05eacec905d2edd2a046a55d165ac5090f"
 },
 "/mau/2767d/": {
 "d": "2026-12-26",
-"h": "c9eb2a42423f801c04fae68fe1edd68f35a66d58"
+"h": "58402b7e605122c272f77e727ccf78cd7d929aa3"
 },
 "/mau/2767v/": {
 "d": "2026-12-26",
-"h": "a95f7758c56e453206e2ad0bb59d111d81c714b8"
+"h": "b5e5222e9d0a0706c2b42d3ed95a7dd4d4933f18"
 },
 "/mau/2767xd/": {
 "d": "2026-12-26",
-"h": "67777ca72c799f2b25448d1457feccc849730ae4"
+"h": "a72ae36aa63765e3e11311da582341961ae796a8"
 },
 "/mau/2768/": {
 "d": "2026-12-26",
-"h": "cea578a298f31beb662f5916875520e42e181306"
+"h": "ed4f5d002e3306014c477030156567a1e86fb093"
 },
 "/mau/2769/": {
 "d": "2026-12-26",
-"h": "e422bb2afd23b1fc24f9b79b288d4cab7aa7731a"
+"h": "1d9805afd017167d9453a58d3dce6f9cdc20f4b6"
 },
 "/mau/2771d/": {
 "d": "2026-12-26",
-"h": "c521a55f4ea1bb0e1215c862a090976b40d7e351"
+"h": "4763978a8c4002bc6ec1609407a1a23d87279abb"
 },
 "/mau/2771t/": {
 "d": "2026-12-26",
-"h": "edd8082b2df898cb4b36085a58b0f05d48b85863"
+"h": "79347024f62d9bd196e4eba85016ccb0aadc9e1f"
 },
 "/mau/2771xl/": {
 "d": "2026-12-26",
-"h": "5fb221893ab77cf09d95780ab4725a0738d5e7b0"
+"h": "b5bbd0cf4d2fafdc697b8484ffa0913f915c1a3e"
 },
 "/mau/2772d/": {
 "d": "2026-12-26",
-"h": "40acd1703573b9c0071cd9bc0bf412611eefecc4"
+"h": "da747ca0df4f690e2623f25ca6db7129aac23d78"
 },
 "/mau/2772xl/": {
 "d": "2026-12-26",
-"h": "158fb0b4d5f10879e52903f227b66091da88642e"
+"h": "b62dff473c8dcbdbe1eaade910b1d0200915dc4e"
 },
 "/mau/2773/": {
 "d": "2026-12-26",
-"h": "a94e2a8a9ee5452dd754f38ac1e9e4eccd0d82b8"
+"h": "cdd3b53f595ae27043d16531b5e06a1371696ccb"
 },
 "/mau/2774/": {
 "d": "2026-12-26",
-"h": "9ffb0d78a3591f362b31914a5e45c757b488e3da"
+"h": "4415b907962ddc735d462808e579f2adb835d8fc"
 },
 "/mau/2775/": {
 "d": "2026-12-26",
-"h": "22207ad6b62aae916a6fad8c360d980ea5197636"
+"h": "3ea2ef642088aa4e2a0a9d7d6fc82dd34d287ffd"
 },
 "/mau/gio-qua-tet/": {
 "d": "2026-12-26",
-"h": "099cdf7e8b526f838fa546cd15b60db7d77ab431"
+"h": "2a6d2008b286cb1d30217e4c15cbc8e3b3b2d63d"
 },
 "/mau/hop-qua-tet/": {
 "d": "2026-12-26",
-"h": "609a07424c9195cf5e50f36de13882236f464ae7"
+"h": "46662bbd494ee3c80246fe05aa78ea4dae357fbb"
 },
 "/mau/nguon-hang-qua-tet-si/": {
 "d": "2026-12-26",
-"h": "5b0f1393104cd08cbc6893732635f4fa6d90665b"
+"h": "3b3da136f449fef1ecf6df62362e6d84d4ecf947"
 },
 "/mau/qua-tet-300k-500k/": {
 "d": "2026-12-26",
-"h": "237173c531a82760d0bb6c25e1d7d497181fb100"
+"h": "0dff48d8c081c5cf89fc0b0a66fe8fce8b272488"
 },
 "/mau/qua-tet-500k-800k/": {
 "d": "2026-12-26",
-"h": "da13df98b67556bd9bcdf6f08f7d6753595d6368"
+"h": "fd41f2ba91f73818d8f600f84c253ce5336cc260"
 },
 "/mau/qua-tet-800k-1-trieu/": {
 "d": "2026-12-26",
-"h": "369bb3622c5e1a7cedd07564d140b2669513d5d5"
+"h": "a53df36ef7741ab7ddf1e162fa9d2b9ccb16bcd5"
 },
 "/mau/qua-tet-co-ruou-vang/": {
 "d": "2026-12-26",
-"h": "b1483352afbc2fc39f9614fa7ed3b0d4e7a3e8aa"
+"h": "381d30afee261c842d102e16ea0f474a505900da"
 },
 "/mau/qua-tet-doanh-nghiep-in-logo/": {
 "d": "2026-12-26",
-"h": "1b12ae41cfe5ce9008963f1eac07c3cb15155957"
+"h": "93b563d14144a8ba16d44503bd2d7cbba3611daf"
 },
 "/mau/qua-tet-duoi-300k/": {
 "d": "2026-12-26",
-"h": "5c4a0de8b44f77a52d01ba3fc5b3cb832a902291"
+"h": "44748446524a11e6011c2636492ce1ceb8302492"
 },
 "/mau/qua-tet-khong-ruou/": {
 "d": "2026-12-26",
-"h": "0223acf023c989fd54ff8f7d146e717dcfbd4495"
+"h": "b7b557763e39b4f4701a2610253e533c38b4f9fc"
 },
 "/mau/qua-tet-mau-do/": {
 "d": "2026-12-26",
-"h": "01e6110b9ba9746f90da79f0d03e8a5ff976b2fa"
+"h": "db8e14ed287ebf9d418c5322961d2e20df9bd4b7"
 },
 "/mau/qua-tet-tren-1-trieu/": {
 "d": "2026-12-26",
-"h": "8935c6519beed134f2d5da0cc233cc2e5e866cbe"
+"h": "a21be88689986b3fb1f0c386d996652ac4357550"
 },
 "/mau/vali-qua-tet-khung-tranh/": {
 "d": "2026-12-26",
-"h": "7ddf6e0c0450537236b50ecd4fabde80c1b9756a"
+"h": "ccb7057b69e9cf5a56fb470f449bb3485ad79b43"
 }
 }
