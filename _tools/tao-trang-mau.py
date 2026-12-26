@@ -635,7 +635,9 @@ def qc_page(si=False):
     foot = GIA_JS + ('<footer class="ft"><div class="wrap"><p>CÔNG TY TNHH TC GIFT CN HÀ NỘI · MST 0110745421</p><p>Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</p>'
             '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a></p></div></footer>\n'
             '<div class="bar"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Zalo</a><a class="btn btn-red" href="#bao-gia">Báo giá</a></div>\n') % (PHONE, PHONE_TXT, ZALO)
-    js = '<script src="/assets/qc.js" data-api="%s" defer></script>\n' % e(ENDPOINT)
+    # ?v= đổi theo nội dung: máy chủ web giữ tệp .js cũ nhiều giờ (lỗi gặp 26/12/2026)
+    v = hashlib.sha1(open(os.path.join(ROOT, 'assets/qc.js'), 'rb').read()).hexdigest()[:8]
+    js = '<script src="/assets/qc.js?v=%s" data-api="%s" defer></script>\n' % (v, e(ENDPOINT))
     return s + body + foot + js + '</body>\n</html>\n'
 
 BAI = cn_doc()
