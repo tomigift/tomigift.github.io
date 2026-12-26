@@ -138,7 +138,7 @@ def head(title, desc, path, img, ld):
             '<meta property="og:site_name" content="TOMI GIFT">\n<meta name="twitter:card" content="summary_large_image">\n'
             '<link rel="icon" type="image/png" href="/assets/favicon.png">\n'
             '<link rel="preload" href="/assets/fonts/bvp-la-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-            '<link rel="preload" href="/assets/fonts/ns-la-700.woff2" as="font" type="font/woff2" crossorigin>\n'
+            '<link rel="preload" href="/assets/fonts/ns-la-600.woff2" as="font" type="font/woff2" crossorigin>\n'
             '<link rel="stylesheet" href="/assets/mau.css">\n'
             '<script type="application/ld+json">%s</script>\n%s</head>\n<body>\n'
             '<header class="top"><div class="top-in">'
