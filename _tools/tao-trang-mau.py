@@ -168,11 +168,19 @@ TEN_NHAN = {'hot': 'Hot', 'ban': 'Bán chạy', 'moi': 'Mới'}
 def nhan(p):
     k = NHAN.get(norm(p['code'])); return '<i class="mc-n n-%s">%s</i>' % (k, TEN_NHAN[k]) if k else ''
 
+# Ảnh đại diện không có chữ in: lấy từ ANHBIA trong index.html (giống hàm bia() ở đó)
+ANHBIA = json.loads(re.search(r'var ANHBIA=(\{.*?\});', idx, re.S).group(1))
+def bia(p):
+    v = (ANHBIA.get(p['id']) or '').split('|')
+    if v[0] and any(v[0] in i['src'] for i in p['images']):
+        return 'https://lh3.googleusercontent.com/d/%s=w600%s' % (v[0], '-fcrop64=1,' + v[1] if len(v) > 1 else '')
+    return thumb(absimg(p['images'][0]['src']))
+
 def mini(p):
     im = p['images'][0]; n = len(goods(p))
     pr = '<span class="mc-p">%s<small>giá sỉ</small></span>' % vnd(p['price']) if p['price'] else '<span class="mc-p">Liên hệ báo giá</span>'
     return ('<li><a class="mc" href="/mau/%s/"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">'
-            '%s<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), pr))
+            '%s<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(bia(p)), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), pr))
 
 def desc_of(p):
     g = goods(p); b = bud(p); cl = cols(p)
@@ -241,7 +249,7 @@ def product_ld(p, t, path):
 def hub():
     path = '/mau/'
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', path)])
-    groups = [(b, [p for p in P if bud(p) is b]) for b in BUD]
+    groups = [(b, sorted([p for p in P if bud(p) is b], key=lambda p: -p['price'])) for b in BUD]
     other = [p for p in P if not bud(p)]
     chips = ''.join('<a href="#%s">%s <em>%d</em></a>' % (b[0], b[1], len(ps)) for b, ps in groups if ps)
     secs = ''.join('<section id="%s"><h2><a href="/mau/%s/">%s</a> <small>%d mẫu</small></h2><ul class="grid">%s</ul></section>'
@@ -274,7 +282,7 @@ ZGROUP = 'https://zalo.me/g/0tsl0i9kawgqygqluzdv'
 def landing(slug, h1, ttl, desc, intro, ps, extra='', after=''):
     path = '/mau/%s/' % slug
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (h1, path)])
-    ps = sorted(ps, key=lambda p: (p['price'] or 10**9))
+    ps = sorted(ps, key=lambda p: -(p['price'] or 0))  # giá cao xuống thấp (anh Toàn chốt 26/12/2026)
     grid = '<ul class="grid">%s</ul>' % ''.join(mini(p) for p in ps) if ps else ''
     other = ''.join('<a href="/mau/%s/">%s</a>' % (b[3], b[1]) for b in BUD if b[3] != slug) + ''.join(
         '<a href="/mau/%s/">%s</a>' % (t[0], t[1]) for t in TOPIC if t[0] != slug)
@@ -518,7 +526,7 @@ def qc_page():
         return ('<li class="mc" id="m-%s"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">%s<span class="mc-t">%s</span>'
                 '<span class="mc-p"><span data-g="%s*1">%s</span><small>giá sỉ / set</small></span><p class="qc-i">%s</p>'
                 '<button type="button" class="btn btn-ln qc-b" data-ma="%s">Báo giá mẫu này</button></li>') % (
-                p['slug'], e(thumb(absimg(im['src']))), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']))
+                p['slug'], e(bia(p)), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']))
     s = head('Quà Tết doanh nghiệp 2027, in logo, báo giá theo số lượng | TOMI GIFT',
              'Quà Tết doanh nghiệp 2027: %d mẫu không rượu kèm giá sỉ, in logo công ty, duyệt mẫu trước khi sản xuất, xuất hóa đơn VAT. Zalo %s.' % (len(ps), PHONE_TXT),
              '/bao-gia-doanh-nghiep/', SITE + '/assets/hero.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Quà Tết doanh nghiệp 2027'})
