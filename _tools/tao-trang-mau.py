@@ -46,7 +46,7 @@ QC = {'hop': 'Hộp quà', 'gio': 'Giỏ quà', 'vali': 'Vali khung tranh'}
 QCV = re.compile(re.search(r'QCV=/(.*?)/', idx).group(1)); QCG = re.compile(re.search(r'QCG=/(.*?)/', idx).group(1))
 def qc(p):
     c = norm(p['code'])
-    return 'vali' if QCV.match(c) else 'gio' if QCG.match(c) else 'hop' if re.match(r'27(?!40)([0-6]\d|7[0-5])', c) else ''
+    return 'vali' if QCV.match(c) else 'gio' if QCG.match(c) else 'hop' if re.match(r'27(?!40)([0-7]\d|8[0-5])', c) else ''
 
 KTXT = {'qua-tet-duoi-300k': 'dưới 300k', 'qua-tet-300k-500k': 'từ 300k đến 500k', 'qua-tet-500k-800k': 'từ 500k đến 800k',
         'qua-tet-800k-1-trieu': 'từ 800k đến 1 triệu', 'qua-tet-tren-1-trieu': 'trên 1 triệu'}
