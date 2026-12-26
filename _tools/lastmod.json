@@ -1,7 +1,7 @@
 {
 "/": {
 "d": "2026-12-26",
-"h": "9427bc7127508b180c10cd5c3fab38c30b3a4282"
+"h": "236208c077c87589421b2650c5f9d0a655d42329"
 },
 "/cam-nang/": {
 "d": "2026-12-25",
@@ -37,7 +37,7 @@
 },
 "/cam-nang/nen-chon-gio-hay-hop-qua-tet/": {
 "d": "2026-12-26",
-"h": "3b84890545921d002bbbd4b73dc7d4f1392449b0"
+"h": "860d9b0af33f6448f8305bbaa15d55408f481136"
 },
 "/cam-nang/nhap-si-gio-qua-tet-tan-xuong/": {
 "d": "2026-12-26",
@@ -49,7 +49,7 @@
 },
 "/cam-nang/qua-tet-doanh-nghiep-theo-ngan-sach/": {
 "d": "2026-12-26",
-"h": "3eed32df2b4c03c5a592e13235513f7ef2ba0ab6"
+"h": "d7adc80091b00deceb7752a3516bbb32669fe883"
 },
 "/cam-nang/qua-tet-khach-hang-vip-doi-tac/": {
 "d": "2026-12-26",
@@ -65,7 +65,7 @@
 },
 "/mau/": {
 "d": "2026-12-26",
-"h": "4be916d29ddb7873903865bda4e881ecef817835"
+"h": "e2edfa56b4015110eb48027e57e0ea33a7ef3159"
 },
 "/mau/2701d/": {
 "d": "2026-12-26",
@@ -257,11 +257,11 @@
 },
 "/mau/2715d/": {
 "d": "2026-12-26",
-"h": "5c71f611c0fc5e05b293f62a54496c3d011442de"
+"h": "32abfdb4eba859f1bef7c05013f038bca822bad0"
 },
 "/mau/2715v/": {
 "d": "2026-12-26",
-"h": "d68cd4193e7a1e3ad8bbf938af3342f954547668"
+"h": "b7be8c5c9700d6571f4eb093e46b7d256a76dfa2"
 },
 "/mau/2716d/": {
 "d": "2026-12-26",
@@ -385,7 +385,7 @@
 },
 "/mau/2728/": {
 "d": "2026-12-26",
-"h": "91881b416d66525246b4e3f496aebd1b91f772b2"
+"h": "531caab48b8940a9c9e172b90dfae6038c87f215"
 },
 "/mau/2729/": {
 "d": "2026-12-26",
@@ -617,7 +617,7 @@
 },
 "/mau/hop-qua-tet/": {
 "d": "2026-12-26",
-"h": "12ae708852d6e74dece30f66797538c99345e368"
+"h": "36b15c99b621a756711b83a641c6bbd353af019f"
 },
 "/mau/nguon-hang-qua-tet-si/": {
 "d": "2026-12-26",
@@ -629,7 +629,7 @@
 },
 "/mau/qua-tet-500k-800k/": {
 "d": "2026-12-26",
-"h": "2b93e88244d5559bbf833cba1f027e77917bead6"
+"h": "592ef6d347403805fbe71aa581f454b0ec3f15b3"
 },
 "/mau/qua-tet-800k-1-trieu/": {
 "d": "2026-12-26",
@@ -637,7 +637,7 @@
 },
 "/mau/qua-tet-co-ruou-vang/": {
 "d": "2026-12-26",
-"h": "3b655561b7d7a677d2a36cd68fd6d826f8424686"
+"h": "3b554859918fb84e3bf34dd85829c1687eb395da"
 },
 "/mau/qua-tet-doanh-nghiep-in-logo/": {
 "d": "2026-12-25",

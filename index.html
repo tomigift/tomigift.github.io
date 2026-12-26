@@ -1494,7 +1494,7 @@ var ANHBIA={"2701D":"1WyZPs49mUV58d5Ppne4LL7WejuezEVtA|00000000ffffcccc",
 "2727T":"1VSZ3LFdYWSigdJAGjCNu5fEE3ktbgodE",
 "2727XD":"1R6IhGZrTlNpyOQRyEJVuyURs77OUOZ97",
 "2727XL":"18g9yDPnMX7UcuYrRsisSsxRm2npLcGKZ",
-"2728":"1bbvOHTQn7uxNpc8lL-QV0uxS3vyupCCo|00000000ffffcccc",
+"2728":"17dVAie_-ocA0pcxnzJLtw9rgwBcMp0Yr",
 "2729":"1QwsXroUuB4CVaGdo60kYgg2S9Tw2ba9A",
 "2730":"1tOTXBmGGwtF-BAB0yMmtVH6ldSkUspWp",
 "2731":"1zB8ZXdeECOqBulX4VcEiku3IikdS1-Iv",
@@ -1771,13 +1771,16 @@ boot();
 var COLK={'D':'d','V':'v','T':'t','X':'xd','XD':'xd','XL':'xl'};
 /* Ảnh trên catalogue in sai tên món: dùng bản đã sửa chữ. Khoá là mã tệp Google Drive của ảnh gốc */
 var ANHSUA={"1Jl-imLD2AAvnmhpjVRyZUvrqDh-30_FB":"assets/sp/2747V-ten-mon.jpg","1tAtG_RtzN_yfjvBhrs8DirdYqa9TsD88":"assets/sp/2747D-ten-mon.jpg","11gHp9fiyJMWYBL82RPpVNmSaC02Dwr0x":"assets/sp/2747XD-ten-mon.jpg"};
+/* Ảnh của mã khác nằm nhầm thư mục (7 ảnh 2727Đ trong thư mục 2728): không hiện */
+var ANHBO=["1TZjqxKh4n2ERBpnSVrRzklTvbVro4Br9","1lwX61Vo5okk4393rVtPUYfEu_C0iPu9s","1tefU3VJOVKH-TXPen5CT_vdXoY7vrb2Q","1HrPGgjNeaGmrhVYHji5k3c18jL-KlTA_","1_yztlAK0AC-akQoqOVahh-9Pd5BMDO-7","1KwlOwhxxTMJoC7gx_FwU6nP9d1oljyRN","1T5gH0lTzUIZ18uKP-xVmJSzUnpZkfioO"];
+function dungMa(im){return !ANHBO.some(function(k){return String(im.src).indexOf(k)>-1})}
 function anhSua(im){var k=/\/d\/([\w-]+)/.exec(im.src||'');return k&&ANHSUA[k[1]]?{src:ANHSUA[k[1]],alt:im.alt}:im}
 function merge(live){var B=P.slice(),byK={},out=[],used={};
  B.forEach(function(p){byK[norm(p.code)]=p;(p.aliases||[]).forEach(function(a){byK[norm(a)]=p})});
  live.forEach(function(r){var k=norm(r.code),b=byK[k];
   if(b&&b.aliases&&b.aliases.length){if(used[b.id])return;used[b.id]=1}
   var m=/^(\d+)([A-Z]*)$/.exec(k)||[],suf=m[2]||'',code=b&&b.aliases&&b.aliases.length?b.code:String(r.code).replace(/^270(1\d)/,'27$1');
-  var imgs=r.images&&r.images.length?r.images.map(anhSua):(b?b.images:[]);
+  var imgs=r.images&&r.images.length?r.images.filter(dungMa).map(anhSua):(b?b.images:[]);
   out.push({id:b?b.id:k,code:code,colors:(b&&b.colors)||COLK[suf]||r.colors||'',price:r.price||null,items:r.items&&r.items.length?r.items:(b?b.items:[]),images:imgs,note:b?b.note:'',show:imgs.length>0&&r.price>0})});
  return out.sort(function(a,c){var x=/^(\d+)(\D*)/.exec(norm(a.code)),y=/^(\d+)(\D*)/.exec(norm(c.code));return (+x[1]-+y[1])||(x[2]<y[2]?-1:x[2]>y[2]?1:0)})}
 if(location.protocol!=='file:'&&window.fetch&&TOMI.formEndpoint){var ac=window.AbortController?new AbortController():null;setTimeout(function(){if(ac)ac.abort()},8000);
