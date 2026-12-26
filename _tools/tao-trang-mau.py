@@ -296,7 +296,7 @@ def si_page(slug):
     intro = ('Giỏ quà Tết, hộp quà Tết giá sỉ lấy trực tiếp từ xưởng TOMI GIFT tại phường Bồ Đề, Hà Nội, dành cho cộng tác viên, khách sỉ, đại lý và nhà phân phối. '
              'Bộ sưu tập Tết 2027 có %d mẫu set quà, giá sỉ tham khảo từ %s đến %s mỗi set, chia theo 5 mức ngân sách để quý đối tác chọn hàng theo phân khúc khách của mình.') % (len(P), vnd(min(pr)), vnd(max(pr)))
     ban = [p for k in ('ban', 'hot') for p in P if NHAN.get(norm(p['code'])) == k][:8]
-    dau = ('<div class="si"><div><b>Chính sách đại lý gửi riêng</b><p>Giá trên web là giá sỉ tham khảo, áp dụng từ 15 set, mỗi mã từ 5 set. Chính sách cho đại lý, cộng tác viên, nhà phân phối được gửi riêng qua Zalo.</p></div>'
+    dau = ('<div class="si"><div><b>Chính sách đại lý gửi riêng</b><p>Giá trên web là giá sỉ tham khảo, áp dụng từ 15–20 set, mỗi mã từ 5 set. Chính sách cho đại lý, cộng tác viên, nhà phân phối được gửi riêng qua Zalo.</p></div>'
            '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Nhắn Zalo nhận chính sách</a><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Vào nhóm Zalo đại lý</a></div></div>'
            '<section><h2>Mẫu bán chạy</h2><ul class="grid">%s</ul><p class="more"><a href="/mau/">Xem toàn bộ %d mẫu</a></p></section>') % (ZALO, ZGROUP, ''.join(mini(p) for p in ban), len(P))
     body = ('<section><h2>Vì sao nhập hàng từ xưởng</h2><ul class="bn">'

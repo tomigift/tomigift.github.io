@@ -1483,7 +1483,7 @@ addEventListener('hashchange',function(){var h='';try{h=decodeURIComponent(locat
 var cmpSel=[];
 function gioTong(){var n=0,t=0,hoi=false,it=false;saved.forEach(function(id){var p=byId(id),q=slOf(id);n+=q;if(q<5)it=true;if(p.price)t+=p.price*q;else hoi=true});return{n:n,t:t,hoi:hoi,it:it||n<15}}
 function gioDong(){var g=gioTong();$('#gh-n').textContent='Tạm tính ('+g.n+' set)';$('#gh-v').textContent=(g.t?vnd(g.t):'')+(g.hoi?(g.t?' + ':'')+'mẫu chờ báo giá':'');
- var l=$('#gh-l');l.classList.toggle('gh-w',g.it);l.textContent=g.it?'Giá sỉ áp dụng từ 15 set, mỗi mã từ 5 set. Đơn ít hơn, TOMI GIFT sẽ báo lại giá khi gọi xác nhận.':'Giá sỉ tham khảo, chưa gồm VAT và phí giao. TOMI GIFT gọi lại để xác nhận trước khi làm hàng.';
+ var l=$('#gh-l');l.classList.toggle('gh-w',g.it);l.textContent=g.it?'Giá sỉ áp dụng từ 15–20 set, mỗi mã từ 5 set. Đơn ít hơn, TOMI GIFT sẽ báo lại giá khi gọi xác nhận.':'Giá sỉ tham khảo, chưa gồm VAT và phí giao. TOMI GIFT gọi lại để xác nhận trước khi làm hàng.';
  $$('[data-tt]').forEach(function(x){var id=x.getAttribute('data-tt'),p=byId(id);x.textContent=p.price?vnd(p.price*slOf(id)):'Báo giá'})}
 var gioK={},gioReq=null,gioBan=false;
 function renderSaved(){cleanSaved();var el=$('#sv');syncSaved();
@@ -1512,7 +1512,7 @@ function datDon(){if(gioBan)return;var ten=$('#gh-ten').value.trim(),dt=$('#gh-d
  if(!/^(\+?84|0)\d{9,10}$/.test(dt)){gioBao('Số điện thoại chưa đúng. VD: 0912 345 678.',true);$('#gh-dt').focus();return}
  var g=gioTong(),f=collect(),nut=$('#gh-gui');f.name=ten;f.phone=dt;f.type=($('[name=gk]:checked')||{}).value||'Khách sỉ, đại lý';f.company='';f.qty=String(g.n);f.budget=f.time=f.custom='Chưa xác định';
  f.items=saved.map(function(id){return{code:byId(id).code,qty:slOf(id)}});f.code=f.items.map(function(x){return x.code+' x '+x.qty}).join(', ');
- f.note='ĐẶT ĐƠN TỪ GIỎ HÀNG: '+g.n+' set, tạm tính '+vnd(g.t)+' chưa VAT'+(g.hoi?', có mẫu chờ báo giá':'')+(g.it?'. Dưới mức sỉ 15 set hoặc có mã dưới 5 set.':'.');
+ f.note='ĐẶT ĐƠN TỪ GIỎ HÀNG: '+g.n+' set, tạm tính '+vnd(g.t)+' chưa VAT'+(g.hoi?', có mẫu chờ báo giá':'')+(g.it?'. Dưới 15 set hoặc có mã dưới 5 set.':'.');
  if(!gioReq)gioReq=uid();f.request_id=gioReq;gioBan=true;nut.disabled=true;nut.textContent='Đang gửi...';gioBao('');
  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
  fetch(TOMI.formEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(f),signal:ctl?ctl.signal:undefined})
