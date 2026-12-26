@@ -1506,6 +1506,8 @@ function renderSaved(){cleanSaved();var el=$('#sv');syncSaved();
  $('#gh-z').addEventListener('click',function(){zaloAsk(saved.slice(),true)});$('#gh-pdf').addEventListener('click',function(){pdf(saved.map(byId).filter(Boolean),'Giỏ hàng')});
  if($('#gh-ss'))$('#gh-ss').addEventListener('click',function(){cmpSel=saved.slice(0,3);if(saved.length>3)toast('So sánh 3 mẫu đầu trong giỏ');openCmp(this)});
  $('#gh-f').addEventListener('submit',function(e){e.preventDefault();datDon()})}
+/* giá mới về khi giỏ đang mở: vẽ lại; khách đang gõ hoặc đang gửi thì chỉ tính lại tiền */
+function giaMoi(){if($('#md-saved').hidden||!$('#gh-f'))return;var a=document.activeElement;var mat=$$('[data-tt]').some(function(x){return !byId(x.getAttribute('data-tt'))});if(gioBan)return;if(!mat&&a&&a.closest('#gh-f,.sl'))gioDong();else renderSaved()}
 function gioBao(h,loi){var x=$('#gh-s');if(x){x.className='gh-s'+(loi?' err':'');x.innerHTML=h}}
 function datDon(){if(gioBan)return;var ten=$('#gh-ten').value.trim(),dt=$('#gh-dt').value.replace(/[\s.\-()]/g,'');
  if(!ten){gioBao('Quý khách nhập giúp họ tên.',true);$('#gh-ten').focus();return}
@@ -1642,7 +1644,9 @@ function merge(live){var B=P.slice(),byK={},out=[],used={};
  return out.sort(function(a,c){var x=/^(\d+)(\D*)/.exec(norm(a.code)),y=/^(\d+)(\D*)/.exec(norm(c.code));return (+x[1]-+y[1])||(x[2]<y[2]?-1:x[2]>y[2]?1:0)})}
 if(location.protocol!=='file:'&&window.fetch&&TOMI.formEndpoint){var ac=window.AbortController?new AbortController():null;setTimeout(function(){if(ac)ac.abort()},8000);
  fetch(TOMI.formEndpoint+'?action=products',{signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||d.ok!==true||!Array.isArray(d.products)||!d.products.length)return;var M=merge(d.products);if(!M.some(function(p){return p.show}))return;
-  var y=window.scrollY,g=grid.getBoundingClientRect().top;P=M;boot();if(g<0)window.scrollTo(0,y)}).catch(function(){}).then(deep)}else deep();
+  var y=window.scrollY,g=grid.getBoundingClientRect().top;P=M;boot();giaMoi();if(g<0)window.scrollTo(0,y)}).catch(function(){}).then(deep)}else deep();
+/* mở giỏ ngay từ dữ liệu có sẵn trong trang, không đợi giá mới về */
+if(location.hash==='#gio-hang')deep();
 })();
 
 </script>
