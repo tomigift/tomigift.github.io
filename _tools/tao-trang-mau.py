@@ -525,6 +525,20 @@ QC_NHOM = [
     ('doi-tac', 'Quà Tết cho đối tác', 'Số phần thường ít hơn quà nhân viên nên có thể dành ngân sách cao hơn cho mỗi phần. Quý doanh nghiệp duyệt mẫu và thành phần trước, yên tâm khi mang quà đi biếu.', '2715d 2773 2768'),
     ('cong-doan', 'Quà Tết công đoàn', 'Mỗi mẫu ghi rõ thành phần và giá sỉ, tiện trình duyệt với ban chấp hành. TOMI GIFT báo giá theo số lượng và hỗ trợ xuất hóa đơn VAT để công đoàn làm hồ sơ quyết toán.', '2710d 2771d 2711d'),
 ]
+# Trang báo giá sỉ cho quảng cáo tới shop, đại lý (26/12/2026, video đại lý trên TikTok). Cùng luật: chỉ mẫu không rượu, noindex,
+# không vào sitemap, không ghi mức giảm đại lý, không link nhóm Zalo.
+SI_NHOM = [
+    ('duoi-300k', 'Dưới 300.000đ', 'Nhóm giá dễ chọn cho khách mua biếu số lượng nhiều: hàng xóm, nhân viên, khách quen của cửa hàng.', '2723xd 2706d 2710d'),
+    ('400k-600k', 'Từ 400.000đ đến dưới 600.000đ', 'Nhiều món hơn, hợp khách mua biếu gia đình, thầy cô, đối tác.', '2771d 2711d 2742 2764'),
+    ('tren-600k', 'Trên 600.000đ', 'Cho khách cần phần quà biếu trang trọng. Shop có thể lấy ít mã này để đủ phân khúc trên kệ.', '2715d 2773 2768'),
+]
+def si_nhom(ps):
+    co = {p['slug']: p for p in ps}
+    return '<section id="phan-khuc"><h2>Chọn hàng theo phân khúc giá</h2><ul class="qn qn-3">%s</ul></section>' % ''.join(
+        '<li id="%s"><h3>%s</h3><p>%s</p><p class="qn-m"><b>Mẫu gợi ý</b>%s</p></li>' % (i, e(t), e(d), ''.join(
+            '<a href="#m-%s">%s, <span data-g="%s*1">%s</span></a>' % (p['slug'], e(p['code']), re.sub(r'[^0-9A-Z]', '', norm(p['code'])), vnd(p['price']))
+            for p in (co[x] for x in ma.split() if x in co))) for i, t, d, ma in SI_NHOM)
+
 def qc_nhom(ps):
     co = {p['slug']: p for p in ps}; ra = []
     for i, t, d, ma in QC_NHOM:
@@ -535,7 +549,32 @@ def qc_nhom(ps):
             '<p>Quý doanh nghiệp gửi logo, số lượng và ngân sách. TOMI GIFT tư vấn mẫu hộp phù hợp, thống nhất vị trí logo và chi phí in trong báo giá. Duyệt mẫu xong mới sản xuất.</p>'
             '<p><a class="btn btn-ln" href="#bao-gia">Gửi yêu cầu in logo</a></p></li></ul></section>') % ''.join(ra)
 
-def qc_page():
+# (đoạn của trang doanh nghiệp, đoạn thay cho trang sỉ)
+SI_CHU = [
+    ('<h1 class="hh">Quà Tết doanh nghiệp 2027</h1>', '<h1 class="hh">Giỏ, hộp quà Tết giá sỉ 2027</h1>'),
+    ('Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp để lại số lượng và ngân sách, TOMI GIFT đề xuất mẫu và gửi báo giá.',
+     'Hàng lấy thẳng từ xưởng cho shop quà, tạp hóa, đại lý. Anh chị để lại số điện thoại, TOMI GIFT gọi lại và gửi báo giá sỉ.'),
+    ('<li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>',
+     '<li>Giá sỉ áp dụng từ 15–20 set, mỗi mã từ 5 set</li><li>Kiểm tra thành phần, hình thức và số lượng trước khi xuất hàng</li>'),
+    ('data-type="Doanh nghiệp đặt quà"', 'data-type="Khách sỉ, đại lý"'),
+    ('<h2>Nhận báo giá</h2>', '<h2>Nhận báo giá sỉ</h2>'),
+    ('Tên công ty<input', 'Tên shop, khu vực bán<input'),
+    ('Ngân sách mỗi set', 'Tầm giá muốn lấy'),
+    ('Gửi yêu cầu báo giá</button>', 'Gửi yêu cầu báo giá sỉ</button>'),
+    ('Mẫu quà Tết cho doanh nghiệp <small>', 'Mẫu quà Tết giá sỉ <small>'),
+    ('Giá theo số lượng được xác nhận khi báo giá.', 'Chính sách cho đại lý được gửi riêng khi báo giá.'),
+    ('<h2>Bốn bước đặt quà</h2>', '<h2>Bốn bước lấy hàng</h2>'),
+    ('Số lượng, ngân sách, thời gian nhận hàng.', 'Số điện thoại, số lượng dự kiến, tầm giá.'),
+    ('TOMI GIFT đề xuất mẫu phù hợp và báo giá theo số lượng.', 'TOMI GIFT gọi lại, gửi mẫu phù hợp và báo giá sỉ.'),
+    ('<b>Duyệt mẫu</b>Chốt mẫu, thành phần, thiết kế logo và lịch giao.', '<b>Chốt đơn</b>Chốt mã, số lượng từng mã và lịch giao.'),
+    ('<b>Sản xuất, giao hàng</b>', '<b>Đóng gói, giao hàng</b>'),
+    ('<dt>Đặt tối thiểu bao nhiêu set?</dt><dd>Khách doanh nghiệp không áp dụng số lượng tối thiểu chung. TOMI GIFT tư vấn theo số lượng thực tế của từng đơn.</dd>',
+     '<dt>Lấy tối thiểu bao nhiêu set?</dt><dd>Giá sỉ áp dụng từ 15–20 set, mỗi mã từ 5 set.</dd>'),
+    ('<dt>Có in logo công ty không?</dt><dd>Có. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>',
+     '<dt>Đại lý có chính sách riêng không?</dt><dd>Có. Chính sách được gửi riêng cho từng anh chị khi TOMI GIFT liên hệ lại.</dd>'),
+    ('Tùy số lượng, mẫu và phần in logo, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.', 'Tùy số lượng và mẫu, được hẹn cụ thể khi báo giá. Anh chị nên đặt sớm để có hàng bán trước Tết.'),
+]
+def qc_page(si=False):
     ps = [BY[m] for m in QC_MA if m in BY and BY[m]['price'] and not alc(BY[m])]
     ps.sort(key=lambda p: p['price'])
     def the(p):
@@ -544,28 +583,33 @@ def qc_page():
                 '<span class="mc-p"><span data-g="%s*1">%s</span><small>giá sỉ / set</small></span><p class="qc-i">%s</p>'
                 '<button type="button" class="btn btn-ln qc-b" data-ma="%s">Báo giá mẫu này</button></li>') % (
                 p['slug'], e(bia(p)), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']))
-    s = head('Quà Tết doanh nghiệp 2027, in logo, báo giá theo số lượng | TOMI GIFT',
-             'Quà Tết doanh nghiệp 2027: %d mẫu không rượu kèm giá sỉ, in logo công ty, duyệt mẫu trước khi sản xuất, xuất hóa đơn VAT. Zalo %s.' % (len(ps), PHONE_TXT),
-             '/bao-gia-doanh-nghiep/', SITE + '/assets/hero.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Quà Tết doanh nghiệp 2027'})
+    if si:
+        s = head('Giỏ quà Tết, hộp quà Tết giá sỉ 2027 cho shop, đại lý | TOMI GIFT',
+                 'Giỏ quà Tết, hộp quà Tết giá sỉ 2027 tại xưởng Hà Nội: %d mẫu không rượu kèm giá sỉ, lấy từ 15–20 set, mỗi mã từ 5 set. Để lại số để nhận báo giá sỉ.' % len(ps),
+                 '/bao-gia-si/', SITE + '/assets/hero.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Giỏ, hộp quà Tết giá sỉ 2027'})
+    else:
+        s = head('Quà Tết doanh nghiệp 2027, in logo, báo giá theo số lượng | TOMI GIFT',
+                 'Quà Tết doanh nghiệp 2027: %d mẫu không rượu kèm giá sỉ, in logo công ty, duyệt mẫu trước khi sản xuất, xuất hóa đơn VAT. Zalo %s.' % (len(ps), PHONE_TXT),
+                 '/bao-gia-doanh-nghiep/', SITE + '/assets/hero.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Quà Tết doanh nghiệp 2027'})
     s = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', s)
     s = re.sub(r'<header class="top">.*?</header>', lambda m: ('<header class="top"><div class="top-in"><span class="logo"><img src="/assets/logo.png" alt="Logo TOMI GIFT" width="50" height="48"><b>TOMI GIFT</b></span>'
                '<nav class="top-nav" aria-label="Liên hệ"><a href="tel:%s">%s</a><a class="zl" href="%s" target="_blank" rel="noopener">Zalo</a></nav></div></header>') % (PHONE, PHONE_TXT, ZALO), s, flags=re.S)
-    css = ('<style>.qc-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:34px 0 8px;align-items:start}.qc-h .it{margin-top:14px}'
+    css = ('<style>.qc-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"a f" "b f";grid-template-rows:auto 1fr;gap:0 40px;padding:34px 0 8px;align-items:start}.qc-a{grid-area:a}.qc-b2{grid-area:b}.qc-h .qf{grid-area:f}.tu-tt .btn-zl,.tu-tt .top-nav .zl{display:none}.tu-tt .bar{display:block}.tu-tt .bar .btn{display:flex}.tu-tt .bar .btn-zl{display:none}@media(min-width:861px){.tu-tt .bar{display:none}}.qn-3{grid-template-columns:repeat(3,1fr)!important}.qc-h .it{margin-top:14px}'
            '.qf{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(58,25,20,.08);scroll-margin-top:80px}.qf h2{font-size:1.4rem;margin-bottom:12px}'
            '.qf label{display:block;font-weight:700;font-size:.86rem;margin-bottom:12px}.qf input:not([type=checkbox]),.qf select{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1px solid #cdbfa9;border-radius:10px;font:400 16px var(--sans);background:#fff;color:var(--text)}'
            '.qf .ok{display:flex;gap:10px;font-weight:400;color:var(--muted)}.qf .ok input{width:18px;height:18px;margin-top:3px;flex:none}.qf .btn{width:100%}.qf .hp{position:absolute;left:-9999px}'
            '.qf-s{margin-top:10px;font-size:.9rem}.qf-s.err{color:#b3261e}.qf-s a{font-weight:700;text-decoration:underline}.qf-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}'
            '.qc-i{color:var(--muted);font-size:.84rem;line-height:1.5;padding:0 12px 12px}.qc-b{margin:auto 12px 14px;min-height:44px;padding:8px 12px;font-size:.88rem;background:#fff}'
            '.qn{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.qn>li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:90px}.qn h3{font-size:1.15rem;margin:0 0 8px}.qn p{margin:0 0 12px}.qn p:last-child{margin:0}.qn-w{grid-column:1/-1}'
-           '.qn-m b{display:block;font-size:.86rem;margin-bottom:6px}.qn-m a{display:inline-block;padding:9px 12px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:10px;font-size:.88rem}.grid .mc{scroll-margin-top:90px}@media(max-width:700px){.qn{grid-template-columns:1fr}}'
-           '@media(max-width:860px){.qc-h{grid-template-columns:1fr;gap:20px;padding-top:20px}}@media(max-width:480px){.qc-i{font-size:.78rem}.top-nav{gap:10px}.logo b{display:none}}</style></head>')
+           '.qn-m b{display:block;font-size:.86rem;margin-bottom:6px}.qn-m a{display:inline-block;padding:9px 12px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:10px;font-size:.88rem}.grid .mc{scroll-margin-top:90px}@media(max-width:700px){.qn,.qn-3{grid-template-columns:1fr!important}}'
+           '@media(max-width:860px){.qc-h{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "b";grid-template-rows:none;gap:18px;padding-top:20px}}@media(max-width:480px){.qc-i{font-size:.78rem}.top-nav{gap:10px}.logo b{display:none}}</style></head>')
     s = s.replace('</head>', css, 1)
-    body = ('<main><div class="wrap"><div class="qc-h"><div><p class="ey">Xưởng tại Hà Nội</p><h1 class="hh">Quà Tết doanh nghiệp 2027</h1>'
-            '<p class="lead">Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp để lại số lượng và ngân sách, TOMI GIFT đề xuất mẫu và gửi báo giá.</p>'
-            '<ul class="it"><li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>'
+    body = ('<main><div class="wrap"><div class="qc-h"><div class="qc-a"><p class="ey">Xưởng tại Hà Nội</p><h1 class="hh">Quà Tết doanh nghiệp 2027</h1>'
+            '<p class="lead">Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp để lại số lượng và ngân sách, TOMI GIFT đề xuất mẫu và gửi báo giá.</p></div>'
+            '<div class="qc-b2"><ul class="it"><li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>'
             '<li>Hỗ trợ xuất hóa đơn VAT, hàng có hóa đơn chứng từ</li><li>Công suất đóng gói lên đến 2.000 phần quà/ngày, giao hàng toàn quốc</li><li>Nhận đơn quà Tết đến 27/01/2027 (20 tháng Chạp)</li></ul>'
             '<div class="cta"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo %s</a><a class="btn btn-ln" href="tel:%s">Gọi %s</a></div></div>'
-            '<form class="qf" id="bao-gia" novalidate><h2>Nhận báo giá</h2>'
+            '<form class="qf" id="bao-gia" data-type="Doanh nghiệp đặt quà" novalidate><h2>Nhận báo giá</h2>'
             '<label>Họ tên người liên hệ *<input name="name" autocomplete="name" maxlength="80" required></label>'
             '<label>Số điện thoại (Zalo) *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx" required></label>'
             '<label>Tên công ty<input name="company" autocomplete="organization" maxlength="120"></label>'
@@ -583,7 +627,11 @@ def qc_page():
             '<dt>Có in logo công ty không?</dt><dd>Có. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>'
             '<dt>Có xuất hóa đơn VAT không?</dt><dd>Có. Giá trên trang chưa gồm VAT.</dd>'
             '<dt>Bao lâu thì nhận được hàng?</dt><dd>Tùy số lượng, mẫu và phần in logo, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.</dd></dl></section>'
-            '</div></main>\n') % (ZALO, PHONE_TXT, PHONE, PHONE_TXT, qc_nhom(ps), len(ps), ''.join(map(the, ps)))
+            '</div></main>\n') % (ZALO, PHONE_TXT, PHONE, PHONE_TXT, si_nhom(ps) if si else qc_nhom(ps), len(ps), ''.join(map(the, ps)))
+    if si:
+        for a, b in SI_CHU:
+            if body.count(a) != 1: sys.exit('Trang báo giá sỉ: không khớp đoạn "%s"' % a[:60])
+            body = body.replace(a, b)
     foot = GIA_JS + ('<footer class="ft"><div class="wrap"><p>CÔNG TY TNHH TC GIFT CN HÀ NỘI · MST 0110745421</p><p>Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề, Hà Nội</p>'
             '<p>Hotline / Zalo: <a href="tel:%s">%s</a> · <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a></p></div></footer>\n'
             '<div class="bar"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Zalo</a><a class="btn btn-red" href="#bao-gia">Báo giá</a></div>\n') % (PHONE, PHONE_TXT, ZALO)
@@ -633,6 +681,7 @@ write('404.html', trang_404())
 # đủ mẫu cho trang chủ dùng ngay khi mở, trước khi giá mới về (index.html chỉ chép sẵn một phần)
 write('data/tat-ca-mau.json', json.dumps([{k: v for k, v in p.items() if k != 'slug'} for p in P], ensure_ascii=False, separators=(',', ':')))
 write('bao-gia-doanh-nghiep/index.html', qc_page())
+write('bao-gia-si/index.html', qc_page(True))
 for k in list(state):
     if k not in dict(urls): del state[k]
 json.dump(state, open(STATE, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
