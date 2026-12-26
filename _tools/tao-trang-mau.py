@@ -214,8 +214,8 @@ def page(p):
             % (''.join(mini(q) for q in rel), b[3], b[4])) if rel else ''
     body = ('<main>\n<div class="wrap">%s</div>\n<article class="pd wrap"><div class="gal">%s</div><div class="info">'
             '<p class="ey">Quà Tết 2027</p><h1>%s</h1><p class="mt">%s</p>%s%s<p class="ds">%s</p><h2>Thành phần</h2>%s'
-            '<div class="act"><button type="button" class="btn btn-red" data-gio="%s">Thêm vào giỏ</button><a class="btn btn-bg" href="/#bao-gia=%s">Báo giá</a>'
-            '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo</a>'
+            '<div class="act"><button type="button" class="btn btn-red btn-gio" data-gio="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4H5l2.600 11h10.200L20.500 7H5.800"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg><span>Thêm vào giỏ hàng</span></button><a class="btn btn-bg" href="/#bao-gia=%s">Báo giá</a>'
+            '<a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Hỏi qua Zalo</a>'
             '<a class="btn btn-ln" href="tel:%s">Gọi %s</a></div>'
             '<p class="bk"><a href="/#%s">Xem mẫu này trong bộ sưu tập</a></p></div></article>\n%s</main>\n'
             % (nav, gal, e(t), ' · '.join(meta), price, '<p class="nt">%s</p>' % e(p['note']) if p.get('note') else '',
@@ -602,6 +602,8 @@ for a in BAI:
     u = '/cam-nang/%s/' % a['slug']; s = cn_page(a); d = stamp(u, s); urls.append((u, d))
     write(u.strip('/') + '/index.html', s.replace('@@NGAYVN@@', ngay_vn(d)).replace('@@NGAY@@', d))
 write('404.html', trang_404())
+# đủ mẫu cho trang chủ dùng ngay khi mở, trước khi giá mới về (index.html chỉ chép sẵn một phần)
+write('data/tat-ca-mau.json', json.dumps([{k: v for k, v in p.items() if k != 'slug'} for p in P], ensure_ascii=False, separators=(',', ':')))
 write('bao-gia-doanh-nghiep/index.html', qc_page())
 for k in list(state):
     if k not in dict(urls): del state[k]

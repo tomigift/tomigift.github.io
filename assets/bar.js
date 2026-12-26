@@ -6,7 +6,7 @@ if(i===0)return; /* trang chủ tự quản giỏ hàng */
 function lay(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function gio(){var g=lay('tomi_saved',[]);return Array.isArray(g)?g:[]}
 function ve(){var g=gio();document.querySelectorAll('.gio-n').forEach(function(x){x.textContent=g.length});
- document.querySelectorAll('[data-gio]').forEach(function(b){b.textContent=g.indexOf(b.getAttribute('data-gio'))>-1?'Xem giỏ hàng':'Thêm vào giỏ'})}
+ document.querySelectorAll('[data-gio]').forEach(function(b){(b.querySelector('span')||b).textContent=g.indexOf(b.getAttribute('data-gio'))>-1?'Xem giỏ hàng':'Thêm vào giỏ hàng'})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gio]');if(!b)return;var id=b.getAttribute('data-gio'),g=gio();
  if(g.indexOf(id)>-1){location.href='/#gio-hang';return}
  var sl=lay('tomi_sl',{});g.push(id);sl[id]=5;try{localStorage.setItem('tomi_saved',JSON.stringify(g));localStorage.setItem('tomi_sl',JSON.stringify(sl))}catch(x){}

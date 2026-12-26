@@ -145,7 +145,7 @@ h1,h2,.h2,.stat b,.nhom b{font-family:var(--disp)}h1 *,h2 *,.serif,.ft-s{font-st
 }
 .top-nav .gio{color:var(--burg2)}
 h1,h2,.mc-t,.cn b{font-weight:700}
-@media (max-width:760px){.top-nav a:not(.gio){display:none!important}.act .btn-zl{display:none}}
+@media (max-width:760px){.top-nav a:not(.gio){display:none!important}}
 .si{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;margin:6px 0 4px;padding:16px 18px;border:1px solid var(--gold);border-radius:14px;background:#fff}.si b{color:var(--burg);font-size:1.05rem}.si p{color:var(--muted);font-size:.9rem;line-height:1.55;max-width:560px}.si .cta{margin:0;flex:none}
 @media (max-width:760px){.si{display:block;padding:14px}.si .cta{margin-top:10px;display:grid;grid-template-columns:1fr;gap:8px}}
 .pr{font-family:var(--sans)}.btn-bg{color:var(--burg);border-color:var(--burg)}.top-nav{white-space:nowrap}
@@ -153,3 +153,7 @@ h1,h2,.mc-t,.cn b{font-weight:700}
 /* phông chữ to làm chữ đ giống d, nên tiêu đề trang con (có mã và giá) dùng phông có chân thường */
 h1,h2,.h2{font-family:var(--serif)}
 @media (max-width:760px){.chips{flex-wrap:wrap;overflow:visible}.chips a{padding:6px 11px;font-size:.8rem}}
+/* trang mẫu: nút chính là Thêm vào giỏ hàng, Báo giá và Zalo gọn hai bên */
+.btn-gio{gap:8px}.btn-gio svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media (max-width:760px){.act{grid-template-columns:auto minmax(0,1fr) auto}.act .btn{white-space:nowrap;padding:10px 9px;font-size:.84rem}.act .btn-gio{padding:10px 6px;gap:6px}.act .btn-bg{order:-1}.act .btn-zl{font-size:.8rem}}
+@media (max-width:374px){.act{grid-template-columns:1fr 1fr}.act .btn-gio{grid-column:1/-1;order:-2}}
