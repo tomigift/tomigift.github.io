@@ -21,7 +21,7 @@ nhanh: Quý doanh nghiệp gửi số lượng, ngân sách, ngày cần nhận 
 - Màu thương hiệu, nếu công ty có quy định riêng.
 - Lời chúc và tên người gửi, nếu muốn in thiệp.
 
-Chi tiết thiết kế và chi phí được thống nhất khi tư vấn. Quý doanh nghiệp duyệt mẫu xong mới sản xuất.
+TOMI GIFT nhận in logo từ 10 set. Chi tiết thiết kế và chi phí được thống nhất khi tư vấn. Quý doanh nghiệp duyệt mẫu xong mới sản xuất.
 
 ## Tin nhắn mẫu để nhận báo giá nhanh
 

@@ -210,11 +210,12 @@ TIN = ('<section class="tin" id="yen-tam"><h2>Xưởng thật, hàng thật</h2>
        '<ul class="tin-d"><li><b>Bảo hành kỹ thuật 100%%</b>Đổi mới 1 đổi 1 trong 48 giờ với mọi lỗi kỹ thuật.</li><li><b>Xuất hóa đơn VAT</b>Hàng thương hiệu, có hóa đơn chứng từ.</li>'
        '<li><b>Giao hàng toàn quốc</b>Đóng gói lên đến 2.000 phần quà/ngày.</li><li><b>Xưởng tại Hà Nội</b>Số 84A, ngõ 264, đường Ngọc Thụy, phường Bồ Đề.</li></ul></section>'
        ) % ''.join('<img src="/assets/nang-luc/%s-nho.jpg" alt="%s" loading="lazy" decoding="async" width="640" height="800">' % (a, e(b)) for a, b in TIN_ANH)
-# Chỉ ghi điều đã chốt trong bản chốt; tỷ lệ cọc, phí giao, số ngày làm hàng chưa công khai.
+# Chỉ ghi điều đã chốt trong bản chốt; in logo từ 10 set, làm hàng 3 đến 5 ngày (anh Toàn chốt 28/12/2026). Tỷ lệ cọc anh dặn KHÔNG ghi lên web.
 HOI_DAP = [('Giá đã gồm VAT chưa?', 'Chưa. Giá trên trang là giá sỉ, chưa bao gồm VAT. TOMI GIFT hỗ trợ xuất hóa đơn VAT.'),
            ('Đặt tối thiểu bao nhiêu set?', 'Khách doanh nghiệp không áp dụng số lượng tối thiểu chung. Khách sỉ, đại lý lấy từ 15–20 set, mỗi mã từ 5 set.'),
            ('Có giao hàng toàn quốc không?', 'Có. Phí và ngày giao được thống nhất theo số lượng, địa điểm của từng đơn trước khi làm hàng.'),
-           ('Có in logo công ty không?', 'Có. Vị trí logo và chi phí in được ghi trong báo giá, quý khách duyệt mẫu xong mới sản xuất.'),
+           ('Có in logo công ty không?', 'Có, nhận in logo từ 10 set. Vị trí logo và chi phí in được ghi trong báo giá, quý khách duyệt mẫu xong mới sản xuất.'),
+           ('Bao lâu thì có hàng?', 'Từ 3 đến 5 ngày, tùy số lượng và thời điểm. Ngày giao được hẹn cụ thể khi xác nhận đơn.'),
            ('Hàng lỗi thì xử lý thế nào?', 'Bảo hành kỹ thuật 100%, đổi mới 1 đổi 1 trong 48 giờ với mọi lỗi kỹ thuật. Quý khách báo qua hotline ' + PHONE_TXT + '.'),
            ('Nhận đơn đến khi nào?', 'Nhận đơn quà Tết đến 27/01/2027 (20 tháng Chạp). Đơn in logo nên đặt sớm để kịp duyệt mẫu.')]
 TRUOC_DAT = ('<section><h2>Đặt hàng diễn ra thế nào</h2><ol class="st"><li><b>Gửi đơn</b>Chọn số lượng, để lại số điện thoại. Chưa cần thanh toán.</li><li><b>Xác nhận</b>TOMI GIFT gọi lại chốt giá, ngày giao.</li>'
@@ -375,7 +376,7 @@ def bud_faq(b, ps):
     qa = [('Quà Tết %s gồm những mẫu nào?' % b[4],
            'Bộ sưu tập Tết 2027 của TOMI GIFT có %d mẫu set quà %s, giá sỉ từ %s đến %s mỗi set. Mỗi mẫu trong danh sách có ảnh thật và danh sách thành phần.' % (len(ps), b[4], vnd(min(pr)), vnd(max(pr)))),
           ('Giá trên website đã gồm VAT chưa?', 'Chưa. Giá sỉ chưa gồm VAT. TOMI GIFT hỗ trợ xuất hóa đơn VAT; giá số lượng lớn được xác nhận khi báo giá.'),
-          ('Có in logo doanh nghiệp lên set quà %s không?' % b[4], 'Có. TOMI GIFT cá nhân hóa bộ quà theo nhận diện thương hiệu của doanh nghiệp; mẫu và thiết kế được duyệt trước khi sản xuất.'),
+          ('Có in logo doanh nghiệp lên set quà %s không?' % b[4], 'Có, nhận in logo từ 10 set. TOMI GIFT cá nhân hóa bộ quà theo nhận diện thương hiệu của doanh nghiệp; mẫu và thiết kế được duyệt trước khi sản xuất.'),
           ('Đặt quà Tết 2027 muộn nhất khi nào?', 'TOMI GIFT nhận đơn quà Tết 2027 đến 20 tháng Chạp (27/01/2027). Đơn số lượng lớn nên liên hệ sớm để chủ động lịch giao.'),
           ('Có giao hàng ngoài Hà Nội không?', 'Có. Xưởng ở phường Bồ Đề, Hà Nội và giao hàng toàn quốc.')]
     return '<section><h2>Câu hỏi thường gặp</h2><dl class="fq">%s</dl></section>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(q), e(a)) for q, a in qa)
@@ -414,10 +415,10 @@ def lands():
                      '<h2>Chọn mẫu theo ngân sách</h2><ul class="bg">%s</ul></section>') % ''.join(
                 '<li><a href="/mau/%s/"><b>%s</b><span>%d mẫu</span></a></li>' % (b[3], b[1], sum(1 for p in P if bud(p) is b)) for b in BUD if any(bud(p) is b for p in P))
             faq = ('<section><h2>Câu hỏi thường gặp</h2><dl class="fq">'
-                   '<dt>Có in logo và thiết kế riêng không?</dt><dd>Có. TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp. Chi tiết thiết kế và chi phí được thống nhất khi tư vấn.</dd>'
+                   '<dt>Có in logo và thiết kế riêng không?</dt><dd>Có, nhận in logo từ 10 set. TOMI GIFT thiết kế bộ quà và cá nhân hóa theo nhận diện thương hiệu của doanh nghiệp. Chi tiết thiết kế và chi phí được thống nhất khi tư vấn.</dd>'
                    '<dt>Có duyệt mẫu trước khi sản xuất không?</dt><dd>Có. Mẫu, thành phần và thiết kế được hai bên thống nhất trước khi sản xuất.</dd>'
                    '<dt>Có xuất hóa đơn VAT không?</dt><dd>Có. TOMI GIFT hỗ trợ xuất hóa đơn VAT. Giá sỉ trên website chưa gồm VAT.</dd>'
-                   '<dt>Thời gian hoàn thiện đơn hàng bao lâu?</dt><dd>Thời gian phụ thuộc số lượng, mẫu và yêu cầu cá nhân hóa của từng đơn, được thống nhất cụ thể khi báo giá. Trong mùa cao điểm, quý khách nên liên hệ sớm để chủ động lịch giao.</dd>'
+                   '<dt>Thời gian hoàn thiện đơn hàng bao lâu?</dt><dd>Từ 3 đến 5 ngày, tùy số lượng và thời điểm. Ngày giao được hẹn cụ thể khi xác nhận đơn. Trong mùa cao điểm, quý khách nên liên hệ sớm để chủ động lịch giao.</dd>'
                    '</dl></section>')
             out.append((slug, landing(slug, h1 + ' 2027', 'Hộp quà Tết in logo công ty – Quà Tết doanh nghiệp 2027 | TOMI GIFT',
                 'Đặt hộp quà Tết, giỏ quà Tết in logo công ty theo yêu cầu cho doanh nghiệp; duyệt mẫu trước khi sản xuất, xuất hóa đơn VAT, giao toàn quốc. Zalo %s.' % PHONE_TXT,
@@ -583,7 +584,7 @@ def qc_nhom(ps):
         ra.append('<li id="%s"><h3>%s</h3><p>%s</p>%s</li>' % (i, e(t), e(d), ('<p class="qn-m"><b>Mẫu gợi ý</b>%s</p>' % ''.join(
             '<a href="#m-%s">%s, <span data-g="%s*1">%s</span></a>' % (p['slug'], e(p['code']), re.sub(r'[^0-9A-Z]', '', norm(p['code'])), vnd(p['price'])) for p in m)) if m else ''))
     return ('<section id="nguoi-nhan"><h2>Chọn quà theo người nhận</h2><ul class="qn">%s<li id="in-logo" class="qn-w"><h3>Hộp quà Tết in logo công ty</h3>'
-            '<p>Quý doanh nghiệp gửi logo, số lượng và ngân sách. TOMI GIFT tư vấn mẫu hộp phù hợp, thống nhất vị trí logo và chi phí in trong báo giá. Duyệt mẫu xong mới sản xuất.</p>'
+            '<p>Nhận in từ 10 set. Quý doanh nghiệp gửi logo, số lượng và ngân sách. TOMI GIFT tư vấn mẫu hộp phù hợp, thống nhất vị trí logo và chi phí in trong báo giá. Duyệt mẫu xong mới sản xuất.</p>'
             '<p><a class="btn btn-ln" href="#bao-gia">Gửi yêu cầu in logo</a></p></li></ul></section>') % ''.join(ra)
 
 # (đoạn của trang doanh nghiệp, đoạn thay cho trang sỉ)
@@ -591,7 +592,7 @@ SI_CHU = [
     ('<h1 class="hh">Quà Tết doanh nghiệp 2027</h1>', '<h1 class="hh">Giỏ, hộp quà Tết giá sỉ 2027</h1>'),
     ('Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp chọn mẫu, số lượng và để lại số điện thoại, TOMI GIFT đề xuất mẫu và gửi báo giá.',
      'Hàng lấy thẳng từ xưởng cho shop quà, tạp hóa, đại lý. Anh chị để lại số điện thoại, TOMI GIFT gọi lại và gửi báo giá sỉ.'),
-    ('<li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>',
+    ('<li>In logo từ 10 set, cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>',
      '<li>Giá sỉ áp dụng từ 15–20 set, mỗi mã từ 5 set</li><li>Kiểm tra thành phần, hình thức và số lượng trước khi xuất hàng</li>'),
     ('data-type="Doanh nghiệp đặt quà"', 'data-type="Khách sỉ, đại lý"'),
     ('<h2>Nhận báo giá</h2>', '<h2>Nhận báo giá sỉ</h2>'),
@@ -607,9 +608,9 @@ SI_CHU = [
     ('<b>Sản xuất, giao hàng</b>', '<b>Đóng gói, giao hàng</b>'),
     ('<dt>Đặt tối thiểu bao nhiêu set?</dt><dd>Khách doanh nghiệp không áp dụng số lượng tối thiểu chung. TOMI GIFT tư vấn theo số lượng thực tế của từng đơn.</dd>',
      '<dt>Lấy tối thiểu bao nhiêu set?</dt><dd>Giá sỉ áp dụng từ 15–20 set, mỗi mã từ 5 set.</dd>'),
-    ('<dt>Có in logo công ty không?</dt><dd>Có. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>',
+    ('<dt>Có in logo công ty không?</dt><dd>Có, nhận in logo từ 10 set. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>',
      '<dt>Đại lý có chính sách riêng không?</dt><dd>Có. Chính sách được gửi riêng cho từng anh chị khi TOMI GIFT liên hệ lại.</dd>'),
-    ('Tùy số lượng, mẫu và phần in logo, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.', 'Tùy số lượng và mẫu, được hẹn cụ thể khi báo giá. Anh chị nên đặt sớm để có hàng bán trước Tết.'),
+    ('Từ 3 đến 5 ngày, tùy số lượng và thời điểm, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.', 'Từ 3 đến 5 ngày, tùy số lượng và thời điểm, được hẹn cụ thể khi báo giá. Anh chị nên đặt sớm để có hàng bán trước Tết.'),
 ]
 def qc_page(si=False):
     ps = [BY[m] for m in QC_MA if m in BY and BY[m]['price'] and not alc(BY[m])]
@@ -650,7 +651,7 @@ def qc_page(si=False):
     s = s.replace('</head>', DAT_CSS, 1).replace('</head>', css, 1)
     body = ('<main><div class="wrap"><div class="qc-h"><div class="qc-a"><p class="ey">Xưởng tại Hà Nội</p><h1 class="hh">Quà Tết doanh nghiệp 2027</h1>'
             '<p class="lead">Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp chọn mẫu, số lượng và để lại số điện thoại, TOMI GIFT đề xuất mẫu và gửi báo giá.</p></div>'
-            '<div class="qc-b2"><ul class="it"><li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>'
+            '<div class="qc-b2"><ul class="it"><li>In logo từ 10 set, cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>'
             '<li>Nhận đơn quà Tết đến 27/01/2027 (20 tháng Chạp)</li></ul>'
             '<div class="cta"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo %s</a><a class="btn btn-ln" href="tel:%s">Gọi %s</a></div></div>'
             '<form class="qf" id="bao-gia" data-type="Doanh nghiệp đặt quà" novalidate><h2>Nhận báo giá</h2>'
@@ -668,11 +669,11 @@ def qc_page(si=False):
             '<section id="quy-trinh"><h2>Bốn bước đặt quà</h2><ol class="st"><li><b>Gửi nhu cầu</b>Chọn mẫu, số lượng, để lại số điện thoại.</li><li><b>Nhận báo giá</b>TOMI GIFT đề xuất mẫu phù hợp và báo giá theo số lượng.</li>'
             '<li><b>Duyệt mẫu</b>Chốt mẫu, thành phần, thiết kế logo và lịch giao.</li><li><b>Sản xuất, giao hàng</b>Đóng gói, kiểm tra và giao đến địa điểm đã thống nhất.</li></ol></section>'
             '<section><h2>Câu hỏi thường gặp</h2><dl class="fq"><dt>Đặt tối thiểu bao nhiêu set?</dt><dd>Khách doanh nghiệp không áp dụng số lượng tối thiểu chung. TOMI GIFT tư vấn theo số lượng thực tế của từng đơn.</dd>'
-            '<dt>Có in logo công ty không?</dt><dd>Có. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>'
+            '<dt>Có in logo công ty không?</dt><dd>Có, nhận in logo từ 10 set. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>'
             '<dt>Có xuất hóa đơn VAT không?</dt><dd>Có. Giá trên trang chưa gồm VAT.</dd>'
             '<dt>Hàng lỗi thì xử lý thế nào?</dt><dd>Bảo hành kỹ thuật 100%%, đổi mới 1 đổi 1 trong 48 giờ với mọi lỗi kỹ thuật.</dd>'
             '<dt>Phí giao hàng tính thế nào?</dt><dd>Giao toàn quốc, phí được thống nhất theo số lượng và địa điểm khi báo giá.</dd>'
-            '<dt>Bao lâu thì nhận được hàng?</dt><dd>Tùy số lượng, mẫu và phần in logo, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.</dd></dl></section>'
+            '<dt>Bao lâu thì nhận được hàng?</dt><dd>Từ 3 đến 5 ngày, tùy số lượng và thời điểm, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.</dd></dl></section>'
             '</div></main>\n') % (ZALO, PHONE_TXT, PHONE, PHONE_TXT, qm, e(san['code']), chon_sl(sl0), vnd(san['price'] * sl0), e(san['code']), TIN, si_nhom(ps) if si else qc_nhom(ps), len(ps), ''.join(map(the, ps)))
     if si:
         for a, b in SI_CHU:

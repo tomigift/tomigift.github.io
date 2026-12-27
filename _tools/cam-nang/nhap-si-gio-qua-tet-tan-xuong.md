@@ -31,6 +31,7 @@ Lấy tại xưởng thì hỏi được trực tiếp mã nào đang có, mã n
 | Biến động giá | Một số mã có thể tăng 2 đến 5% lúc cao điểm, nên xác nhận lại khi chốt |
 | Mẫu mã | {{so tong}} mẫu, gồm {{so gio-qua-tet}} mẫu giỏ và {{so hop-qua-tet}} mẫu hộp |
 | Hàng lỗi, thiếu | Lỗi kỹ thuật: đổi mới 1 đổi 1 trong 48 giờ. Thiếu số lượng: báo ngay để xử lý |
+| Thời gian làm hàng | Từ 3 đến 5 ngày, tùy số lượng và thời điểm |
 | Hạn nhận đơn Tết | Hết ngày 27/01/2027 |
 
 ## Chọn mã để nhập

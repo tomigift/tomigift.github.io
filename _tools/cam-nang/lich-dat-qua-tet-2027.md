@@ -19,7 +19,7 @@ nhanh: Mùng 1 Tết Đinh Mùi là Thứ Bảy 06/02/2027. Đơn in logo nên c
 | 30/01/2027 (23 tháng Chạp) | Ngày ông Công ông Táo, nhiều nơi bắt đầu nghỉ dần |
 | 06/02/2027 | Mùng 1 Tết Đinh Mùi |
 
-Các mốc trên là gợi ý để không bị gấp. Thời gian hoàn thiện thật phụ thuộc số lượng, mẫu và phần in ấn của từng đơn, hai bên chốt cụ thể khi báo giá.
+Các mốc trên là gợi ý để không bị gấp. TOMI GIFT làm hàng từ 3 đến 5 ngày, tùy số lượng và thời điểm, hai bên chốt cụ thể khi báo giá.
 
 ## Khi nào nên tặng quà Tết?
 
