@@ -13,15 +13,14 @@ var S=(u.utm_source||'').toLowerCase(),N=S==='tiktok'?'Từ quảng cáo TikTok'
 if(S==='tiktok')document.documentElement.classList.add('tu-tt');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
  if(h.indexOf('zalo.me')>-1)ev('click_zalo',{link:h});else if(h.indexOf('tel:')===0)ev('click_phone',{link:h});
- var m=a.getAttribute('data-ma');if(m){f.code.value=m;ev('request_quote',{items:m});f.scrollIntoView({behavior:'smooth'});f.elements.name.focus({preventScroll:true})}});
+ var m=a.getAttribute('data-ma');if(m){f.code.value=m;ev('request_quote',{items:m});f.scrollIntoView({behavior:'smooth'});f.elements.phone.focus({preventScroll:true})}});
 f.addEventListener('submit',function(e){e.preventDefault();if(busy||f.website.value)return;
  var v=function(n){return f.elements[n].value.trim()},ph=v('phone').replace(/[\s.\-()]/g,'');
  function bad(n,t){say(t,true);f.elements[n].focus()}
- if(!f.elements.name.value.trim())return say('Vui lòng nhập họ tên người liên hệ.',true),f.elements.name.focus();
  if(!/^(\+?84|0)\d{9,10}$/.test(ph))return bad('phone','Số điện thoại chưa đúng. VD: 0938 455 222.');
  if(!f.ok.checked)return bad('ok','Vui lòng đánh dấu đồng ý để TOMI GIFT liên hệ lại.');
  if(!rid)rid=window.crypto&&crypto.randomUUID?crypto.randomUUID():'r'+Date.now().toString(36);
- var d={name:f.elements.name.value.trim(),phone:ph,type:f.getAttribute('data-type')||'Doanh nghiệp đặt quà',company:v('company'),qty:v('qty'),budget:v('budget'),time:'Chưa xác định',custom:'Chưa xác định',items:v('code')?[{code:v('code'),qty:''}]:[],code:v('code'),note:N,page:location.href.split(/[?#]/)[0],referrer:document.referrer.split('?')[0],request_id:rid};
+ var d={name:v('name')||'Chưa ghi tên',phone:ph,type:f.getAttribute('data-type')||'Doanh nghiệp đặt quà',company:v('company'),qty:v('qty'),budget:v('budget'),time:'Chưa xác định',custom:'Chưa xác định',items:v('code')?[{code:v('code'),qty:''}]:[],code:v('code'),note:N,page:location.href.split(/[?#]/)[0],referrer:document.referrer.split('?')[0],request_id:rid};
  K.forEach(function(k){d[k]=u[k]||''});
  busy=true;bt.disabled=true;bt.textContent='Đang gửi...';say('');
  fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||j.ok!==true)throw 0;

@@ -583,6 +583,10 @@ def qc_page(si=False):
                 '<span class="mc-p"><span data-g="%s*1">%s</span><small>giá sỉ / set</small></span><p class="qc-i">%s</p>'
                 '<button type="button" class="btn btn-ln qc-b" data-ma="%s">Báo giá mẫu này</button></li>') % (
                 p['slug'], e(bia(p)), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']))
+    dau = ''.join('<a href="#m-%s"><img src="%s" alt="%s" width="300" height="300" decoding="async"><span data-g="%s*1">%s</span></a>' % (
+        p['slug'], e(thumb(bia(p), 360)), e('Set quà ' + p['code']), re.sub(r'[^0-9A-Z]', '', norm(p['code'])), vnd(p['price']))
+        for p in (BY[m] for m in (('2723xd', '2771d', '2715d') if si else ('2706d', '2742', '2773'))) if p in ps)
+    dau = '<div class="qc-dau">%s</div><p class="qc-dau-g">Giá sỉ / set, chưa gồm VAT</p>' % dau
     if si:
         s = head('Giỏ quà Tết, hộp quà Tết giá sỉ 2027 cho shop, đại lý | TOMI GIFT',
                  'Giỏ quà Tết, hộp quà Tết giá sỉ 2027 tại xưởng Hà Nội: %d mẫu không rượu kèm giá sỉ, lấy từ 15–20 set, mỗi mã từ 5 set. Để lại số để nhận báo giá sỉ.' % len(ps),
@@ -599,19 +603,20 @@ def qc_page(si=False):
            '.qf label{display:block;font-weight:700;font-size:.86rem;margin-bottom:12px}.qf input:not([type=checkbox]),.qf select{display:block;width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1px solid #cdbfa9;border-radius:10px;font:400 16px var(--sans);background:#fff;color:var(--text)}'
            '.qf .ok{display:flex;gap:10px;font-weight:400;color:var(--muted)}.qf .ok input{width:18px;height:18px;margin-top:3px;flex:none}.qf .btn{width:100%}.qf .hp{position:absolute;left:-9999px}'
            '.qf-s{margin-top:10px;font-size:.9rem}.qf-s.err{color:#b3261e}.qf-s a{font-weight:700;text-decoration:underline}.qf-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}'
+           '.qc-dau{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.qc-dau a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:center}.qc-dau img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.qc-dau span{display:block;padding:6px 2px;font-weight:700;font-size:.92rem}.qc-dau-g{color:var(--muted);font-size:.8rem;margin-top:6px}'
            '.qc-i{color:var(--muted);font-size:.84rem;line-height:1.5;padding:0 12px 12px}.qc-b{margin:auto 12px 14px;min-height:44px;padding:8px 12px;font-size:.88rem;background:#fff}'
            '.qn{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.qn>li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:90px}.qn h3{font-size:1.15rem;margin:0 0 8px}.qn p{margin:0 0 12px}.qn p:last-child{margin:0}.qn-w{grid-column:1/-1}'
            '.qn-m b{display:block;font-size:.86rem;margin-bottom:6px}.qn-m a{display:inline-block;padding:9px 12px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:10px;font-size:.88rem}.grid .mc{scroll-margin-top:90px}@media(max-width:700px){.qn,.qn-3{grid-template-columns:1fr!important}}'
-           '@media(max-width:860px){.qc-h{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "b";grid-template-rows:none;gap:18px;padding-top:20px}}@media(max-width:480px){.qc-i{font-size:.78rem}.top-nav{gap:10px}.logo b{display:none}}</style></head>')
+           '@media(max-width:860px){.qc-a .lead{display:none}.qc-h{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "b";grid-template-rows:none;gap:18px;padding-top:20px}}@media(max-width:480px){.qc-i{font-size:.78rem}.top-nav{gap:10px}.logo b{display:none}}</style></head>')
     s = s.replace('</head>', css, 1)
     body = ('<main><div class="wrap"><div class="qc-h"><div class="qc-a"><p class="ey">Xưởng tại Hà Nội</p><h1 class="hh">Quà Tết doanh nghiệp 2027</h1>'
-            '<p class="lead">Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp để lại số lượng và ngân sách, TOMI GIFT đề xuất mẫu và gửi báo giá.</p></div>'
+            '<p class="lead">Quà Tết cho nhân viên, khách hàng và đối tác, có in logo công ty. Quý doanh nghiệp để lại số lượng và ngân sách, TOMI GIFT đề xuất mẫu và gửi báo giá.</p>%s</div>'
             '<div class="qc-b2"><ul class="it"><li>In logo và cá nhân hóa theo nhận diện của doanh nghiệp</li><li>Duyệt mẫu, thành phần, thiết kế trước khi sản xuất</li>'
             '<li>Hỗ trợ xuất hóa đơn VAT, hàng có hóa đơn chứng từ</li><li>Công suất đóng gói lên đến 2.000 phần quà/ngày, giao hàng toàn quốc</li><li>Nhận đơn quà Tết đến 27/01/2027 (20 tháng Chạp)</li></ul>'
             '<div class="cta"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo %s</a><a class="btn btn-ln" href="tel:%s">Gọi %s</a></div></div>'
             '<form class="qf" id="bao-gia" data-type="Doanh nghiệp đặt quà" novalidate><h2>Nhận báo giá</h2>'
-            '<label>Họ tên người liên hệ *<input name="name" autocomplete="name" maxlength="80" required></label>'
             '<label>Số điện thoại (Zalo) *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx" required></label>'
+            '<label>Họ tên người liên hệ<input name="name" autocomplete="name" maxlength="80"></label>'
             '<label>Tên công ty<input name="company" autocomplete="organization" maxlength="120"></label>'
             '<div class="qf-2"><label>Số lượng (set)<input name="qty" type="number" inputmode="numeric" min="1" max="1000000"></label>'
             '<label>Ngân sách mỗi set<select name="budget"><option>Chưa xác định</option><option>Dưới 300.000đ</option><option>300.000đ – dưới 500.000đ</option><option>500.000đ – dưới 800.000đ</option><option>800.000đ – 1.000.000đ</option><option>Trên 1.000.000đ</option></select></label></div>'
@@ -627,7 +632,7 @@ def qc_page(si=False):
             '<dt>Có in logo công ty không?</dt><dd>Có. Chi tiết thiết kế và chi phí in được thống nhất khi báo giá, duyệt mẫu xong mới sản xuất.</dd>'
             '<dt>Có xuất hóa đơn VAT không?</dt><dd>Có. Giá trên trang chưa gồm VAT.</dd>'
             '<dt>Bao lâu thì nhận được hàng?</dt><dd>Tùy số lượng, mẫu và phần in logo, được hẹn cụ thể khi báo giá. Quý doanh nghiệp nên đặt sớm để chủ động lịch giao.</dd></dl></section>'
-            '</div></main>\n') % (ZALO, PHONE_TXT, PHONE, PHONE_TXT, si_nhom(ps) if si else qc_nhom(ps), len(ps), ''.join(map(the, ps)))
+            '</div></main>\n') % (dau, ZALO, PHONE_TXT, PHONE, PHONE_TXT, si_nhom(ps) if si else qc_nhom(ps), len(ps), ''.join(map(the, ps)))
     if si:
         for a, b in SI_CHU:
             if body.count(a) != 1: sys.exit('Trang báo giá sỉ: không khớp đoạn "%s"' % a[:60])
