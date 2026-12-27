@@ -26,7 +26,7 @@ nhanh: Nên chọn quà không rượu khi tặng số đông, tặng gia đình
 | {{ma 2773}} | {{mon 2773}}: trà, socola, bánh | {{gia 2773}} |
 | {{ma 2768}} | {{mon 2768}}, kiểu vali: bánh, kẹo, socola, trà | {{gia 2768}} |
 
-Giá sỉ tham khảo cho một set, chưa gồm VAT và phí vận chuyển.
+Giá sỉ một set, chưa gồm VAT và phí vận chuyển.
 
 {{mau 2723xd 2758 2763 2768}}
 

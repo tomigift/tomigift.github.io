@@ -22,7 +22,7 @@ nhanh: Nên chọn set nhiều món quen, cả nhà cùng dùng được, dễ m
 | {{ma 2758}} | {{mon 2758}}: 3 loại bánh, xoài sấy, trà, socola, táo đỏ | {{gia 2758}} | {{gia 2758*50}} | {{gia 2758*100}} | {{gia 2758*200}} |
 | {{ma 2742}} | {{mon 2742}}: trà, cà phê, ô mai, 2 loại bánh, socola, kẹo táo đỏ, óc chó | {{gia 2742}} | {{gia 2742*50}} | {{gia 2742*100}} | {{gia 2742*200}} |
 
-Cả ba mẫu đều không rượu. Bảng tính theo giá sỉ tham khảo, chưa gồm VAT và phí vận chuyển. Đơn số lượng lớn được báo giá riêng.
+Cả ba mẫu đều không rượu. Bảng tính theo giá sỉ, chưa gồm VAT và phí vận chuyển. Đơn số lượng lớn được báo giá riêng.
 
 {{mau 2706d 2710d 2758 2742}}
 

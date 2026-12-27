@@ -21,7 +21,7 @@ Khoản chi lấy từ nguồn nào và mỗi suất được bao nhiêu phải 
 | {{ma 2710d}} | {{mon 2710d}}: 2 loại bánh, ô mai, kẹo Nougat, trà | {{gia 2710d}} | {{gia 2710d*100}} | {{gia 2710d*300}} | {{gia 2710d*500}} |
 | {{ma 2758}} | {{mon 2758}}: 3 loại bánh, xoài sấy, trà, socola, táo đỏ | {{gia 2758}} | {{gia 2758*100}} | {{gia 2758*300}} | {{gia 2758*500}} |
 
-Cả ba mẫu đều không rượu. Số tiền tính theo giá sỉ tham khảo, chưa gồm VAT và phí vận chuyển. Khi trình duyệt kinh phí, nhớ cộng thêm hai khoản này. Đơn số lượng lớn được báo giá riêng.
+Cả ba mẫu đều không rượu. Số tiền tính theo giá sỉ, chưa gồm VAT và phí vận chuyển. Khi trình duyệt kinh phí, nhớ cộng thêm hai khoản này. Đơn số lượng lớn được báo giá riêng.
 
 {{mau 2706d 2710d 2758 2742}}
 

@@ -33,7 +33,7 @@ Ví dụ: 80 nhân viên dùng mẫu {{ma 2758}}, 20 đối tác dùng mẫu {{m
 
 ## Ba điều nên hỏi trước khi chốt
 
-- Giá đã gồm VAT chưa? Giá trên web TOMI GIFT là giá sỉ tham khảo, chưa gồm VAT.
+- Giá đã gồm VAT chưa? Giá trên web TOMI GIFT là giá sỉ, chưa gồm VAT.
 - Trong nhóm nhận quà có người kiêng rượu không? Nếu có, chọn [mẫu không rượu](/cam-nang/qua-tet-khong-ruou-tang-ai/) cho cả nhóm sẽ gọn hơn.
 - Có in logo không? Nếu có, cần thêm thời gian lên mẫu và duyệt mẫu. Xem [quy trình đặt quà và in logo](/cam-nang/dat-qua-tet-doanh-nghiep-in-logo-vat/).
 

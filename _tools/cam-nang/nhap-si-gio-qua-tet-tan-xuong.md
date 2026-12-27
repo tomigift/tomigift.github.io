@@ -30,7 +30,7 @@ Lấy tại xưởng thì hỏi được trực tiếp mã nào đang có, mã n
 | VAT, vận chuyển | Chưa nằm trong giá; có hỗ trợ xuất hoá đơn VAT |
 | Biến động giá | Một số mã có thể tăng 2 đến 5% lúc cao điểm, nên xác nhận lại khi chốt |
 | Mẫu mã | {{so tong}} mẫu, gồm {{so gio-qua-tet}} mẫu giỏ và {{so hop-qua-tet}} mẫu hộp |
-| Hàng lỗi, thiếu | Báo ngay để cùng xử lý, cách xử lý thống nhất theo từng đơn |
+| Hàng lỗi, thiếu | Lỗi kỹ thuật: đổi mới 1 đổi 1 trong 48 giờ. Thiếu số lượng: báo ngay để xử lý |
 | Hạn nhận đơn Tết | Hết ngày 27/01/2027 |
 
 ## Chọn mã để nhập

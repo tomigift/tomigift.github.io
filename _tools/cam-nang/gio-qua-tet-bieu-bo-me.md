@@ -28,7 +28,7 @@ Nếu ông bà đang ăn kiêng món gì, hãy hỏi người ở cùng nhà tr�
 | {{ma 2746}} | {{mon 2746}}: vang, trà, 2 loại bánh, xoài sấy, táo đỏ, nho, socola, kẹo | Nhà đông con cháu | {{gia 2746}} |
 | {{ma 2720t}} | {{mon 2720t}}: vang, trà, cà phê, 2 loại bánh, táo đỏ phủ sữa, socola | Nhà hay có khách | {{gia 2720t}} |
 
-Giá trong bảng là giá sỉ tham khảo, chưa gồm VAT và phí vận chuyển. Mua một hai giỏ để biếu thì giá lẻ sẽ khác, Quý khách nhắn mã để được báo đúng giá.
+Giá trong bảng là giá sỉ, chưa gồm VAT và phí vận chuyển. Mua một hai giỏ để biếu thì giá lẻ sẽ khác, Quý khách nhắn mã để được báo đúng giá.
 
 {{mau 2701d 2767d 2746 2720t}}
 

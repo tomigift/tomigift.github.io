@@ -38,7 +38,7 @@ Phần trong ngoặc vuông là chỗ cần điền.
 
 ## Ví dụ bảng dự toán
 
-Ba mẫu hộp không rượu, tính theo giá sỉ tham khảo:
+Ba mẫu hộp không rượu, tính theo giá sỉ:
 
 | Mẫu | Số món | Đơn giá | 30 suất | 50 suất | 100 suất |
 | {{ma 2706d}} | {{mon 2706d}} | {{gia 2706d}} | {{gia 2706d*30}} | {{gia 2706d*50}} | {{gia 2706d*100}} |

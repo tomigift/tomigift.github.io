@@ -26,7 +26,7 @@ nhanh: Với khách VIP, quà đúng người quan trọng hơn quà đắt. Nê
 | {{ma 2774}} | Khách VIP, lãnh đạo | Có vang | {{gia 2774}} |
 | {{ma 2775}} | Khách VIP, lãnh đạo | Có vang | {{gia 2775}} |
 
-Giá sỉ tham khảo cho một set, chưa gồm VAT và phí vận chuyển.
+Giá sỉ một set, chưa gồm VAT và phí vận chuyển.
 
 {{mau 2773 2768 2735 2774}}
 

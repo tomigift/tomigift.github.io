@@ -73,7 +73,7 @@ Muốn so cho công bằng, hãy lấy giá vốn vừa tính đặt cạnh mộ
 - {{ma 2767d}}, {{mon 2767d}}, có vang: {{gia 2767d}}.
 - {{ma 2704d}}, {{mon 2704d}}, có vang, trà và cà phê: {{gia 2704d}}.
 
-Đây là giá sỉ tham khảo, chưa gồm VAT và phí vận chuyển. Đại lý và khách sỉ đặt đơn đầu tối thiểu 20 set, mỗi mã từ 5 set.
+Đây là giá sỉ, chưa gồm VAT và phí vận chuyển. Đại lý và khách sỉ đặt đơn đầu tối thiểu 20 set, mỗi mã từ 5 set.
 
 {{mau 2701d 2767d 2704d 2746}}
 
