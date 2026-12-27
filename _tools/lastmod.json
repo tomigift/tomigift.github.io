@@ -4,12 +4,16 @@
 "h": "69a24b2a67ff4f2c58b29e032d36112af09107e6"
 },
 "/cam-nang/": {
-"d": "2026-12-26",
-"h": "cbef3ae5c955e299c862e5e77f44e740b2dcf8c0"
+"d": "2026-12-27",
+"h": "22e0bf1c16efabbc6dc911a201d9b271b158d663"
 },
 "/cam-nang/cach-goi-gio-qua-tet/": {
 "d": "2026-12-26",
 "h": "5890a7e46340abdf0f12e8fa43cbaac9410793b7"
+},
+"/cam-nang/cach-trang-tri-gio-qua-tet/": {
+"d": "2026-12-27",
+"h": "770caa61c8250ce6621b6d54d899df87c1a66184"
 },
 "/cam-nang/dat-qua-tet-doanh-nghiep-in-logo-vat/": {
 "d": "2026-12-26",
@@ -66,6 +70,10 @@
 "/cam-nang/qua-tet-nhan-vien-nen-tang-gi/": {
 "d": "2026-12-26",
 "h": "57129e8b3134c402b46709938e17d8da197f9a7b"
+},
+"/cam-nang/to-trinh-mua-qua-tet/": {
+"d": "2026-12-27",
+"h": "69ee1c6af543569a709b9377f9ecd94979e095a1"
 },
 "/cam-nang/tu-lam-gio-qua-tet-tai-nha/": {
 "d": "2026-12-26",
@@ -720,8 +728,8 @@
 "h": "050cc91c8890047c9cc77e681ad5adfd9ee7c1a0"
 },
 "/mau/qua-tet-mau-do/": {
-"d": "2026-12-26",
-"h": "b31e76dfea9162f7aed744632c3db75e4af501fc"
+"d": "2026-12-27",
+"h": "70347849401e01cabb234b9080c47471daf2be3a"
 },
 "/mau/qua-tet-tren-1-trieu/": {
 "d": "2026-12-26",
