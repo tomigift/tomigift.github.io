@@ -1217,9 +1217,9 @@ h1,h2,h3,.serif{font-weight:700!important}
         <h3 id="qf-t">Nhận báo giá</h3>
         <p class="qf-req">Mục có dấu * là bắt buộc.</p>
         <div class="qf-grid">
-          <label>Họ tên người liên hệ *<input name="name" id="qf-name" autocomplete="name" required maxlength="80" aria-describedby="e-name"><span class="qf-e" id="e-name"></span></label>
+          <label>Họ tên người liên hệ<input name="name" id="qf-name" autocomplete="name" maxlength="80" aria-describedby="e-name"><span class="qf-e" id="e-name"></span></label>
           <label>Số điện thoại *<input name="phone" id="qf-phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx" maxlength="20" aria-describedby="e-phone"><span class="qf-e" id="e-phone"></span></label>
-          <label>Nhóm khách hàng *<select name="type" id="qf-type" required aria-describedby="e-type"><option value="">Chọn nhóm khách hàng</option><option>Doanh nghiệp đặt quà</option><option>Cộng tác viên</option><option>Khách sỉ, đại lý</option><option>Nhà phân phối</option></select><span class="qf-e" id="e-type"></span></label>
+          <label>Nhóm khách hàng<select name="type" id="qf-type" aria-describedby="e-type"><option value="">Chọn nhóm khách hàng</option><option>Doanh nghiệp đặt quà</option><option>Cộng tác viên</option><option>Khách sỉ, đại lý</option><option>Nhà phân phối</option></select><span class="qf-e" id="e-type"></span></label>
           <div class="wide qf-items"><span class="qf-il">Mẫu quan tâm</span><ul id="qf-items" aria-live="polite"></ul><div class="qf-add"><label class="sr-only" for="qf-code">Thêm mã sản phẩm</label><input id="qf-code" placeholder="Nhập mã, VD: 2712V" maxlength="20" autocomplete="off"><button type="button" class="btn btn-line-r btn-sm" id="qf-addbtn">Thêm mã</button></div></div>
           <details class="wide qf-more" id="qf-more"><summary>Bổ sung thông tin <span>(không bắt buộc: doanh nghiệp, số lượng, ngân sách, thời gian, ghi chú)</span></summary><div class="qf-grid">
           <label>Tên doanh nghiệp<input name="company" id="qf-company" autocomplete="organization" maxlength="120"></label>
@@ -1743,14 +1743,13 @@ $$('#bao-gia input,#bao-gia select').forEach(function(x){x.addEventListener('inp
 qf.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
  $$('#bao-gia .qf-e').forEach(function(x){x.textContent=''});$$('#bao-gia .invalid').forEach(function(x){x.classList.remove('invalid');x.removeAttribute('aria-invalid')});
  var f=collect(),bad=[];var ph=f.phone.replace(/[\s.\-()]/g,'');
- if(!f.name){err('name','Vui lòng nhập họ tên người liên hệ.',$('#qf-name'));bad.push($('#qf-name'))}
  if(!/^(\+?84|0)\d{9,10}$/.test(ph)){err('phone','Số điện thoại chưa đúng. VD: 0938 455 222.',$('#qf-phone'));bad.push($('#qf-phone'))}
- if(!f.type){err('type','Vui lòng chọn nhóm khách hàng.',$('#qf-type'));bad.push($('#qf-type'))}
  if(!$('#qf-ok').checked){err('ok','Vui lòng đánh dấu đồng ý để TOMI GIFT liên hệ lại.',$('#qf-ok'));bad.push($('#qf-ok'))}
  if(bad.length){bad[0].focus();setS('Vui lòng kiểm tra lại '+bad.length+' mục được đánh dấu.',true);return}
  if(qf.website&&qf.website.value)return;
  if(!TOMI.formEndpoint){setS('Hệ thống nhận yêu cầu chưa được kết nối nên <b>yêu cầu chưa được gửi đi</b>. Quý khách bấm "Sao chép để gửi qua Zalo" hoặc gọi 0938 455 222. Thông tin đã nhập vẫn được giữ nguyên.',true);return}
  if(!reqId)reqId=uid();f.request_id=reqId;f.phone=ph;
+ if(!f.name)f.name='Chưa ghi tên';if(!f.type){f.type='Doanh nghiệp đặt quà';f.note=('(Khách chưa chọn nhóm) '+f.note).trim()}
  busy=true;qsend.disabled=true;qsend.textContent='Đang gửi...';setS('Đang gửi yêu cầu, vui lòng chờ trong giây lát.');
  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
  fetch(TOMI.formEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(f),signal:ctl?ctl.signal:undefined})
