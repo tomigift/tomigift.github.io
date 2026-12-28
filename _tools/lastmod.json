@@ -4,8 +4,12 @@
 "h": "b87666cf15388e89ace0bb621a966ea7063bc527"
 },
 "/cam-nang/": {
-"d": "2026-12-27",
-"h": "22e0bf1c16efabbc6dc911a201d9b271b158d663"
+"d": "2026-12-28",
+"h": "cc8c11dd5f0f532ddb9deb45a8782f3051c01813"
+},
+"/cam-nang/bao-gia-qua-tet/": {
+"d": "2026-12-28",
+"h": "1d7589153970bc24181c75daa7032f2b95d68233"
 },
 "/cam-nang/cach-goi-gio-qua-tet/": {
 "d": "2026-12-26",
@@ -22,6 +26,10 @@
 "/cam-nang/gio-qua-tet-bieu-bo-me/": {
 "d": "2026-12-27",
 "h": "a69de509513e55bb2b2fae1318def4709da0e018"
+},
+"/cam-nang/hop-dong-mua-ban-qua-tet/": {
+"d": "2026-12-28",
+"h": "a16e646b3b729db7c0ff7be60e73e5a960be8713"
 },
 "/cam-nang/hop-qua-tet-gom-nhung-gi/": {
 "d": "2026-12-26",
