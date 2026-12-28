@@ -113,6 +113,8 @@ def merge(live):  # giống hàm merge() trong index.html
         m = re.match(r'^(\d+)(\D*)', norm(p['code'])); return (int(m.group(1)), m.group(2))
     return sorted(out, key=key)
 
+# trang chủ gọi luu.js bằng địa chỉ ghi tay: lệch bản thì dừng để sửa ?v= trong index.html
+if 'luu.js?v=' + hashlib.sha1(open(os.path.join(ROOT, 'assets/luu.js'), 'rb').read()).hexdigest()[:8] not in idx: sys.exit('index.html: đổi ?v= của assets/luu.js')
 live = load_live()
 P = [p for p in (merge(live) if live else PDATA) if p.get('show', True) and p['images']]
 if not P: sys.exit('Không có mẫu nào, dừng.')
@@ -240,7 +242,7 @@ def page(p):
     path = '/mau/%s/' % p['slug']
     ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), ('Set ' + p['code'], path)])
     imgs = p['images']
-    gal = '<div class="g-main"><img id="gm" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"></div>' % (e(thumb(first, 1000)), e(imgs[0].get('alt') or 'Set quà ' + p['code']))
+    gal = '<div class="g-main"><img id="gm" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"><button type="button" class="nut-luu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Lưu ảnh</button></div>' % (e(thumb(first, 1000)), e(imgs[0].get('alt') or 'Set quà ' + p['code']))
     if len(imgs) > 1:
         gal += '<div class="g-th">' + ''.join(
             '<button type="button" data-src="%s"%s aria-label="Ảnh %d"><img src="%s" alt="%s" loading="lazy" width="120" height="120"></button>'
@@ -270,7 +272,7 @@ def page(p):
     # điện thoại: thanh Zalo, Thêm giỏ, Đặt hàng thay menu đáy và 3 nút tròn, chỉ ở trang mẫu
     bar = ('<div class="dk"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Zalo</a><button type="button" class="btn btn-ln" data-gio="%s"><span class="sr">Thêm vào giỏ hàng</span><b aria-hidden="true">Thêm giỏ</b></button>'
            '<button type="button" class="btn btn-red" data-dat>Đặt hàng</button></div>\n') % (ZALO, e(p['id'])) + re.sub(r'<nav class="mbar".*?</nav>', '', thanh(), flags=re.S) + (
-           '<script src="%s" data-api="%s" defer></script>\n' % (ban('dat.js'), e(ENDPOINT)))
+           '<script src="%s" data-api="%s" defer></script>\n<script src="%s" defer></script>\n' % (ban('dat.js'), e(ENDPOINT), ban('luu.js')))
     ld = [ldb, product_ld(p, t, path)] if p['price'] else ldb
     return head(ttl, desc, path, thumb(first, 1000), ld).replace('</head>\n<body>', DAT_CSS + '\n<body class="co-dk">', 1) + body + FOOT + bar + js + '</body>\n</html>\n'
 
