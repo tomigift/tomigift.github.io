@@ -15,6 +15,10 @@ nhanh: Nên chọn set nhiều món quen, cả nhà cùng dùng được, dễ m
 3. **Đồng đều:** cùng một mẫu cho cùng một nhóm để không ai phải so sánh.
 4. **Có lời cảm ơn:** một tấm thiệp ngắn ghi tên công ty làm món quà ấm hơn. Có thể lấy ý từ bài [lời chúc Tết khách hàng, đối tác và nhân viên](/cam-nang/loi-chuc-tet-khach-hang-doi-tac/).
 
+## Thế nào là quà Tết thiết thực cho nhân viên?
+
+Một nhân viên xách quà lên xe về quê chỉ cần mở ra là dùng được: trà tiếp khách, bánh kẹo bày mâm, hạt và quả sấy cho cả nhà. Trước khi chốt, thử hỏi vài người trong công ty năm ngoái món nào hết trước, món nào còn nguyên qua rằm.
+
 ## Chi phí quà Tết cho nhân viên
 
 | Mẫu | Trong set có gì | Giá sỉ | 50 người | 100 người | 200 người |

@@ -4,8 +4,8 @@
 "h": "3437ade8de4e858f5737a02f948ded581dcb4fce"
 },
 "/cam-nang/": {
-"d": "2026-12-28",
-"h": "cc8c11dd5f0f532ddb9deb45a8782f3051c01813"
+"d": "2026-12-29",
+"h": "eadf34383b395a1e5704b7767b432a98363b2bb5"
 },
 "/cam-nang/bao-gia-qua-tet/": {
 "d": "2026-12-28",
@@ -15,9 +15,17 @@
 "d": "2026-12-29",
 "h": "9fcf0c48a094fc50def2dbc6a5639368a2c19972"
 },
+"/cam-nang/cach-noi-khi-tang-qua-tet/": {
+"d": "2026-12-29",
+"h": "930a910b4c955c8db0d4c9a6ce1f8303ff64a8f2"
+},
 "/cam-nang/cach-trang-tri-gio-qua-tet/": {
 "d": "2026-12-27",
 "h": "770caa61c8250ce6621b6d54d899df87c1a66184"
+},
+"/cam-nang/content-ban-gio-qua-tet/": {
+"d": "2026-12-29",
+"h": "0dfbf97410954b578d125290b3c5ac7bfabab504"
 },
 "/cam-nang/dat-qua-tet-doanh-nghiep-in-logo-vat/": {
 "d": "2026-12-27",
@@ -76,8 +84,8 @@
 "h": "b9b03e8fdebe182212a58684f69be55be225ae06"
 },
 "/cam-nang/qua-tet-nhan-vien-nen-tang-gi/": {
-"d": "2026-12-27",
-"h": "e666fc5e85a1d2ac526edb408a89fcf06c5cfbcf"
+"d": "2026-12-29",
+"h": "2dbf53fb3c428a2b3e7f4300d8b1536fb8385268"
 },
 "/cam-nang/to-trinh-mua-qua-tet/": {
 "d": "2026-12-27",
