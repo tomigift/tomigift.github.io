@@ -96,6 +96,7 @@ def merge(live):  # giống hàm merge() trong index.html
         for a in p.get('aliases') or []: byK[norm(a)] = p
     for r in live:
         k = norm(r['code']); b = byK.get(k)
+        if k.startswith('2786'): continue  # mã nội bộ, chỉ để lên đơn trong app: không lên web (giống MANB trong index.html)
         if b and b.get('aliases'):
             if b['id'] in used: continue
             used.add(b['id'])

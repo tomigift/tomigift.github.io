@@ -1790,9 +1790,11 @@ var ANHSUA={"1Jl-imLD2AAvnmhpjVRyZUvrqDh-30_FB":"assets/sp/2747V-ten-mon.jpg","1
 var ANHBO=["1TZjqxKh4n2ERBpnSVrRzklTvbVro4Br9","1lwX61Vo5okk4393rVtPUYfEu_C0iPu9s","1tefU3VJOVKH-TXPen5CT_vdXoY7vrb2Q","1HrPGgjNeaGmrhVYHji5k3c18jL-KlTA_","1_yztlAK0AC-akQoqOVahh-9Pd5BMDO-7","1KwlOwhxxTMJoC7gx_FwU6nP9d1oljyRN","1T5gH0lTzUIZ18uKP-xVmJSzUnpZkfioO"];
 function dungMa(im){return !ANHBO.some(function(k){return String(im.src).indexOf(k)>-1})}
 function anhSua(im){var k=/\/d\/([\w-]+)/.exec(im.src||'');return k&&ANHSUA[k[1]]?{src:ANHSUA[k[1]],alt:im.alt}:im}
+/* Mã nội bộ: không hiện trên web dù có trong catalogue */
+var MANB=/^2786/;
 function merge(live){var B=P.slice(),byK={},out=[],used={};
  B.forEach(function(p){byK[norm(p.code)]=p;(p.aliases||[]).forEach(function(a){byK[norm(a)]=p})});
- live.forEach(function(r){var k=norm(r.code),b=byK[k];
+ live.forEach(function(r){var k=norm(r.code),b=byK[k];if(MANB.test(k))return;
   if(b&&b.aliases&&b.aliases.length){if(used[b.id])return;used[b.id]=1}
   var m=/^(\d+)([A-Z]*)$/.exec(k)||[],suf=m[2]||'',code=b&&b.aliases&&b.aliases.length?b.code:String(r.code).replace(/^270(1\d)/,'27$1');
   var imgs=r.images&&r.images.length?r.images.filter(dungMa).map(anhSua):(b?b.images:[]);
