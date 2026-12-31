@@ -1,7 +1,7 @@
 h1: Quà Tết công đoàn 2027: chọn set, tính tiền và mẫu thông báo
 title: Quà Tết công đoàn 2027: gợi ý set và mẫu thông báo
 mo_ta: Quà Tết công đoàn 2027 cho đoàn viên: gợi ý set theo mức tiền, bảng tính cho 100, 300, 500 người, danh sách cần chốt và mẫu thông báo phát quà sửa là dùng được.
-tom_tat: Set quà theo mức tiền, bảng tính cho 100, 300, 500 đoàn viên và mẫu thông báo phát quà.
+tom_tat: Hộp quà theo mức tiền, bảng tính cho 100, 300, 500 đoàn viên và mẫu thông báo phát quà.
 ngay: 2026-12-25
 nhom: Doanh nghiệp
 thu_tu: 13

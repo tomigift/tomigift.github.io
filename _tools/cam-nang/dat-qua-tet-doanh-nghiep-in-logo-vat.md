@@ -27,7 +27,7 @@ TOMI GIFT nhận in logo từ 10 set. Chi tiết thiết kế và chi phí đư�
 
 Quý doanh nghiệp chỉ cần chép đoạn này, điền số của mình rồi gửi qua Zalo 0938 455 222:
 
-> Công ty tôi cần khoảng ... set quà Tết, ngân sách ... mỗi set, tặng (nhân viên / khách hàng / đối tác). Cần nhận hàng trước ngày ..., giao tới .... Có / không in logo. Có / không cần hoá đơn VAT. Mẫu đang quan tâm: ....
+> Công ty tôi cần khoảng ... hộp quà Tết, ngân sách ... mỗi set, tặng (nhân viên / khách hàng / đối tác). Cần nhận hàng trước ngày ..., giao tới .... Có / không in logo. Có / không cần hoá đơn VAT. Mẫu đang quan tâm: ....
 
 ## Câu hỏi thường gặp
 

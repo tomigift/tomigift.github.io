@@ -1,5 +1,5 @@
 h1: Quà Tết không rượu: khi nào nên chọn và chọn mẫu nào?
-title: Set quà Tết không rượu 2027: tặng ai, chọn mẫu nào?
+title: Hộp quà Tết không rượu 2027: tặng ai, chọn mẫu nào?
 mo_ta: Khi nào nên chọn hộp quà Tết, giỏ quà Tết không rượu? Gợi ý theo người nhận, mẫu từ dưới 200.000đ đến hơn 800.000đ kèm giá sỉ và cách kiểm tra thành phần.
 tom_tat: Bốn trường hợp nên chọn quà không rượu, mẫu theo từng mức tiền và cách kiểm tra thành phần.
 ngay: 2026-12-24
