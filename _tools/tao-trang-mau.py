@@ -30,7 +30,7 @@ def plain(x):
 def clean(x):
     return re.sub(r'^[\s\u2726\u2728\u2022\-*\u2013\U0001F37E\U0001F377]+', '', str(x or '')).strip()
 
-NOTE = re.compile(r'^(set \d+ mon|vip|(set |ma )?khong ruou|ma san pham|(set|hop) qua cao cap)')
+NOTE = re.compile(r'^(set \d+ mon|vip|(set |ma )?khong ruou|ma san pham|set qua cao cap)')
 ALC = re.compile(r'vang|ruou|chivas|ballantine|balentine|label|whisky|choya|sangria|ambler|amber 999')
 COLK = {'D': 'd', 'V': 'v', 'T': 't', 'X': 'xd', 'XD': 'xd', 'XL': 'xl'}
 COL = {'d': ('Đỏ', 'c-d'), 'v': ('Vàng', 'c-v'), 't': ('Trắng', 'c-t'), 'xd': ('Xanh dương', 'c-xd'), 'xl': ('Xanh lá', 'c-xl')}
@@ -104,7 +104,7 @@ def merge(live):  # giống hàm merge() trong index.html
         code = b['code'] if b and b.get('aliases') else re.sub(r'^270(1\d)', r'27\1', str(r['code']))
         imgs = r.get('images') or (b['images'] if b else [])
         imgs = [im for im in imgs if not any(k in im['src'] for k in ANHBO)]
-        imgs = [dict(im, alt=re.sub(r'([Ss])et quà', lambda m: ('H' if m.group(1) == 'S' else 'h') + 'ộp quà', im.get('alt') or ''), src=next((v for k, v in ANHSUA.items() if k in im['src']), im['src'])) for im in imgs]
+        imgs = [dict(im, src=next((v for k, v in ANHSUA.items() if k in im['src']), im['src'])) for im in imgs]
         out.append({'id': b['id'] if b else k, 'code': code,
                     'colors': (b and b.get('colors')) or COLK.get(suf) or r.get('colors') or '',
                     'price': r.get('price') or None,
@@ -122,7 +122,7 @@ if not P: sys.exit('Không có mẫu nào, dừng.')
 for p in P: p['slug'] = p['id'].lower()
 
 def title_of(p):
-    n = len(goods(p)); return '%s %s%s' % (QC.get(qc(p), 'Hộp quà'), p['code'], ' · %d món' % n if n else '')
+    n = len(goods(p)); return '%s %s%s' % (QC.get(qc(p), 'Set'), p['code'], ' · %d món' % n if n else '')
 
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
       '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA4, GA4)) if GA4 else ''
@@ -184,11 +184,11 @@ def mini(p):
     im = p['images'][0]; n = len(goods(p))
     pr = '<span class="mc-p">%s<small>giá sỉ</small></span>' % vnd(p['price']) if p['price'] else '<span class="mc-p">Liên hệ báo giá</span>'
     return ('<li><a class="mc" href="/mau/%s/"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">'
-            '%s<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(bia(p)), e(im.get('alt') or 'Hộp quà ' + p['code']), nhan(p), e(title_of(p)), pr))
+            '%s<span class="mc-t">%s</span>%s</a></li>' % (p['slug'], e(bia(p)), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), pr))
 
 def desc_of(p):
     g = goods(p); b = bud(p); cl = cols(p)
-    s = 'Mã %s là %s Tết 2027%s%s, %s' % (e(p['code']), {'hop': 'hộp quà', 'gio': 'giỏ quà', 'vali': 'vali khung tranh quà'}.get(qc(p), 'hộp quà'), ' màu ' + ' và '.join(COL[c][0].lower() for c in cl) if cl else '',
+    s = 'Set %s là %s Tết 2027%s%s, %s' % (e(p['code']), {'hop': 'hộp quà', 'gio': 'giỏ quà', 'vali': 'vali khung tranh quà'}.get(qc(p), 'set quà'), ' màu ' + ' và '.join(COL[c][0].lower() for c in cl) if cl else '',
         ' gồm %d món' % len(g) if g else '', 'có rượu' if alc(p) else 'không có rượu')
     if b: s += ', thuộc nhóm <a href="/mau/%s/">quà Tết %s</a>' % (b[3], b[4])
     return s + '. ' + SERV
@@ -238,12 +238,12 @@ def page(p):
     first = absimg(p['images'][0]['src'])
     ttl = '%s – Quà Tết 2027%s | TOMI GIFT' % (t, ' giá sỉ ' + vnd(p['price']) if p['price'] else '')
     desc = '%s Tết 2027 mã %s%s%s %sTư vấn và báo giá qua Zalo %s.' % (
-        {'hop': 'Hộp quà', 'gio': 'Giỏ quà', 'vali': 'Vali khung tranh quà'}.get(qc(p), 'Hộp quà Tết'), p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else '.'),
+        {'hop': 'Hộp quà', 'gio': 'Giỏ quà', 'vali': 'Vali khung tranh quà'}.get(qc(p), 'Set quà'), p['code'], ' gồm %d món: ' % len(g) if g else '', ', '.join(g[:4]) + ('…' if len(g) > 4 else '.'),
         'Giá sỉ %s/set. ' % vnd(p['price']) if p['price'] else '', PHONE_TXT)
     path = '/mau/%s/' % p['slug']
-    ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), (QC.get(qc(p), 'Hộp quà') + ' ' + p['code'], path)])
+    ldb, nav = crumbs([('Trang chủ', '/'), ('Mẫu quà Tết 2027', '/mau/'), ('Set ' + p['code'], path)])
     imgs = p['images']
-    gal = '<div class="g-main"><img id="gm" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"><button type="button" class="nut-luu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Lưu ảnh</button></div>' % (e(thumb(first, 1000)), e(imgs[0].get('alt') or 'Hộp quà ' + p['code']))
+    gal = '<div class="g-main"><img id="gm" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"><button type="button" class="nut-luu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Lưu ảnh</button></div>' % (e(thumb(first, 1000)), e(imgs[0].get('alt') or 'Set quà ' + p['code']))
     if len(imgs) > 1:
         gal += '<div class="g-th">' + ''.join(
             '<button type="button" data-src="%s"%s aria-label="Ảnh %d"><img src="%s" alt="%s" loading="lazy" width="120" height="120"></button>'
@@ -281,7 +281,7 @@ def product_ld(p, t, path):
     g = goods(p)
     return {'@context': 'https://schema.org', '@type': 'Product', 'name': '%s – Quà Tết 2027' % t, 'sku': p['code'],
             'image': [thumb(absimg(im['src']), 1000) for im in p['images'][:3]],
-            'description': 'Hộp quà Tết 2027 mã %s%s.' % (p['code'], ' gồm: ' + ', '.join(g) if g else ''),
+            'description': 'Set quà Tết 2027 mã %s%s.' % (p['code'], ' gồm: ' + ', '.join(g) if g else ''),
             'brand': {'@type': 'Brand', 'name': 'TOMI GIFT'}, 'category': 'Quà Tết doanh nghiệp',
             'offers': {'@type': 'Offer', 'url': SITE + path, 'priceCurrency': 'VND', 'price': p['price'],
                        'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': p['price'], 'priceCurrency': 'VND', 'valueAddedTaxIncluded': False},
@@ -343,7 +343,7 @@ def si_page(slug):
     pr = [p['price'] for p in P if p['price']]
     segs = ''.join('<li><a href="/mau/%s/"><b>%s</b><span>%d mẫu</span></a></li>' % (b[3], b[1], sum(1 for p in P if bud(p) is b)) for b in BUD if any(bud(p) is b for p in P))
     intro = ('Giỏ quà Tết, hộp quà Tết giá sỉ lấy trực tiếp từ xưởng TOMI GIFT tại phường Bồ Đề, Hà Nội, dành cho cộng tác viên, khách sỉ, đại lý và nhà phân phối. '
-             'Bộ sưu tập Tết 2027 có %d mẫu hộp quà, giá sỉ từ %s đến %s mỗi set, chia theo 5 mức ngân sách để quý đối tác chọn hàng theo phân khúc khách của mình.') % (len(P), vnd(min(pr)), vnd(max(pr)))
+             'Bộ sưu tập Tết 2027 có %d mẫu set quà, giá sỉ từ %s đến %s mỗi set, chia theo 5 mức ngân sách để quý đối tác chọn hàng theo phân khúc khách của mình.') % (len(P), vnd(min(pr)), vnd(max(pr)))
     ban = [p for k in ('ban', 'hot') for p in P if NHAN.get(norm(p['code'])) == k][:8]
     dau = ('<div class="si"><div><b>Chính sách đại lý gửi riêng</b><p>Giá trên web là giá sỉ, áp dụng từ 15–20 set, mỗi mã từ 5 set. Chính sách cho đại lý, cộng tác viên, nhà phân phối được gửi riêng qua Zalo.</p></div>'
            '<div class="cta"><a class="btn btn-red" href="%s" target="_blank" rel="noopener">Nhắn Zalo nhận chính sách</a></div></div>'
@@ -377,9 +377,9 @@ def si_page(slug):
 def bud_faq(b, ps):
     pr = [p['price'] for p in ps if p['price']]
     qa = [('Quà Tết %s gồm những mẫu nào?' % b[4],
-           'Bộ sưu tập Tết 2027 của TOMI GIFT có %d mẫu hộp quà %s, giá sỉ từ %s đến %s mỗi set. Mỗi mẫu trong danh sách có ảnh thật và danh sách thành phần.' % (len(ps), b[4], vnd(min(pr)), vnd(max(pr)))),
+           'Bộ sưu tập Tết 2027 của TOMI GIFT có %d mẫu set quà %s, giá sỉ từ %s đến %s mỗi set. Mỗi mẫu trong danh sách có ảnh thật và danh sách thành phần.' % (len(ps), b[4], vnd(min(pr)), vnd(max(pr)))),
           ('Giá trên website đã gồm VAT chưa?', 'Chưa. Giá sỉ chưa gồm VAT. TOMI GIFT hỗ trợ xuất hóa đơn VAT; giá số lượng lớn được xác nhận khi báo giá.'),
-          ('Có in logo doanh nghiệp lên hộp quà %s không?' % b[4], 'Có, nhận in logo từ 10 set. TOMI GIFT cá nhân hóa bộ quà theo nhận diện thương hiệu của doanh nghiệp; mẫu và thiết kế được duyệt trước khi sản xuất.'),
+          ('Có in logo doanh nghiệp lên set quà %s không?' % b[4], 'Có, nhận in logo từ 10 set. TOMI GIFT cá nhân hóa bộ quà theo nhận diện thương hiệu của doanh nghiệp; mẫu và thiết kế được duyệt trước khi sản xuất.'),
           ('Đặt quà Tết 2027 muộn nhất khi nào?', 'TOMI GIFT nhận đơn quà Tết 2027 đến 20 tháng Chạp (27/01/2027). Đơn số lượng lớn nên liên hệ sớm để chủ động lịch giao.'),
           ('Có giao hàng ngoài Hà Nội không?', 'Có. Xưởng ở phường Bồ Đề, Hà Nội và giao hàng toàn quốc.')]
     return '<section><h2>Câu hỏi thường gặp</h2><dl class="fq">%s</dl></section>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (e(q), e(a)) for q, a in qa)
@@ -390,11 +390,11 @@ def lands():
         ps = [p for p in P if bud(p) is b]
         if not ps: continue
         na = sum(1 for p in ps if alc(p))
-        intro = ('%d mẫu hộp quà Tết 2027 có giá sỉ %s mỗi set, %s%s. '
+        intro = ('%d mẫu set quà Tết 2027 có giá sỉ %s mỗi set, %s%s. '
                  'Giá chưa gồm VAT; giá số lượng lớn được xác nhận khi báo giá. %s') % (
             len(ps), b[4], rng(ps), ', có cả set có rượu và không rượu' if 0 < na < len(ps) else '', SERV)
         out.append((b[3], landing(b[3], 'Quà Tết 2027 ' + b[4], 'Hộp quà, giỏ quà Tết %s – %d mẫu 2027 | TOMI GIFT' % (KTXT[b[3]], len(ps)),
-            'Tra cứu %d mẫu hộp quà Tết 2027 giá sỉ %s, kèm ảnh thật và thành phần từng set. Tư vấn, báo giá qua Zalo %s.' % (len(ps), b[4], PHONE_TXT),
+            'Tra cứu %d mẫu set quà Tết 2027 giá sỉ %s, kèm ảnh thật và thành phần từng set. Tư vấn, báo giá qua Zalo %s.' % (len(ps), b[4], PHONE_TXT),
             e(intro), ps, '', bud_faq(b, ps))))
     for slug, h1, fn in TOPIC:
         if slug == 'nguon-hang-qua-tet-si':
@@ -403,7 +403,7 @@ def lands():
             ps = [p for p in P if fn(p)]
             if not ps: continue
             intro = '%d mẫu %s, %s, giá sỉ từ %s đến %s mỗi set. Giá chưa gồm VAT. %s' % (
-                len(ps), 'hộp quà Tết 2027 ' + h1.split('Tết ')[1] if 'Tết ' in h1 else h1[0].lower() + h1[1:] + ' 2027', rng(ps), vnd(min(p['price'] for p in ps if p['price'])), vnd(max(p['price'] for p in ps if p['price'])), SERV)
+                len(ps), 'set quà Tết 2027 ' + h1.split('Tết ')[1] if 'Tết ' in h1 else h1[0].lower() + h1[1:] + ' 2027', rng(ps), vnd(min(p['price'] for p in ps if p['price'])), vnd(max(p['price'] for p in ps if p['price'])), SERV)
             out.append((slug, landing(slug, h1 + ' 2027', TTL[slug] % len(ps) if slug in TTL else '%s 2027 – %d mẫu giá sỉ | TOMI GIFT' % (h1, len(ps)),
                 'Tra cứu %d mẫu %s 2027 kèm ảnh thật, thành phần và giá sỉ. Tư vấn qua Zalo %s.' % (len(ps), h1[0].lower() + h1[1:], PHONE_TXT),
                 e(intro), ps)))
@@ -623,13 +623,13 @@ def qc_page(si=False):
         return ('<li class="mc" id="m-%s"><img src="%s" alt="%s" loading="lazy" decoding="async" width="600" height="600">%s<span class="mc-t">%s</span>'
                 '<span class="mc-p"><span data-g="%s*1">%s</span><small>giá sỉ / set</small></span><p class="qc-i">%s</p>'
                 '<button type="button" class="btn btn-ln qc-b" data-ma="%s" data-k="%s">Chọn mẫu này</button></li>') % (
-                p['slug'], e(bia(p)), e(im.get('alt') or 'Hộp quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']), k)
+                p['slug'], e(bia(p)), e(im.get('alt') or 'Set quà ' + p['code']), nhan(p), e(title_of(p)), k, vnd(p['price']), e(', '.join(goods(p))), e(p['code']), k)
     chon = [BY[m] for m in (('2723xd', '2771d', '2715d') if si else ('2706d', '2742', '2773')) if m in BY and BY[m] in ps]
     san = chon[len(chon) // 2]; nhom_ten = () if si else ('Nhân viên', 'Khách hàng', 'Đối tác')
     def khoa(p): return re.sub(r'[^0-9A-Z]', '', norm(p['code']))
     qm = ''.join('<button type="button" data-chon="%s" data-k="%s" aria-pressed="%s"><img src="%s" alt="%s" width="300" height="300" decoding="async">%s<b data-g="%s*1">%s</b></button>' % (
-        e(p['code']), khoa(p), 'true' if p is san else 'false', e(thumb(bia(p), 360)), e('Hộp quà ' + p['code']),
-        nhom_ten[i] if len(chon) == len(nhom_ten) else QC.get(qc(p), 'Hộp quà') + ' ' + e(p['code']), khoa(p), vnd(p['price'])) for i, p in enumerate(chon))
+        e(p['code']), khoa(p), 'true' if p is san else 'false', e(thumb(bia(p), 360)), e('Set quà ' + p['code']),
+        nhom_ten[i] if len(chon) == len(nhom_ten) else 'Set ' + e(p['code']), khoa(p), vnd(p['price'])) for i, p in enumerate(chon))
     sl0 = 15 if si else 50
     if si:
         s = head('Giỏ quà Tết, hộp quà Tết giá sỉ 2027 cho shop, đại lý | TOMI GIFT',
@@ -658,7 +658,7 @@ def qc_page(si=False):
             '<li>Nhận đơn quà Tết đến 27/01/2027 (20 tháng Chạp)</li></ul>'
             '<div class="cta"><a class="btn btn-zl" href="%s" target="_blank" rel="noopener">Nhắn Zalo %s</a><a class="btn btn-ln" href="tel:%s">Gọi %s</a></div></div>'
             '<form class="qf" id="bao-gia" data-type="Doanh nghiệp đặt quà" novalidate><h2>Nhận báo giá</h2>'
-            '<span class="lb">1. Chạm mẫu quý khách thích</span><div class="qm">%s</div><p class="qm-c" aria-live="polite">Đang chọn: <b>Mã %s</b></p>'
+            '<span class="lb">1. Chạm mẫu quý khách thích</span><div class="qm">%s</div><p class="qm-c" aria-live="polite">Đang chọn: <b>Set %s</b></p>'
             '<span class="lb">2. Cần khoảng bao nhiêu set?</span>%s<p class="tt"><span>Tạm tính, chưa VAT</span><b>%s</b></p>'
             '<label>3. Số điện thoại (Zalo)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx" required></label>'
             '<input type="hidden" name="code" value="%s"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'

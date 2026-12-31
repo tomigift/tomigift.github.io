@@ -25,7 +25,7 @@ function ve(){
  [].forEach.call(document.querySelectorAll('button[data-k]'),function(b){b.disabled=ngung(b.getAttribute('data-k'))});
  if(ngung(KM)){var con=[].slice.call(document.querySelectorAll('button[data-k]')).filter(function(b){return !b.disabled})[0];if(con){KM=con.getAttribute('data-k');f.elements.code.value=con.getAttribute('data-chon')||con.getAttribute('data-ma');tuMa=false;rid=null}}
  var g=gia();qm.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===KM))});qs.forEach(function(b){b.setAttribute('aria-pressed',String(+b.value===SL))});
- f.querySelector('.qm-c b').textContent='Mã '+f.elements.code.value;tt.hidden=!g||!SL;if(g&&SL)tt.querySelector('b').textContent=vnd(g*SL)}
+ f.querySelector('.qm-c b').textContent='Set '+f.elements.code.value;tt.hidden=!g||!SL;if(g&&SL)tt.querySelector('b').textContent=vnd(g*SL)}
 function chon(m,k){f.elements.code.value=m;KM=k;tuMa=true;rid=null;ve()}
 function dat(n){SL=n>0&&n<=1e6?Math.floor(n):0;tuSl=true;rid=null;ve()}
 qs.forEach(function(b){b.addEventListener('click',function(){sl.value='';dat(+b.value)})});

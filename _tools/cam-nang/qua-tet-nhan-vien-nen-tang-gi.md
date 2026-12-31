@@ -1,6 +1,6 @@
 h1: Quà Tết nhân viên nên tặng gì? Tính chi phí và chọn set
 title: Quà Tết nhân viên nên tặng gì? Bảng tính chi phí 2027
-mo_ta: Quà Tết nhân viên nên tặng gì để ai cũng dùng được? Gợi ý hộp quà theo mức tiền, bảng tính chi phí cho 50, 100, 200 người và những người hay bị quên khi phát quà.
+mo_ta: Quà Tết nhân viên nên tặng gì để ai cũng dùng được? Gợi ý set quà theo mức tiền, bảng tính chi phí cho 50, 100, 200 người và những người hay bị quên khi phát quà.
 tom_tat: Bốn tiêu chí chọn quà, bảng tính chi phí cho 50, 100, 200 người và những người hay bị quên.
 ngay: 2026-12-24
 nhom: Doanh nghiệp

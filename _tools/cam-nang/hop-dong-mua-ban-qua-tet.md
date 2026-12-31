@@ -26,7 +26,7 @@ Sáng phát quà, anh chị nhân sự mở thùng ra mà hộp bánh không đ�
 
 Phần trong ngoặc vuông là chỗ cần điền. Đây là khung tham khảo để hai bên trao đổi, không thay cho ý kiến của người phụ trách pháp chế.
 
-> **Điều 1. Hàng hoá:** Bên bán cung cấp [số lượng] hộp quà mã [..], thành phần và hình ảnh theo phụ lục kèm theo.
+> **Điều 1. Hàng hoá:** Bên bán cung cấp [số lượng] set quà mã [..], thành phần và hình ảnh theo phụ lục kèm theo.
 > **Điều 2. Giá trị:** Đơn giá [..] đồng, VAT [..], chi phí khác [..]. Tổng giá trị [..] đồng.
 > **Điều 3. Thanh toán:** Đặt cọc [..] khi ký; thanh toán phần còn lại trước ngày [..].
 > **Điều 4. Giao hàng:** Giao ngày [..] tại [địa chỉ]; người nhận [họ tên, số điện thoại].

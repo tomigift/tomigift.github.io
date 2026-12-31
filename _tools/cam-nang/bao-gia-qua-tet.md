@@ -8,11 +8,11 @@ thu_tu: 20
 trang: hop-qua-tet qua-tet-duoi-300k qua-tet-300k-500k qua-tet-500k-800k
 nhanh: Muốn có báo giá sát, hãy gửi số suất, mức tiền mỗi suất, có rượu hay không, có in logo không, ngày cần nhận và nơi giao. Khi so hai báo giá, so từng món trong set rồi mới so giá, và xem đã gồm VAT, phí giao chưa.
 
-Cuối năm, chị kế toán nhận ba tờ báo giá, tờ nào cũng ghi "hộp quà cao cấp" mà giá chênh nhau khá xa. Muốn trình sếp cho gọn, chị cần đặt ba tờ lên cùng một thước đo.
+Cuối năm, chị kế toán nhận ba tờ báo giá, tờ nào cũng ghi "set quà cao cấp" mà giá chênh nhau khá xa. Muốn trình sếp cho gọn, chị cần đặt ba tờ lên cùng một thước đo.
 
 ## Gửi gì để có báo giá đúng ngay lần đầu?
 
-> Công ty tôi cần [..] hộp quà Tết, ngân sách [..] mỗi set, tặng [nhân viên / khách hàng]. [Có / không] rượu, [có / không] in logo, cần hoá đơn VAT. Nhận trước ngày [..], giao tới [..].
+> Công ty tôi cần [..] set quà Tết, ngân sách [..] mỗi set, tặng [nhân viên / khách hàng]. [Có / không] rượu, [có / không] in logo, cần hoá đơn VAT. Nhận trước ngày [..], giao tới [..].
 
 Chép đoạn trên, điền số của mình rồi gửi qua Zalo 0938 455 222.
 
